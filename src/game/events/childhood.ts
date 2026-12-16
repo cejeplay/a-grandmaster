@@ -1,9 +1,378 @@
-import { randInt } from '../eventRunner';
+import { getParentByBg, randInt } from '../eventRunner';
 import type { MainEventDef } from '../types';
 
-// 1–10 歲童年「心性抉擇事件」（每世於 1–10 歲期間至少觸發 1–3 次）
-// 拒絕「好人 vs 壞人」臉譜化二分：每個選項都有現實代價與內心掙扎，並留下長遠心性印記！
+// 4–10 歲童年「情感與心性抉擇事件」（貼近孩童真實年齡與家庭處境，牽動情緒並塑造一生心性！）
+// 拒絕成人化浮誇劇情，也拒絕臉譜化好壞二分：每個選項皆帶真實心性觸動與印記！
 export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
+  // ===== 4–10 歲真實走心童年日常（通用 3 條 ＋ 按父母出身分流 3 條） =====
+  {
+    id: 'child_moral_candied_haw',
+    title: '半串糖葫蘆',
+    weight: 22,
+    conditions: {
+      minAge: 4,
+      maxAge: 9,
+      once: true,
+    },
+    description: (s) => {
+      const p = s.fatherAlive
+        ? `父親${s.character.father.name}`
+        : s.motherAlive
+          ? `母親${s.character.mother.name}`
+          : '家中長輩';
+      return `廟會上，${p}省吃儉用只買了一串糖葫蘆給你。剛咬第一口，巷角一個光腳發抖的小乞兒便直勾勾盯著你手裡的紅果吞口水。`;
+    },
+    options: [
+      {
+        id: 'share_haw_half',
+        label: '掰下大半串遞給他，自己少吃幾顆也沒關係',
+        hint: '少享一口甜，心底卻暖烘烘的',
+        resolve: () => ({
+          text: '小乞兒捧著糖葫蘆眼眶通紅、深深鞠了一躬跑進巷子。你舔舔嘴角殘餘的糖渣，心頭莫名踏實。',
+          morality: 14,
+          fortune: 6,
+          addTags: ['赤子仁心'],
+        }),
+      },
+      {
+        id: 'eat_all_self',
+        label: '背過身一口氣全塞進嘴裡，好不容易才吃上一回',
+        hint: '護住屬於自己的東西，心漸現實',
+        resolve: () => ({
+          text: '你把整串糖葫蘆全嚥進肚子，轉頭時巷角已空無一人。嘴裡很甜，心底卻隱隱發澀，從此格外護緊手頭之物。',
+          health: 3,
+          morality: -10,
+          addTags: ['視財如命'],
+        }),
+      },
+      {
+        id: 'bring_home_soup',
+        label: '拉著他跑回家門前，央求親人再給他盛碗熱米湯',
+        hint: '兼顧本心與分寸，初顯擔當',
+        isDefault: true,
+        resolve: () => ({
+          text: '親人見你小小年紀便懂得拉弱小一把，笑著多盛了一大碗熱粥；那小乞兒喝得滿頭大汗，連聲喚你恩人。',
+          morality: 10,
+          comprehension: 5,
+          fame: 4,
+          addTags: ['俠義肝膽'],
+        }),
+      },
+    ],
+  },
+  {
+    id: 'child_moral_broken_comb',
+    title: '摔斷的舊木梳',
+    weight: 22,
+    conditions: {
+      minAge: 4,
+      maxAge: 9,
+      once: true,
+      custom: (s) => s.fatherAlive || s.motherAlive,
+    },
+    description: (s) => {
+      const p = s.motherAlive
+        ? `母親${s.character.mother.name}`
+        : `父親${s.character.father.name}`;
+      return `你貪玩爬上矮凳，不小心打翻了${p}珍藏多年、從不離身的舊木梳，木梳應聲摔成兩截。眼看天色將晚、親人就要回家，你捧著斷口心跳如鼓。`;
+    },
+    options: [
+      {
+        id: 'confess_broken_comb',
+        label: '低著頭把兩截斷梳雙手捧上，老實認錯甘願受罰',
+        hint: '雖免不了責罵，但問心無愧',
+        resolve: () => ({
+          text: '親人看著斷梳嘆了口長氣，輕打了你兩下手心便抱住你安慰。那一晚你記住了：犯了錯要挺直腰桿認。',
+          health: -2,
+          morality: 14,
+          comprehension: 4,
+          addTags: ['赤子仁心'],
+        }),
+      },
+      {
+        id: 'bury_broken_comb',
+        label: '趁沒人看見把斷梳埋進後院樹底，裝作什麼都不知道',
+        hint: '躲過責罰，但心頭埋下秘密',
+        isDefault: true,
+        resolve: () => ({
+          text: '親人翻箱倒櫃找了整晚，你低頭扒飯一聲不吭。逃過了一頓打，卻整夜輾轉難眠，從此學會把心事藏得很深。',
+          comprehension: 7,
+          morality: -10,
+          addTags: ['深沉城府'],
+        }),
+      },
+      {
+        id: 'blame_neighbor_kid',
+        label: '紅著眼眶撒謊，把錯推給下午來串門的鄰家小孩',
+        hint: '脫身最快，卻傷了無辜玩伴',
+        resolve: () => ({
+          text: '鄰家小孩百口莫辯挨了一頓罵，從此見你就繞道走。你雖毫髮無傷，心腸卻比同齡人早冷了幾分。',
+          comprehension: 5,
+          morality: -14,
+          addTags: ['市井油滑'],
+        }),
+      },
+    ],
+  },
+  {
+    id: 'child_moral_rain_puppy',
+    title: '雨夜瘸腿小狗',
+    weight: 22,
+    conditions: {
+      minAge: 5,
+      maxAge: 10,
+      once: true,
+    },
+    description:
+      '暴雨傾盆，一隻渾身濕透的瘸腿小黃狗縮在你家屋簷下嗚嗚發抖。家中長輩皺眉嘆氣，說自家吃飯都緊巴，絕不准再多養一張嘴。',
+    options: [
+      {
+        id: 'hide_feed_puppy',
+        label: '往後每頓從自己碗裡省出半口飯，躲在柴房偷偷養活牠',
+        hint: '餓著自己微耗體力，換來一條鮮活生命',
+        resolve: () => ({
+          text: '你瘦了一小圈，柴房裡的小黃狗卻漸漸活潑起來，每晚聽見你腳步聲就搖著尾巴撲過來舔你手背。',
+          health: -4,
+          morality: 14,
+          fortune: 8,
+          addTags: ['赤子仁心'],
+        }),
+      },
+      {
+        id: 'chase_puppy_away',
+        label: '狠下心拿掃帚把牠趕進大雨——養不活不如早斷念想',
+        hint: '冷硬務實，心裡卻像壓了塊石頭',
+        resolve: () => ({
+          text: '小黃狗回頭望了你兩眼，一瘸一拐沒入雨幕。你關緊木門沒有哭，只覺世道艱難，心軟活不長久。',
+          health: 3,
+          morality: -10,
+          addTags: ['孤僻執念'],
+        }),
+      },
+      {
+        id: 'find_home_puppy',
+        label: '冒雨抱著小狗挨家敲門，苦求鎮上好心老伯收留牠',
+        hint: '四處碰壁終成其事，磨出韌性與仁心',
+        isDefault: true,
+        resolve: () => ({
+          text: '被三戶人家轟出來後，看門老伯終於被你的執著打動，笑著收下了小黃狗。你渾身濕透，心裡卻亮堂極了。',
+          health: -2,
+          morality: 10,
+          comprehension: 6,
+          addTags: ['心靈手巧'],
+        }),
+      },
+    ],
+  },
+  // 寒門／市井父母專屬童年走心事件
+  {
+    id: 'child_moral_midnight_sigh',
+    title: '門縫裡的嘆息',
+    weight: 24,
+    conditions: {
+      minAge: 5,
+      maxAge: 10,
+      requiresParentBg: [
+        'beggar',
+        'peasant',
+        'vendor',
+        'artisan',
+        'innkeeper',
+        'physician',
+        'wanderer',
+      ],
+      once: true,
+    },
+    description: (s) => {
+      const p = getParentByBg(s, [
+        'beggar',
+        'peasant',
+        'vendor',
+        'artisan',
+        'innkeeper',
+        'physician',
+        'wanderer',
+      ]);
+      const who = p ? `${p.role}${p.info.name}` : '親人';
+      return `半夜口渴起身，你透過門縫看見${who}在油燈下反覆數著幾枚銅板嘆氣——原來為了替你抓藥與置辦冬衣，家裡已偷偷當掉了最後一件體面棉襖。`;
+    },
+    options: [
+      {
+        id: 'secretly_help_chores',
+        label: '沒出聲驚動，翌日起天沒亮就偷偷幫忙掃院挑水',
+        hint: '累瘦了些，早早懂事體貼',
+        resolve: () => ({
+          text: '親人推門看見滿缸清水與掃得乾乾淨淨的院子，紅著眼眶緊緊摟住你。你小小年紀已懂得心疼身邊人。',
+          health: -3,
+          morality: 16,
+          addTags: ['赤子仁心'],
+        }),
+      },
+      {
+        id: 'vow_never_be_poor',
+        label: '咬緊牙關退回被窩發誓：將來不擇手段，絕不再受這份窮氣！',
+        hint: '執念極深，生財算計早早覺醒',
+        resolve: () => ({
+          text: '油燈下親人佝僂的背影深深烙在你心裡。那一夜你發誓此生一定要把銀子死死攥在自己手心裡！',
+          comprehension: 8,
+          silver: 15,
+          morality: -12,
+          addTags: ['視財如命'],
+        }),
+      },
+      {
+        id: 'hug_parent_cry',
+        label: '推開門撲進親人懷裡放聲大哭，說自己以後再也不亂要東西了',
+        hint: '一家相擁取暖，心境格外平和堅韌',
+        isDefault: true,
+        resolve: () => ({
+          text: '親人笑著替你擦乾眼淚，一家人在微弱燈火下說了半宿貼心話，雖仍清貧，胸口卻像燃起一團火。',
+          health: 5,
+          morality: 12,
+          fortune: 5,
+          addTags: ['清心寡慾'],
+        }),
+      },
+    ],
+  },
+  // 富貴／官宦／名門父母專屬童年走心事件
+  {
+    id: 'child_moral_beaten_servant',
+    title: '捱打的小書僮',
+    weight: 24,
+    conditions: {
+      minAge: 5,
+      maxAge: 10,
+      requiresParentBg: [
+        'merchant',
+        'official',
+        'general',
+        'noble_sect',
+        'scholar',
+        'constable',
+      ],
+      once: true,
+    },
+    description: (s) => {
+      const p = getParentByBg(s, [
+        'merchant',
+        'official',
+        'general',
+        'noble_sect',
+        'scholar',
+        'constable',
+      ]);
+      const who = p ? `${p.role}${p.info.name}` : '家中';
+      return `後院裡，與你同歲的小書僮不慎打碎了${who}最心愛的青瓷茶盞，被管家按在長凳上準備動家法；他咬緊嘴唇不敢哭，只悄悄望向廊下的你。`;
+    },
+    options: [
+      {
+        id: 'take_blame_for_servant',
+        label: '衝上前說是自己推了他才摔碎茶盞，硬生生替他擋下家法',
+        hint: '替人受過，贏得一份生死忠義',
+        resolve: () => ({
+          text: '管家投鼠忌器只敢輕責了事。小書僮含淚磕頭謝恩，你第一次體會到替弱者撐腰的滋味。',
+          health: -2,
+          morality: 15,
+          fame: 4,
+          addTags: ['俠義肝膽'],
+        }),
+      },
+      {
+        id: 'secret_salve_after',
+        label: '不當眾頂撞長輩規矩，夜裡偷偷把金創藥與點心塞給他',
+        hint: '兼顧禮數與善意，心思細膩周全',
+        isDefault: true,
+        resolve: () => ({
+          text: '你沒讓長輩下不來台，卻在月下替他輕敷傷藥。你既懂了大戶人家的規矩，也沒丟掉心底那份溫軟。',
+          comprehension: 7,
+          morality: 8,
+          addTags: ['心靈手巧'],
+        }),
+      },
+      {
+        id: 'watch_coldly_rule',
+        label: '站在廊下冷眼旁觀——下人犯錯本就該罰，無須心軟',
+        hint: '早早學會居高臨下的冷峻心腸',
+        resolve: () => ({
+          text: '板子聲落盡時你面不改色轉身回屋練字。府中下人從此見你皆屏息低頭，你早早嚐到了威勢的冷意。',
+          comprehension: 6,
+          morality: -12,
+          addTags: ['深沉城府'],
+        }),
+      },
+    ],
+  },
+  // 江湖／武林／魔教／隱士父母專屬童年走心事件
+  {
+    id: 'child_moral_bloody_sleeve',
+    title: '深夜的血衣',
+    weight: 24,
+    conditions: {
+      minAge: 5,
+      maxAge: 10,
+      requiresParentBg: [
+        'hero',
+        'escort',
+        'instructor',
+        'bandit',
+        'poisoner',
+        'cultist',
+        'hermit',
+      ],
+      once: true,
+    },
+    description: (s) => {
+      const p = getParentByBg(s, [
+        'hero',
+        'escort',
+        'instructor',
+        'bandit',
+        'poisoner',
+        'cultist',
+        'hermit',
+      ]);
+      const who = p ? `${p.role}${p.info.name}` : '親人';
+      return `三更風雨大作，${who}捂著滲血的肩頭推門而入，低聲叮囑你「別怕、千萬別點燈出聲」，話音未落便靠在門邊大口喘息。`;
+    },
+    options: [
+      {
+        id: 'calmly_fetch_cloth',
+        label: '忍住眼淚摸黑端來溫水與乾淨布條，幫親人壓住傷口',
+        hint: '臨危不亂，心懷牽掛亦通醫護',
+        resolve: () => ({
+          text: '你小手發抖卻始終沒哭出聲，穩穩替親人綁緊傷處。那一夜起，你知道自己要快點長大保護這個家。',
+          morality: 14,
+          comprehension: 5,
+          addTags: ['通曉醫理'],
+        }),
+      },
+      {
+        id: 'pick_broken_blade_vow',
+        label: '默默撿起親人腳邊那截染血斷刃，死死記住仇家的刀痕',
+        hint: '心底種下狠厲執念，練武更添殺氣',
+        resolve: () => ({
+          text: '你緊握冰冷的斷刃直到掌心滲出血印，暗暗發誓有朝一日定要讓傷及家人者百倍償還！',
+          morality: -12,
+          skills: { sword: 4 },
+          unlockMartial: true,
+          addTags: ['睚眥必報'],
+        }),
+      },
+      {
+        id: 'hide_under_blanket',
+        label: '被血腥氣嚇得渾身冰冷，抱緊被子縮在床角祈求再無刀兵',
+        hint: '厭倦江湖血雨，嚮往清靜安穩',
+        isDefault: true,
+        resolve: () => ({
+          text: '整夜血味令你久久難忘，你打從心底厭惡無休止的打打殺殺，只盼此生能遠離江湖是非。',
+          morality: 8,
+          fortune: 6,
+          addTags: ['清心寡慾'],
+        }),
+      },
+    ],
+  },
   {
     id: 'child_moral_injured_fox',
     title: '寒冬白狐',
@@ -473,10 +842,10 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
   {
     id: 'child_moral_cheat_exam',
     title: '私塾代筆',
-    weight: 20,
+    weight: 18,
     conditions: {
-      minAge: 5,
-      maxAge: 10,
+      minAge: 8,
+      maxAge: 12,
       once: true,
     },
     description:
@@ -535,10 +904,10 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
   {
     id: 'child_moral_wrong_herb',
     title: '藥鋪錯方',
-    weight: 20,
+    weight: 18,
     conditions: {
-      minAge: 4,
-      maxAge: 10,
+      minAge: 8,
+      maxAge: 12,
       once: true,
     },
     description:
@@ -595,10 +964,10 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
   {
     id: 'child_moral_woodshop_fire',
     title: '木坊暗火',
-    weight: 20,
+    weight: 18,
     conditions: {
-      minAge: 5,
-      maxAge: 10,
+      minAge: 9,
+      maxAge: 13,
       once: true,
     },
     description:

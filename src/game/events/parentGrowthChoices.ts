@@ -2,16 +2,15 @@ import { getTotalMartial } from '../attributes';
 import { getParentByBg, randInt } from '../eventRunner';
 import type { MainEventDef } from '../types';
 
-// 4–15 歲「父母背景交錯網狀成長抉擇」（10 條覆蓋全部 20 種父母背景，每種背景對應 2–3 條交錯事件）
-// 讓父母背景深遠影響 1–15 歲成長軌跡，大幅增加前期多樣性與隨機性！
+// 11–18 歲少年期「父母背景交錯網狀成長與心性抉擇」（推離 4–10 歲童年，符合半大少年心智並全數帶心性觸動！）
 export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_alley_hustle',
     title: '市集學算・初識世態',
-    weight: 22,
+    weight: 20,
     conditions: {
-      minAge: 4,
-      maxAge: 14,
+      minAge: 11,
+      maxAge: 17,
       requiresParentBg: ['beggar', 'peasant', 'vendor', 'artisan', 'innkeeper'],
       once: true,
     },
@@ -22,35 +21,37 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
     options: [
       {
         id: 'sell_fast_profit',
-        label: '見好就收直接成交，多賺一倍銀子交回家裡',
-        hint: '實打實進帳銀兩，更懂市井利害',
+        label: '見好就收直接成交，多賺一倍銀子補貼家裡',
+        hint: '實打實進帳銀兩，但偏重利慾',
         isDefault: true,
         resolve: () => ({
-          text: '你俐落收下雙倍銀錢交給家人，小小年紀已摸出幾分買賣門道。',
+          text: '你俐落收下雙倍銀錢交給家人，雖知對方另有所圖，仍覺有錢落袋最實在。',
           silver: randInt(45, 95),
           comprehension: 4,
+          morality: -6,
           addTags: ['財緣亨通'],
         }),
       },
       {
         id: 'inspect_hidden_value',
-        label: '故意拖延細看舊貨夾層，追問行商究竟看中了什麼',
-        hint: '機警多思，或發現暗藏玄機',
+        label: '故意拖延細看舊貨夾層，當場揭穿行商暗藏私心',
+        hint: '機警多思，或得奇物但略顯計較',
         resolve: () => ({
           text: '你竟在舊貨底座摸出一枚溫潤古玉！行商見事跡敗露悻悻離去，你反倒留下一件奇物。',
           comprehension: 8,
           fortune: 5,
+          morality: -4,
           addItems: ['無名古玉'],
         }),
       },
       {
         id: 'honest_price',
-        label: '老實告訴行商他給多了一倍，按原價收銀交個朋友',
-        hint: '誠信待人，積累善緣與名聲',
+        label: '老實提醒行商出價太高，只按公道價收銀交個朋友',
+        hint: '誠信待人，大增心性與善緣',
         resolve: () => ({
           text: '行商大笑稱讚你童叟無欺，臨走記下你家名號，日後常照顧生意。',
           silver: 30,
-          morality: 10,
+          morality: 12,
           fame: 6,
           addTags: ['赤子仁心'],
         }),
@@ -60,10 +61,10 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_debt_collector',
     title: '豪紳逼債・門前風波',
-    weight: 22,
+    weight: 20,
     conditions: {
-      minAge: 5,
-      maxAge: 15,
+      minAge: 11,
+      maxAge: 17,
       requiresParentBg: ['beggar', 'peasant', 'vendor', 'scholar', 'wanderer'],
       once: true,
     },
@@ -75,21 +76,23 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
       {
         id: 'spot_fake_receipt',
         label: '冷靜湊近檢查借據墨跡與印泥，當眾找出偽造破綻！',
-        hint: '以智解圍，大幅磨練心智',
+        hint: '以智護親，增悟性與正氣',
         resolve: () => ({
           text: '你一眼看出借據紅印竟比紙張還新，當著滿街鄰居戳破騙局，惡霸灰頭土臉帶人逃走！',
           comprehension: 10,
+          morality: 10,
           fame: 8,
           addTags: ['過目不忘'],
         }),
       },
       {
         id: 'stand_with_stick',
-        label: '抄起門後扁擔擋在家人身前，咬牙與打手死扛到底！',
-        hint: '略受傷勢，卻煉出不屈血性與筋骨',
+        label: '抄起門後扁擔擋在親人身前，咬牙與打手死扛到底！',
+        hint: '略受傷勢，卻煉出血性與俠氣',
         resolve: () => ({
-          text: '你雖挨了兩記推搡卻死死護住家門不退半步，街坊紛紛上前聲援趕走惡霸，你自此筋骨強橫！',
+          text: '你雖挨了兩記推搡卻死死護住親人不退半步，街坊紛紛上前聲援趕走惡霸，你自此筋骨強橫！',
           health: -6,
+          morality: 12,
           skills: { palm: 6 },
           unlockMartial: true,
           addTags: ['軍旅鐵骨'],
@@ -97,13 +100,14 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
       },
       {
         id: 'bargain_delay',
-        label: '陪笑遞茶套近乎，軟磨硬泡把還債期拖到明年秋收',
-        hint: '圓滑周旋，保住當下家當',
+        label: '強忍屈辱陪笑遞茶套近乎，軟磨硬泡把還債期拖到明年',
+        hint: '圓滑低頭保住家當，心漸老辣',
         isDefault: true,
         resolve: () => ({
-          text: '你三言兩語捧得打手頭目飄飄然，竟真把逼債之事拖了過去，展現過人的圓融手腕。',
+          text: '你吞下怒氣三言兩語捧得打手頭目飄飄然，總算保住家當，卻也在心底嚐盡世態炎涼。',
           comprehension: 5,
           silver: 15,
+          morality: -6,
           addTags: ['市井油滑'],
         }),
       },
@@ -111,51 +115,54 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   },
   {
     id: 'pchoice_workshop_secret',
-    title: '家傳作坊・暗格巧圖',
-    weight: 22,
+    title: '塵封暗格・親人禁忌',
+    weight: 20,
     conditions: {
-      minAge: 5,
-      maxAge: 15,
+      minAge: 12,
+      maxAge: 17,
       requiresParentBg: ['artisan', 'physician', 'poisoner', 'merchant', 'innkeeper'],
       once: true,
     },
     description: (s) => {
       const p = getParentByBg(s, ['artisan', 'physician', 'poisoner', 'merchant', 'innkeeper']);
-      return `幫${p ? `${p.role}${p.info.name}` : '長輩'}整理後院舊櫃時，你在夾層裡翻出一幅前人留下的機巧藥石殘圖，上頭同時畫著精巧暗鎖與偏門草藥配方。`;
+      const who = p ? `${p.role}${p.info.name}` : '長輩';
+      return `幫${who}整理後院舊櫃時，你在夾層裡翻出一幅當年長輩明令「此生不准碰」的偏門毒藥與暗鎖殘圖，紙角還留著一滴早已發黑的舊血。`;
     },
     options: [
       {
-        id: 'study_mechanism',
-        label: '照圖用竹片銅絲反覆拆裝，專心鑽研機關鎖扣',
-        hint: '大增奇門與手藝天賦',
+        id: 'return_taboo_scroll',
+        label: '壓下好奇心，雙手把殘圖原封交還親人守住家規',
+        hint: '守住親情信諾，大增心性與醫理',
         isDefault: true,
         resolve: () => ({
-          text: '你廢寢忘食做出一具能自動彈合的精巧竹匣，手巧非常，奇門根基就此紮穩！',
-          skills: { qimen: 8 },
-          unlockMartial: true,
-          comprehension: 5,
-          addTags: ['心靈手巧'],
-        }),
-      },
-      {
-        id: 'brew_herb_note',
-        label: '按殘圖辨認後山百草，嘗試調配解毒避疫藥散',
-        hint: '精研醫毒，增健康與醫理',
-        resolve: () => ({
-          text: '你反覆嗅聞試配竟做出一包奇效驅蟲解毒粉，從此對百草藥性瞭如指掌。',
+          text: '親人接過殘圖長嘆一聲，說此物曾害苦先人，見你克制貪念倍感欣慰，改而細心傳你正統安身技藝。',
           health: 6,
+          morality: 14,
           comprehension: 5,
           addTags: ['通曉醫理'],
         }),
       },
       {
-        id: 'sell_blueprint',
-        label: '把殘圖抄成三份秘賣給城中好古富商，換回厚厚一疊銀票',
-        hint: '大賺家底，偏向精明重利',
+        id: 'secretly_copy_night',
+        label: '按捺不住少年好奇，深夜偷偷臨摹一遍再塞回原處',
+        hint: '瞞著親人偷學奇技，心懷一絲愧疚',
         resolve: () => ({
-          text: '富商一見殘圖雙眼發亮，當場奉上一百二十兩現銀，家裡頓時寬裕許多。',
+          text: '你挑燈偷學了數月，做出能自動彈合的精巧暗鎖，奇門根基驟進，卻總不敢直視親人關切的眼神。',
+          skills: { qimen: 8 },
+          unlockMartial: true,
+          comprehension: 5,
+          morality: -8,
+          addTags: ['心靈手巧'],
+        }),
+      },
+      {
+        id: 'sell_blueprint',
+        label: '偷偷抄錄一份拿到黑市賣給好古富商，換回銀票補貼家計',
+        hint: '背棄家訓換巨銀，心性明顯轉冷',
+        resolve: () => ({
+          text: '富商一見殘圖雙眼發亮，當場奉上一百二十兩現銀。家裡寬裕了許多，你卻明白自己背著親人跨過了底線。',
           silver: 120,
-          morality: -4,
+          morality: -14,
           addTags: ['視財如命'],
         }),
       },
@@ -164,10 +171,10 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_guest_book',
     title: '名流夜訪・燈下問對',
-    weight: 22,
+    weight: 20,
     conditions: {
-      minAge: 6,
-      maxAge: 15,
+      minAge: 12,
+      maxAge: 17,
       requiresParentBg: ['innkeeper', 'merchant', 'official', 'scholar', 'noble_sect'],
       once: true,
     },
@@ -178,35 +185,38 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
     options: [
       {
         id: 'answer_books',
-        label: '朗聲答「人心與文章方能定百年」，引經據典對答如流',
-        hint: '大增悟性與文名',
+        label: '朗聲答「人心與文章方能定百年」，不卑不亢',
+        hint: '心懷家國正道，增悟性與心性',
         isDefault: true,
         resolve: () => ({
-          text: '神秘過客撫掌大笑，贈你一卷珍藏江湖雜論，令你眼界與悟性突飛猛進！',
+          text: '神秘過客撫掌大笑，贈你一卷珍藏江湖雜論，讚你年少便懷清朗胸襟！',
           comprehension: 12,
+          morality: 10,
           fame: 6,
           addTags: ['過目不忘'],
         }),
       },
       {
         id: 'answer_silver',
-        label: '直言「亂世糧草銀錢最實在」，條理分明算清天下商道',
-        hint: '獲過客賞識，得銀兩與商緣',
+        label: '冷靜直言「亂世唯銀錢糧草最實在」，條理分明',
+        hint: '清醒重利，得過客贈銀與商緣',
         resolve: () => ({
-          text: '過客眸光一閃稱你小小年紀極為通透，臨走留下一百兩見面禮與商號腰牌！',
+          text: '過客眸光一閃稱你看得太透、不像尋常少年，臨走留下一百兩見面禮與商號腰牌！',
           silver: 100,
           comprehension: 6,
+          morality: -8,
           addTags: ['財緣亨通'],
         }),
       },
       {
         id: 'answer_blade',
-        label: '抱拳道「唯自身筋骨與武藝最靠得住」，請前輩指點一招',
-        hint: '開闢武學門路，增內功與劍法',
+        label: '抱拳道「亂世只能信自己一雙拳劍」，請前輩賜教',
+        hint: '銳氣逼人，開闢武途但偏重強權',
         resolve: () => ({
-          text: '過客哈哈大笑以筷子代劍演了三式起手勢，你一看便覺體內隱隱生氣！',
+          text: '過客哈哈大笑以筷子代劍演了三式起手勢，你心中燃起好勝火種，體內隱隱生氣！',
           skills: { sword: 7, neigong: 5 },
           unlockMartial: true,
+          morality: -4,
           fortune: 5,
         }),
       },
@@ -215,26 +225,27 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_courtyard_challenge',
     title: '登門試手・庭院較技',
-    weight: 22,
+    weight: 20,
     conditions: {
-      minAge: 6,
-      maxAge: 15,
+      minAge: 11,
+      maxAge: 17,
       requiresParentBg: ['escort', 'instructor', 'general', 'hero', 'noble_sect'],
       once: true,
     },
     description: (s) => {
       const p = getParentByBg(s, ['escort', 'instructor', 'general', 'hero', 'noble_sect']);
-      return `一名外地年輕武師上門向${p ? `${p.role}${p.info.name}` : '家中'}遞帖切磋，見你在院旁觀戰，笑著問你敢不敢上場接他三招虛招試試膽色。`;
+      return `一名外地年輕武師上門向${p ? `${p.role}${p.info.name}` : '家中'}遞帖切磋，語帶輕蔑地看著院旁的你，問你敢不敢替家門接他三招。`;
     },
     options: [
       {
         id: 'take_three_moves',
-        label: '毫不怯場拎起木棍登台，咬牙硬接前輩三招！',
-        hint: '略吃暗虧，大幅精進拳掌與膽識',
+        label: '為護家門尊嚴拎棍上場，咬牙硬接前輩三招！',
+        hint: '略受傷勢，但正氣與拳掌齊漲',
         isDefault: true,
         resolve: () => ({
-          text: '你雖被震得虎口發麻，卻硬是站穩馬步接完三招！武師擊節讚嘆，臨走指點了你兩手發勁法門。',
+          text: '你雖被震得虎口發麻，卻硬是站穩馬步護住家門顏面！武師肅然起敬，臨走指點了你兩手發勁法門。',
           health: -5,
+          morality: 10,
           skills: { palm: 7, neigong: 5 },
           unlockMartial: true,
           fame: 8,
@@ -243,10 +254,11 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
       },
       {
         id: 'dodge_with_footwork',
-        label: '不硬拚蠻力，靈活繞著院中石桌閃轉騰挪化解招式',
-        hint: '專練身法與靈巧，免受皮肉傷',
+        label: '笑著不跟他爭意氣，繞著石桌靈活閃避化解三招',
+        hint: '豁達機靈，免傷氣血並長輕功',
         resolve: () => ({
-          text: '你像泥鰍般借石桌靈活閃過三招，逗得滿院哈哈大笑，輕功大有進境！',
+          text: '你不被激將所動，像泥鰍般借石桌閃過三招，逗得滿院大笑，輕功與心胸同有進境！',
+          morality: 6,
           skills: { qinggong: 9 },
           unlockMartial: true,
           comprehension: 4,
@@ -254,11 +266,12 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
       },
       {
         id: 'spot_stance_flaw',
-        label: '不下場動手，反在台下點出對方下盤兩處細微破綻',
-        hint: '以眼力折服武師，增劍意與悟性',
+        label: '當著滿院賓客冷冷點破他下盤兩處醜陋破綻令其下不來台',
+        hint: '銳利鋒芒，增劍心悟性但略顯刻薄',
         resolve: () => ({
-          text: '外地武師聽完神色大震，細想果真如此，拱手讚你天生具極高武學眼力！',
+          text: '外地武師被你一句話說得滿臉通紅悻悻離去，你雖顯露驚人劍道眼力，也惹來幾分鋒芒忌憚。',
           comprehension: 8,
+          morality: -6,
           skills: { sword: 6 },
           unlockMartial: true,
           addTags: ['天生劍心'],
@@ -269,10 +282,10 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_court_bribe',
     title: '官場暗箱・私禮抉擇',
-    weight: 22,
+    weight: 20,
     conditions: {
-      minAge: 7,
-      maxAge: 15,
+      minAge: 12,
+      maxAge: 17,
       requiresParentBg: ['constable', 'official', 'general', 'merchant'],
       once: true,
     },
@@ -321,10 +334,10 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_wild_herb_poison',
     title: '深山奇草・試毒辨藥',
-    weight: 22,
+    weight: 20,
     conditions: {
-      minAge: 5,
-      maxAge: 15,
+      minAge: 11,
+      maxAge: 17,
       requiresParentBg: ['physician', 'poisoner', 'hermit', 'peasant', 'bandit'],
       once: true,
     },
@@ -340,6 +353,7 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
         resolve: () => ({
           text: '你腹痛發熱整整一夜硬是熬了過來，醒來只覺耳聰目明、尋常毒物再難近身！',
           health: -10,
+          morality: -6,
           fortune: 8,
           skills: { qimen: 6 },
           unlockMartial: true,
@@ -349,22 +363,24 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
       {
         id: 'harvest_green_herb',
         label: '穩妥採下碧綠清香草曬乾煎湯，替全家強身健體',
-        hint: '大補健康，增進山野靈覺',
+        hint: '大補健康與孝心，增山野靈覺',
         isDefault: true,
         resolve: () => ({
           text: '碧草湯清甜潤肺，你與家人整年神清氣爽，對深山草木愈發敏銳。',
           health: 12,
+          morality: 10,
           fortune: 6,
           addTags: ['山野靈覺'],
         }),
       },
       {
         id: 'sell_both_herbs',
-        label: '小心連根挖起兩株奇草，拿去城中大藥房賣給行家',
-        hint: '換取豐厚銀兩與藥理見識',
+        label: '連根挖光兩株奇草拿去城中大藥房高價轉賣',
+        hint: '換取豐厚銀兩，但略損愛惜草木之心',
         resolve: () => ({
           text: '大藥房老掌櫃如獲至寶爽快付了一百一十兩，還順手教了你幾味珍藥炮製法。',
           silver: 110,
+          morality: -6,
           comprehension: 4,
           addTags: ['通曉醫理'],
         }),
@@ -374,10 +390,10 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_night_escort',
     title: '雨夜暗箱・半路託孤',
-    weight: 22,
+    weight: 20,
     conditions: {
-      minAge: 7,
-      maxAge: 15,
+      minAge: 12,
+      maxAge: 17,
       requiresParentBg: ['escort', 'constable', 'hero', 'wanderer', 'bandit'],
       once: true,
     },
@@ -405,6 +421,7 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
         resolve: () => ({
           text: '你憑靈巧手指撬開暗鎖，竟背下了匣中半篇絕密身法與江湖秘聞，事後神不知鬼不覺物歸原主。',
           comprehension: 8,
+          morality: -8,
           skills: { qinggong: 7, qimen: 5 },
           unlockMartial: true,
           addTags: ['深沉城府'],
@@ -426,10 +443,10 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_forbidden_scroll',
     title: '舊閣殘卷・詭異心法',
-    weight: 22,
+    weight: 20,
     conditions: {
-      minAge: 7,
-      maxAge: 15,
+      minAge: 12,
+      maxAge: 17,
       requiresParentBg: ['cultist', 'poisoner', 'hermit', 'noble_sect', 'scholar'],
       once: true,
     },
@@ -481,10 +498,10 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_mountain_oath',
     title: '山崖觀雲・年少立志',
-    weight: 22,
+    weight: 20,
     conditions: {
-      minAge: 6,
-      maxAge: 15,
+      minAge: 11,
+      maxAge: 17,
       requiresParentBg: ['hermit', 'wanderer', 'hero', 'bandit', 'cultist', 'instructor'],
       once: true,
     },
@@ -501,6 +518,7 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
         resolve: () => ({
           text: '你在孤峰迎風練了半日松枝劍，長輩點頭笑稱你眉宇間已見劍客氣象！',
           skills: { sword: 8, qinggong: 5 },
+          morality: 8,
           unlockMartial: true,
           addTags: ['天生劍心'],
         }),
@@ -508,10 +526,11 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
       {
         id: 'vow_palm_strength',
         label: '雙拳互擊震落枝頭松雪，立誓練出一雙開山鐵拳',
-        hint: '拳掌與內功齊進，體魄更壯',
+        hint: '拳掌與內功齊進，氣勢剛猛',
         resolve: () => ({
           text: '你對著山岩反覆試勁直至掌心通紅，長輩順勢傳你一套紮實剛猛拳架！',
           health: 5,
+          morality: -4,
           skills: { palm: 9, neigong: 5 },
           unlockMartial: true,
           addTags: ['天生蠻力'],
@@ -538,8 +557,8 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
     title: '山洪夜襲・塌樑護子',
     weight: 18,
     conditions: {
-      minAge: 6,
-      maxAge: 16,
+      minAge: 9,
+      maxAge: 17,
       once: true,
       custom: (s) => s.fatherAlive || s.motherAlive,
     },
@@ -633,7 +652,7 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
     title: '惡匪破門・夜血驚魂',
     weight: 16,
     conditions: {
-      minAge: 8,
+      minAge: 11,
       maxAge: 18,
       once: true,
       custom: (s) => s.fatherAlive || s.motherAlive,
@@ -742,8 +761,8 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
     title: '樟木舊箱・傳家之物',
     weight: 20,
     conditions: {
-      minAge: 7,
-      maxAge: 16,
+      minAge: 10,
+      maxAge: 17,
       once: true,
       custom: (s) => s.fatherAlive || s.motherAlive,
     },
