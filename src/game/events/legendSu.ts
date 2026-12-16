@@ -99,7 +99,7 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
       once: true,
     },
     description:
-      '循血錢暗查三年，關中血幫竟先在荒鎮客棧破窗圍殺！十餘死士刀抹劇毒，屋樑暗影裡卻有一雙冷眼靜觀你如何破局。',
+      '循「天降金針・蘇半錢」留下的血錢暗查三年，關中血幫竟在荒鎮客棧破窗圍殺！死士刀抹劇毒，屋樑暗影裡正有一雙冷眼靜觀！',
     options: [
       {
         id: 'endure_poison_trace_mastermind',
@@ -200,7 +200,7 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
         id: 'ally_with_su_purge',
         label: '與蘇半錢背靠背迎敵，借針陣清剿惡徒',
         hint: '重傷損名，可獲貼身金針重寶',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '風雪中赤金微針如暴雨傾瀉，惡徒盡數伏誅。你渾身浴血、飽受流言非議，懷中卻多了一隻「半錢金針匣」。',
           health: -22,
           fame: -20,
@@ -211,6 +211,12 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
           addItems: ['半錢金針匣'],
           addTags: ['針魄入微'],
           addTracks: { martial: 4, karma: 2 },
+          setEnding: {
+            id: 'ending_legend_su_reaper',
+            title: '半錢閻王',
+            epitaph: `${s.character.name}於 ${s.age} 歲與天降金針蘇半錢並肩清剿群惡、盡承赤金針匣，從此以半文血錢斷人生死，世稱「半錢閻王」。`,
+            category: 'dark',
+          },
         }),
       },
       {
@@ -219,7 +225,7 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
         hint: '奇門悟性壓場，微傷全收重寶',
         isSecret: true,
         available: (s) => s.skills.qimen >= 65 || s.comprehension >= 85,
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你屈指彈勁與金針凌空織網，瞬點眾敵只誅元兇！蘇半錢罕見一笑，贈你「半錢金針匣」並點通針魄玄奧。',
           health: -8,
           fame: 14,
@@ -231,6 +237,12 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
           addItems: ['半錢金針匣'],
           addTags: ['針魄入微'],
           addTracks: { martial: 4, intrigue: 3 },
+          setEnding: {
+            id: 'ending_legend_su_reaper',
+            title: '半錢閻王',
+            epitaph: `${s.character.name}於 ${s.age} 歲指勁補全赤金針陣、誅盡首惡而承半錢金針匣，殺伐精準震懾武林，留名「半錢閻王」。`,
+            category: 'dark',
+          },
         }),
       },
     ],
@@ -336,7 +348,7 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
       once: true,
     },
     description:
-      '西川奇瘟再起，蘇半錢託你押運劇毒蠱草製藥過黑風嶺。藥車甫入峽谷，囤藥奸商與名門弟子已聯手攔路，斥你替妖醫販毒！',
+      '西川奇瘟再起，「天降金針・蘇半錢」託你押運劇毒蠱草過黑風嶺。藥車甫入峽谷，奸商與名門已聯手攔路斥你替妖醫販毒！',
     options: [
       {
         id: 'taste_poison_force_breakthrough',
@@ -420,7 +432,7 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
         id: 'embrace_kill_and_heal_as_one',
         label: '接匣飛針誅殺縱火首惡，再開鍋救全城',
         hint: '負傷遭懸賞，得金針匣與針魄',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '數十道金芒封住奸商惡弁咽喉，你回身施藥平定西川大疫！官府怒發海捕，百姓卻暗中為你立起長生牌。',
           health: -18,
           fame: -10,
@@ -431,6 +443,12 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
           addItems: ['半錢金針匣'],
           addTags: ['針魄入微', '通曉醫理'],
           addTracks: { craft: 4, karma: 3 },
+          setEnding: {
+            id: 'ending_legend_su_healer',
+            title: '百針活人',
+            epitaph: `${s.character.name}於 ${s.age} 歲承蘇半錢金針匣平定西川大疫、救活滿城蒼生，百姓暗立長生牌位，留名「百針活人」。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -456,7 +474,7 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
         isSecret: true,
         available: (s) =>
           s.tags.includes('百毒不侵') && s.comprehension >= 75,
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你袖中百針齊發精準封住眾暴徒昏穴，無一人喪命便解圍救城！蘇半錢良久無言，親手將針匣繫於你腰間。',
           health: -8,
           morality: 26,
@@ -467,6 +485,12 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
           addItems: ['半錢金針匣'],
           addTags: ['針魄入微'],
           addTracks: { craft: 4, karma: 4 },
+          setEnding: {
+            id: 'ending_legend_su_healer',
+            title: '百針活人',
+            epitaph: `${s.character.name}於 ${s.age} 歲逆用鎖魂灸百針退敵不傷一命、以醫殺同源之境救遍疫城，獲蘇半錢親贈金針匣，史稱「百針活人」。`,
+            category: 'virtue',
+          },
         }),
       },
     ],
@@ -550,7 +574,7 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
       once: true,
     },
     description:
-      '你潛入提刑司廢庫，翻出廿年前名宿屠滅青杏醫谷、只擲半文錢逼死少主之妹的密卷！未及細看，閣外密探已破門滅口！',
+      '你潛入提刑司廢庫，翻出廿年前名宿屠滅醫谷、擲半文錢逼死「天降金針・蘇半錢」胞妹的血案密卷！未及細看，閣外密探已破門滅口！',
     options: [
       {
         id: 'fight_out_with_archives',
@@ -651,7 +675,7 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
         id: 'toast_truth_inherit_box',
         label: '拼合兩半銅錢痛飲冷酒，承其畢生針匣',
         hint: '受試煉傷損名，得金針重寶',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你合錢共飲烈酒，硬扛他三十六針試骨後豁然貫通！蘇半錢鄭重託付「半錢金針匣」，從此江湖再無其名。',
           health: -14,
           fame: -16,
@@ -662,6 +686,12 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
           addItems: ['半錢金針匣'],
           addTags: ['針魄入微'],
           addTracks: { intrigue: 4, martial: 3 },
+          setEnding: {
+            id: 'ending_legend_su_reaper',
+            title: '半錢閻王',
+            epitaph: `${s.character.name}於 ${s.age} 歲拼合半文血錢承接蘇半錢畢生針匣，代其行赤金殺伐之律，令群邪聞風喪膽，史稱「半錢閻王」。`,
+            category: 'dark',
+          },
         }),
       },
       {
@@ -671,7 +701,7 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
         isSecret: true,
         available: (s) =>
           s.comprehension >= 85 || s.tags.includes('通曉醫理'),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你輕按其脈點破廿年執念傷心，反借渡氣手法替他鬆開死結。蘇半錢眼底冰融，親贈「半錢金針匣」與針魄。',
           health: 6,
           morality: 20,
@@ -683,6 +713,12 @@ export const LEGEND_SU_EVENTS: MainEventDef[] = [
           addItems: ['半錢金針匣'],
           addTags: ['針魄入微'],
           addTracks: { craft: 4, karma: 3 },
+          setEnding: {
+            id: 'ending_legend_su_healer',
+            title: '百針活人',
+            epitaph: `${s.character.name}於 ${s.age} 歲以仁心醫理化解蘇半錢廿年心結、承其赤金針匣濟世活人，醫道登峰，留名「百針活人」。`,
+            category: 'virtue',
+          },
         }),
       },
     ],

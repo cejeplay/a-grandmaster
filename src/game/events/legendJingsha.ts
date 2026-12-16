@@ -100,7 +100,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
       once: true,
     },
     description:
-      '當年破廟結怨，三年後魔教護法率數十套著玄鐵假臂的殘廢死士圍死荒坡，咆哮要拿你祭旗引出「七手神尼」！',
+      '當年破廟結怨，三年後魔教護法率數十套著玄鐵假臂的殘廢死士圍死荒坡，咆哮要拿你祭旗引出「七手神尼・靜殺」！',
     options: [
       {
         id: 'pay_blood_toll_and_track',
@@ -199,7 +199,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
         id: 'take_seven_shadow_trial',
         label: '迎難硬接她七道真影快掌，在碎骨間悟道',
         hint: '極重震傷，換取佛珠與佛心',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '七道疾勁震得你雙臂欲碎，剎那萬念澄明竟以指骨化力！靜殺含笑替你戴上「七疤烏木珠」，聯手震退餘孽。',
           health: -26,
           fame: 18,
@@ -210,6 +210,12 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
           addItems: ['七疤烏木珠'],
           addTags: ['七影佛心'],
           addTracks: { martial: 5, karma: 2 },
+          setEnding: {
+            id: 'ending_legend_jingsha_asura',
+            title: '七影修羅',
+            epitaph: `${s.character.name}於 ${s.age} 歲硬接七手神尼靜殺七道真影快掌而不退，碎骨悟道、得傳七疤烏木珠，武威震世，史稱「七影修羅」。`,
+            category: 'legend',
+          },
         }),
       },
       {
@@ -219,7 +225,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
         isSecret: true,
         available: (s) =>
           s.skills.palm >= 70 || s.tags.includes('開山掌聖'),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你不退反進一掌破開六道虛影直扣脈門！靜殺眼中欣慰，替你化解暗傷並傳下「七疤烏木珠」與「七影佛心」。',
           health: -10,
           fame: 22,
@@ -231,6 +237,12 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
           addItems: ['七疤烏木珠'],
           addTags: ['七影佛心'],
           addTracks: { martial: 5, karma: 2 },
+          setEnding: {
+            id: 'ending_legend_jingsha_asura',
+            title: '七影修羅',
+            epitaph: `${s.character.name}於 ${s.age} 歲一掌破開七手神尼六道虛影直扣腕脈，以絕世剛猛折服神尼、承接七疤烏木珠，留名「七影修羅」。`,
+            category: 'legend',
+          },
         }),
       },
     ],
@@ -260,7 +272,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
         label: '強忍酸痛扛起她沉重藥簍，死纏入山',
         hint: '傷勢好轉，初窺正骨與拳掌',
         resolve: () => ({
-          text: '你不顧她冷眼執意背起藥簍同行，靜殺雖寡言少語，替你敷藥時仍順口點撥了幾處筋骨發力竅門。',
+          text: '你不顧她冷眼背起藥簍隨行，靜殺終帶你走入收留殘疾廢武者的深山殘寮，替你敷藥時更點撥幾處筋骨發力竅門。',
           health: 12,
           morality: 12,
           comprehension: 6,
@@ -331,7 +343,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
       once: true,
     },
     description:
-      '再訪深山草寮，裡頭收留二十餘名被挑筋廢武的落難人，連魔教棄卒也在其中！大雪封山藥糧告罄，尋仇豪強竟放火燒林！',
+      '重訪「七手神尼・靜殺」收留殘疾廢武者的深山殘寮，二十餘名落難人尚在養傷，大雪封山藥糧告罄，尋仇豪強竟放火燒林！',
     options: [
       {
         id: 'buy_medicine_and_bribe_militia',
@@ -392,7 +404,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
       once: true,
     },
     description:
-      '雪霽天晴，殘寮眾人重握碗筷。靜殺取下腕上「七疤烏木珠」輕語：「傷人只需一念嗔，救人要七分克制，此珠當歸有溫之人。」',
+      '雪霽天晴，殘寮眾人重握碗筷。「七手神尼・靜殺」取下「七疤烏木珠」輕語：「傷人一念嗔，救人七分克制，此珠歸有溫之人。」',
     options: [
       {
         id: 'take_only_killing_form',
@@ -413,7 +425,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
         id: 'accept_beads_and_palm_truth',
         label: '雙手接過烏木珠，對拆三百招正骨悟道',
         hint: '歷苦淬煉，得佛珠與七影佛心',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你接過猶帶體溫的「七疤烏木珠」，連日對拆三百招正骨快掌，痛極震開舊疾！終悟拆接同源，修成七影佛心。',
           health: -14,
           morality: 22,
@@ -425,6 +437,12 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
           addItems: ['七疤烏木珠'],
           addTags: ['七影佛心'],
           addTracks: { craft: 4, karma: 4 },
+          setEnding: {
+            id: 'ending_legend_jingsha_mercy',
+            title: '慈手渡厄',
+            epitaph: `${s.character.name}於 ${s.age} 歲與七手神尼對拆三百招悟透拆接同源，承七疤烏木珠濟世渡厄，仁心俠骨流芳，史稱「慈手渡厄」。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -451,7 +469,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
         isSecret: true,
         available: (s) =>
           s.tags.includes('通曉醫理') && s.morality >= 45,
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你察覺她常年強收殺勁震裂腕骨，反用七影手法溫養歸骨！靜殺眼泛淚光，將「七疤烏木珠」與佛心全數相傳。',
           health: 10,
           morality: 28,
@@ -463,6 +481,12 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
           addItems: ['七疤烏木珠'],
           addTags: ['七影佛心'],
           addTracks: { craft: 4, karma: 5 },
+          setEnding: {
+            id: 'ending_legend_jingsha_mercy',
+            title: '慈手渡厄',
+            epitaph: `${s.character.name}於 ${s.age} 歲以七影正骨手法反哺治癒七手神尼雙腕舊創，承其七疤烏木珠與慈悲佛心，留名「慈手渡厄」。`,
+            category: 'virtue',
+          },
         }),
       },
     ],
@@ -549,7 +573,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
       once: true,
     },
     description:
-      '野寺重逢，山腳貪官縱馬踐踏香客。靜殺目眥欲裂，竟舉烈香直烙眉心——原來七疤並非受戒，而是她七次強壓屠念的血誓！',
+      '野寺重逢，山腳貪官縱馬踐踏香客。「七手神尼・靜殺」目眥欲裂舉香烙眉——原來七疤非戒，而是七次強壓屠念的血誓！',
     options: [
       {
         id: 'grab_burning_incense_barehanded',
@@ -618,7 +642,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
         label: '趁她迷離逆吸煞氣入脈，強奪烏木佛珠',
         hint: '墮魔損名，強奪佛珠與兇功',
         isDefault: true,
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你逆吸七影煞氣扯斷「七疤烏木珠」揚長而去！自此掌勁狠辣震懾武林，心中卻永遠埋下嗜血魔根。',
           health: -18,
           morality: -34,
@@ -628,13 +652,19 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
           addItems: ['七疤烏木珠'],
           addTags: ['魔氣入體', '孤僻執念'],
           addTracks: { martial: 4, intrigue: 2 },
+          setEnding: {
+            id: 'ending_legend_jingsha_asura',
+            title: '七影修羅',
+            epitaph: `${s.character.name}於 ${s.age} 歲在霜降鐘樓逆吸七手神尼畢生煞氣、強奪七疤烏木珠，七影兇掌震懾武林，世稱「七影修羅」。`,
+            category: 'legend',
+          },
         }),
       },
       {
         id: 'suppress_madness_with_zen',
         label: '盤膝運真元誦清心梵音，溫潤疏導殺氣',
         hint: '內腑受損，得佛珠並祛暗傷',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '三更苦熬你咳血數口，終將滔天狂氣化作繞指柔勁！靜殺眉心七疤似淡三分，含笑贈珠印證「七影佛心」。',
           health: -22,
           morality: 26,
@@ -646,13 +676,19 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
           addItems: ['七疤烏木珠'],
           addTags: ['七影佛心', '清心寡慾'],
           addTracks: { karma: 5 },
+          setEnding: {
+            id: 'ending_legend_jingsha_mercy',
+            title: '慈手渡厄',
+            epitaph: `${s.character.name}於 ${s.age} 歲以清心梵音溫潤疏導七手神尼滔天殺念，助其渡過心魔大劫並受贈烏木佛珠，史稱「慈手渡厄」。`,
+            category: 'virtue',
+          },
         }),
       },
       {
         id: 'endure_seven_shadow_mad_fists',
         label: '寸步不退硬扛七影瘋拳，逼散其心魔',
         hint: '承受重創，拳掌大成得重寶',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '石柱崩裂間你骨裂血染青磚仍一步不讓！直到她力盡跪哭、心魔冰消，親手交付「七疤烏木珠」與七影佛心。',
           health: -34,
           fame: 18,
@@ -664,6 +700,12 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
           addItems: ['七疤烏木珠'],
           addTags: ['七影佛心', '暗傷纏身'],
           addTracks: { martial: 5, karma: 3 },
+          setEnding: {
+            id: 'ending_legend_jingsha_asura',
+            title: '七影修羅',
+            epitaph: `${s.character.name}於 ${s.age} 歲寸步不退硬扛七手神尼靜殺七影瘋拳，以血肉之軀震散其心魔並盡得真傳，留名「七影修羅」。`,
+            category: 'legend',
+          },
         }),
       },
       {
@@ -676,7 +718,7 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
             s.tags.includes('清心寡慾') ||
             s.tags.includes('出家僧人')) &&
           s.comprehension >= 80,
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你一聲清喝「七疤非罪，乃大慈大悲！」震散漫天煞氣。靜殺含淚卸下「七疤烏木珠」，徹夜印證圓滿佛心。',
           health: -8,
           morality: 30,
@@ -688,6 +730,12 @@ export const LEGEND_JINGSHA_EVENTS: MainEventDef[] = [
           addItems: ['七疤烏木珠'],
           addTags: ['七影佛心'],
           addTracks: { karma: 5, martial: 4 },
+          setEnding: {
+            id: 'ending_legend_jingsha_mercy',
+            title: '慈手渡厄',
+            epitaph: `${s.character.name}於 ${s.age} 歲以一聲無相禪喝震碎七手神尼數十年心魔，印證圓滿七影佛心、慈手渡人，留名「慈手渡厄」。`,
+            category: 'virtue',
+          },
         }),
       },
     ],

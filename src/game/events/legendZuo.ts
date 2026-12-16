@@ -156,7 +156,7 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
         id: 'zuo_a3_inherit_art',
         label: '硬承玄剪試脈之痛，接過剪刀與移脈絕學',
         hint: '損耗氣血，得奇門重寶',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '玄剪遊走大穴痛徹心扉，陳年鬱結卻豁然開解。天明他踏霧遠去，案上獨留「玄鐵剪紙刀」與「剪紙移脈」秘譜。',
           health: -18,
           comprehension: 14,
@@ -166,13 +166,19 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           addItems: ['玄鐵剪紙刀'],
           addTags: ['剪紙移脈'],
           addTracks: { intrigue: 3, craft: 3 },
+          setEnding: {
+            id: 'ending_legend_zuo_shears',
+            title: '玄剪奪命',
+            epitaph: `${s.character.name}於寒露鬼市硬承玄剪試脈之痛，於 ${s.age} 歲盡得紙換命・左半臉「玄鐵剪紙刀」與剪紙移脈絕學，隔空一剪可定生死，令江湖聞風色變。`,
+            category: 'dark',
+          },
         }),
       },
       {
         id: 'zuo_a3_dominate_market',
         label: '接刀坐鎮鬼市高臺，以移脈之威聚斂財勢',
         hint: '名節受損，換巨財與重寶',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你執「玄鐵剪紙刀」坐鎮鬼市，隔空一剪令久病巨賈神清，金銀如潮湧來，世人既畏且懼你的「剪紙移脈」。',
           silver: randInt(950, 1350),
           fame: -20,
@@ -183,6 +189,12 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           addItems: ['玄鐵剪紙刀'],
           addTags: ['剪紙移脈', '深沉城府'],
           addTracks: { commerce: 4, intrigue: 2 },
+          setEnding: {
+            id: 'ending_legend_zuo_shears',
+            title: '玄剪奪命',
+            epitaph: `${s.character.name}執「玄鐵剪紙刀」坐鎮鬼市高臺，於 ${s.age} 歲憑剪紙移脈聚斂巨財、號令暗市，正邪豪門無不敬畏三分。`,
+            category: 'dark',
+          },
         }),
       },
       {
@@ -210,7 +222,7 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           s.skills.qimen >= 40 ||
           s.comprehension >= 75 ||
           s.tags.includes('通曉醫理'),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你反執玄剪連點三穴，替他逼出十年黑氣。左半臉怔望回溫的右掌，長嘆著將積蓄、「玄鐵剪紙刀」與全篇心法相授！',
           health: 10,
           comprehension: 18,
@@ -221,6 +233,12 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           addItems: ['玄鐵剪紙刀'],
           addTags: ['剪紙移脈', '通曉醫理'],
           addTracks: { craft: 4, karma: 3 },
+          setEnding: {
+            id: 'ending_legend_zuo_curse',
+            title: '移脈承咒',
+            epitaph: `${s.character.name}於寒露鬼市反執玄剪逆運歸元、逼出左半臉十年死結，於 ${s.age} 歲承其鐵剪與全篇移脈心法，化詭術為回春仁術。`,
+            category: 'virtue',
+          },
         }),
       },
     ],
@@ -371,7 +389,7 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
         id: 'zuo_b3_accept_shears',
         label: '當眾凌空接下玄剪，承繼移脈秘傳震懾宵小',
         hint: '大振名望，獲重寶與絕學',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你穩穩接住「玄鐵剪紙刀」，朱家伏法、冤案昭雪！昔日污水一夜洗淨，江湖傳頌你慧眼如炬並得「剪紙移脈」。',
           fame: 24,
           morality: 16,
@@ -381,6 +399,12 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           addItems: ['玄鐵剪紙刀'],
           addTags: ['剪紙移脈'],
           addTracks: { intrigue: 3, martial: 3 },
+          setEnding: {
+            id: 'ending_legend_zuo_shears',
+            title: '玄剪奪命',
+            epitaph: `${s.character.name}於中元夜宴凌空接下左半臉「玄鐵剪紙刀」，於 ${s.age} 歲承繼移脈秘傳震懾宵小，一剪定氣海之威名遍傳九州。`,
+            category: 'dark',
+          },
         }),
       },
       {
@@ -388,7 +412,7 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
         label: '分濟朱氏抄家銀予遺孤，請授剪脈辨毒心法',
         hint: '正氣名望齊飛，兼得賞銀',
         isDefault: true,
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你將抄家銀大半撫卹遺孤，左半臉在屋簷罕見斂笑，拋下「玄鐵剪紙刀」與「剪紙移脈」口訣：「此刀歸你才不算蒙塵！」',
           silver: randInt(320, 520),
           fame: 30,
@@ -398,6 +422,12 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           addItems: ['玄鐵剪紙刀'],
           addTags: ['剪紙移脈', '俠義肝膽'],
           addTracks: { karma: 4, intrigue: 2 },
+          setEnding: {
+            id: 'ending_legend_zuo_curse',
+            title: '移脈承咒',
+            epitaph: `${s.character.name}於中元夜宴洗雪血紙冤案並分濟抄家銀撫卹遺孤，於 ${s.age} 歲獲左半臉託付「玄鐵剪紙刀」與移脈心法，俠名傳遍州府。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -424,7 +454,7 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           s.comprehension >= 70 ||
           s.fame >= 55 ||
           s.tags.includes('四海人脈'),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你早將帳冊暗送巡按與群豪，一夜端盡朱家背後邪教！左半臉雙手奉上「玄鐵剪紙刀」，將「剪紙移脈」全數託付於你。',
           fame: 36,
           morality: 24,
@@ -435,6 +465,12 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           addItems: ['玄鐵剪紙刀'],
           addTags: ['剪紙移脈', '四海人脈'],
           addTracks: { intrigue: 4, karma: 4 },
+          setEnding: {
+            id: 'ending_legend_zuo_curse',
+            title: '移脈承咒',
+            epitaph: `${s.character.name}於 ${s.age} 歲聯手群豪與巡按連根拔除嫁禍邪教、還左半臉清白，受託「玄鐵剪紙刀」與剪紙移脈，智勇仁義冠絕一時。`,
+            category: 'virtue',
+          },
         }),
       },
     ],
@@ -522,7 +558,7 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
       once: true,
     },
     description:
-      '三載後大雪破廟重逢，他左臂已僵紫。原來他曾以紙人移脈替師弟承接「屍蠟蝕脈咒」才半面如屍！此刻雪幕驟亂，下咒仇家殺至。',
+      '大雪破廟重逢「紙換命・左半臉」，他左臂已僵紫——當年為救師弟硬承「屍蠟蝕脈咒」才半面如屍！此刻雪幕驟亂，仇家殺至。',
     options: [
       {
         id: 'zuo_c2_lure_enemies',
@@ -592,7 +628,7 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
         id: 'zuo_c3_break_curse',
         label: '聯手佈九宮紙陣，逆轉寒毒救他一命',
         hint: '損耗元氣，得重寶與奇術',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '九宮紙人破曉化煙，他左頰屍斑竟褪去大半！劫後重生的他奉上「玄鐵剪紙刀」與「剪紙移脈」心法，飄然隱跡青山。',
           health: -20,
           morality: 28,
@@ -603,6 +639,12 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           addItems: ['玄鐵剪紙刀'],
           addTags: ['剪紙移脈', '通曉醫理'],
           addTracks: { karma: 4, craft: 4 },
+          setEnding: {
+            id: 'ending_legend_zuo_curse',
+            title: '移脈承咒',
+            epitaph: `${s.character.name}於秋分無字墳前與左半臉佈九宮紙陣逆轉屍蠟死咒、救其一命，於 ${s.age} 歲承接玄剪與移脈心法，仁心改命留為佳話。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -638,6 +680,12 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           addItems: ['玄鐵剪紙刀'],
           addTags: ['剪紙移脈', '赤子仁心'],
           addTracks: { karma: 4, intrigue: 2 },
+          setEnding: {
+            id: 'ending_legend_zuo_curse',
+            title: '移脈承咒',
+            epitaph: `${s.character.name}於 ${s.age} 歲散金修塚立碑、尋訪蒙救百姓替左半臉洗清半生罵名，終令「玄鐵剪紙刀」與剪紙移脈成為濟世傳奇。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -649,7 +697,7 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           s.skills.neigong >= 45 ||
           s.tags.includes('百毒不侵') ||
           s.tags.includes('玄陰寒脈'),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你將三十年屍蠟寒毒引入周天反煉，徹底滌清其半身死氣！他恢復常容，盡贈「玄鐵剪紙刀」與「剪紙移脈」絕學。',
           health: 22,
           comprehension: 20,
@@ -661,6 +709,12 @@ export const LEGEND_ZUO_EVENTS: MainEventDef[] = [
           addItems: ['玄鐵剪紙刀'],
           addTags: ['剪紙移脈', '通曉醫理'],
           addTracks: { craft: 4, karma: 4, martial: 3 },
+          setEnding: {
+            id: 'ending_legend_zuo_curse',
+            title: '移脈承咒',
+            epitaph: `${s.character.name}以深厚內元反煉三十年屍蠟寒毒、徹底根治左半臉半面死疾，於 ${s.age} 歲盡得其玄剪與移脈絕學，大仁大勇動容武林。`,
+            category: 'virtue',
+          },
         }),
       },
     ],

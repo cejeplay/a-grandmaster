@@ -147,7 +147,7 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
         id: 'hu_a3_inherit_chopsticks',
         label: '拜受玄竹雙箸，修習夾兵封喉與吞毒化勁',
         hint: '祛傷大增拳奇內，得寶箸奇脈',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你接過寒潤的「玄竹雙箸」，於松風間練成夾兵點穴與化毒入氣！三日功成舊傷盡癒，你已凝成「毒饕奇脈」！',
           health: 12,
           fame: 20,
@@ -157,6 +157,12 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
           addTags: ['毒饕奇脈'],
           removeTags: ['暗傷纏身'],
           addTracks: { martial: 4, whimsy: 2 },
+          setEnding: {
+            id: 'ending_legend_hu_glutton',
+            title: '萬毒饕神',
+            epitaph: `${s.character.name}於懸崖破亭拜受封喉魔・胡不飽「玄竹雙箸」，於 ${s.age} 歲練成夾兵封喉與吞毒化勁、凝就毒饕奇脈，江湖尊為一代奇俠怪傑。`,
+            category: 'legend',
+          },
         }),
       },
       {
@@ -201,7 +207,7 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
         available: (st) =>
           st.tags.includes('百毒不侵') &&
           (st.skills.qimen >= 45 || st.skills.palm >= 45),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '破亭內箸影如雨，你硬接百招封喉奇勁更化毒為醇厚真元！胡不飽拍案叫絕，替你震散宿疾，盡贈「玄竹雙箸」與「毒饕奇脈」！',
           health: 20,
           fame: 26,
@@ -212,6 +218,12 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
           addTags: ['毒饕奇脈'],
           removeTags: ['暗傷纏身'],
           addTracks: { martial: 5, whimsy: 3 },
+          setEnding: {
+            id: 'ending_legend_hu_glutton',
+            title: '萬毒饕神',
+            epitaph: `${s.character.name}以百毒不侵之軀與胡不飽對點百招、逆毒化作真元，於 ${s.age} 歲盡承「玄竹雙箸」與毒饕奇脈，百毒難侵、威震南北。`,
+            category: 'legend',
+          },
         }),
       },
     ],
@@ -375,7 +387,7 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
         id: 'hu_b3_take_chopsticks',
         label: '收下玄竹雙箸，誓替他專敲貪官惡霸飯碗',
         hint: '名義拳奇大漲，得寶箸與奇脈',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '胡不飽大笑將「玄竹雙箸」拍入你掌心並親授食氣制敵術！自此凡有囤糧惡霸聽聞雙箸聲，無不膽寒吐糧！',
           health: 10,
           morality: 26,
@@ -385,6 +397,12 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
           addItems: ['玄竹雙箸'],
           addTags: ['毒饕奇脈'],
           addTracks: { karma: 4, martial: 2 },
+          setEnding: {
+            id: 'ending_legend_hu_hero',
+            title: '大鍋魔俠',
+            epitaph: `${s.character.name}承接胡不飽「玄竹雙箸」與魔名赤膽，於 ${s.age} 歲立誓專敲貪官惡霸飯碗，以兇名行善舉，萬家百姓暗奉長生香火。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -392,9 +410,9 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
         label: '出銀修渠並遞貪官罪證，婉拒隨身寶箸',
         hint: '略破財，換極高聲望與福報',
         isDefault: true,
-        resolve: (st) => ({
+        resolve: (s) => ({
           text: '你出資修通山谷水渠免去旱患，並將貪官罪證直遞京城令其伏法！萬家燈火之間，你的清名傳遍九州。',
-          silver: -Math.min(st.silver, 180),
+          silver: -Math.min(s.silver, 180),
           morality: 32,
           fame: 30,
           fortune: 12,
@@ -402,6 +420,12 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
           unlockMartial: true,
           addTags: ['赤子仁心'],
           addTracks: { karma: 5 },
+          setEnding: {
+            id: 'ending_legend_hu_hero',
+            title: '大鍋魔俠',
+            epitaph: `${s.character.name}與胡不飽歷經荒年劫倉之險後，於 ${s.age} 歲出資修渠免去旱患並令貪官伏法，萬家燈火之間留下大鍋濟世之俠名。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -413,7 +437,7 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
           st.morality >= 55 ||
           st.tags.includes('俠義肝膽') ||
           st.tags.includes('赤子仁心'),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '胡不飽見你半生仁義不改，端兩大碗熱肉粥與你結為異姓兄弟，以奇氣拔除你暗傷並傾授「玄竹雙箸」與「毒饕奇脈」！',
           health: 22,
           morality: 30,
@@ -424,6 +448,12 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
           addTags: ['毒饕奇脈'],
           removeTags: ['暗傷纏身'],
           addTracks: { karma: 5, martial: 3 },
+          setEnding: {
+            id: 'ending_legend_hu_hero',
+            title: '大鍋魔俠',
+            epitaph: `${s.character.name}於 ${s.age} 歲在百斤大鐵鍋前與胡不飽舉粥結義，盡承雙箸奇脈而初心不改，寧負魔名亦護天下饑民，赤膽照映九州。`,
+            category: 'virtue',
+          },
         }),
       },
     ],
@@ -568,7 +598,7 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
         id: 'hu_c3_master_formula',
         label: '共參殘脈逆生古方，受贈玄竹雙箸成奇脈',
         hint: '祛傷大增氣悟武，得寶箸奇脈',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '春雨敲窗，你與胡不飽挑燈悟透化毒補元奇法！臨別受贈「玄竹雙箸」，體內暗傷盡消，一舉煉成「毒饕奇脈」！',
           health: 20,
           comprehension: 14,
@@ -580,13 +610,19 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
           addTags: ['毒饕奇脈'],
           removeTags: ['暗傷纏身'],
           addTracks: { craft: 3, martial: 3 },
+          setEnding: {
+            id: 'ending_legend_hu_glutton',
+            title: '萬毒饕神',
+            epitaph: `${s.character.name}於江南春雨中與胡不飽共參殘脈逆生古方，於 ${s.age} 歲受贈「玄竹雙箸」並煉成毒饕奇脈，化百毒為生機，名動武林。`,
+            category: 'legend',
+          },
         }),
       },
       {
         id: 'hu_c3_publish_cure',
         label: '接下玄竹雙箸，將古毒轉藥救方刊刻濟世',
         hint: '名義暴漲，得寶箸醫理與酬銀',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你將解毒修脈古方刊刻分贈九州醫館，活人無數！胡不飽笑把「玄竹雙箸」贈你，隱姓埋名開起一間熱粥小鋪。',
           health: 12,
           morality: 28,
@@ -597,6 +633,12 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
           addItems: ['玄竹雙箸'],
           addTags: ['通曉醫理'],
           addTracks: { karma: 4, craft: 2 },
+          setEnding: {
+            id: 'ending_legend_hu_hero',
+            title: '大鍋魔俠',
+            epitaph: `${s.character.name}於 ${s.age} 歲接下「玄竹雙箸」，並將胡不飽以毒轉藥的救命古方刊刻九州醫館，活人無數，一碗熱粥暖遍江湖。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -625,7 +667,7 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
           st.comprehension >= 70 ||
           st.tags.includes('通曉醫理') ||
           st.tags.includes('百毒不侵'),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你一眼點出古方所缺寒潭蓮心，一碗藥湯竟徹底拔除他卅年蝕胃宿疾！胡不飽老淚縱橫，傾贈「玄竹雙箸」與雙重奇脈！',
           health: 28,
           comprehension: 18,
@@ -638,6 +680,12 @@ export const LEGEND_HU_EVENTS: MainEventDef[] = [
           addTags: ['毒饕奇脈', '百毒不侵'],
           removeTags: ['暗傷纏身'],
           addTracks: { craft: 4, karma: 4 },
+          setEnding: {
+            id: 'ending_legend_hu_hero',
+            title: '大鍋魔俠',
+            epitaph: `${s.character.name}以寒潭蓮心補全古方、徹底根除胡不飽卅年蝕胃宿疾，於 ${s.age} 歲盡得雙箸奇脈，一盞清粥化盡江湖戾氣與苦厄。`,
+            category: 'virtue',
+          },
         }),
       },
     ],

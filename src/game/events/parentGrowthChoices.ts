@@ -408,10 +408,11 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
         hint: '重信守諾，結下神秘江湖善緣',
         isDefault: true,
         resolve: () => ({
-          text: '三日後蒙面客安然脫險回來取匣，感念你膽識過人，留下一件貼身保命軟甲作謝禮！',
-          morality: 8,
+          text: '三日後蒙面客安然脫險回來取匣，感念你膽識過人，留下一袋酬銀與江湖密信作謝禮！',
+          silver: 180,
+          morality: 10,
           fortune: 8,
-          addItems: ['金絲軟甲'],
+          addTags: ['俠義肝膽'],
         }),
       },
       {
@@ -555,12 +556,15 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_disaster_rescue',
     title: '山洪夜襲・塌樑護子',
-    weight: 18,
+    weight: 9,
     conditions: {
       minAge: 9,
       maxAge: 17,
       once: true,
-      custom: (s) => s.fatherAlive || s.motherAlive,
+      custom: (s) =>
+        (s.fatherAlive || s.motherAlive) &&
+        !s.triggeredEvents.includes('pchoice_bandit_raid_home') &&
+        !s.triggeredEvents.includes('pchoice_family_heirloom_scripture'),
     },
     description: (s) => {
       const target = s.fatherAlive
@@ -650,12 +654,15 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_bandit_raid_home',
     title: '惡匪破門・夜血驚魂',
-    weight: 16,
+    weight: 9,
     conditions: {
       minAge: 11,
       maxAge: 18,
       once: true,
-      custom: (s) => s.fatherAlive || s.motherAlive,
+      custom: (s) =>
+        (s.fatherAlive || s.motherAlive) &&
+        !s.triggeredEvents.includes('pchoice_disaster_rescue') &&
+        !s.triggeredEvents.includes('pchoice_family_heirloom_scripture'),
     },
     description: (s) => {
       const target = s.motherAlive
@@ -759,12 +766,15 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
   {
     id: 'pchoice_family_heirloom_scripture',
     title: '樟木舊箱・傳家之物',
-    weight: 20,
+    weight: 10,
     conditions: {
       minAge: 10,
       maxAge: 17,
       once: true,
-      custom: (s) => s.fatherAlive || s.motherAlive,
+      custom: (s) =>
+        (s.fatherAlive || s.motherAlive) &&
+        !s.triggeredEvents.includes('pchoice_disaster_rescue') &&
+        !s.triggeredEvents.includes('pchoice_bandit_raid_home'),
     },
     description: (s) => {
       const who =

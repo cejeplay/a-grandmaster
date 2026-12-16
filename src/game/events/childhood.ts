@@ -20,7 +20,9 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
         : s.motherAlive
           ? `母親${s.character.mother.name}`
           : '家中長輩';
-      return `廟會上，${p}省吃儉用只買了一串糖葫蘆給你。剛咬第一口，巷角一個光腳發抖的小乞兒便直勾勾盯著你手裡的紅果吞口水。`;
+      return s.silver >= 800
+        ? `廟會人聲鼎沸，${p}替你買下攤上最後一串糖葫蘆。剛咬第一口，巷角一個光腳發抖的小乞兒便直勾勾盯著你手裡的紅果吞口水。`
+        : `廟會上，${p}省吃儉用只買了一串糖葫蘆給你。剛咬第一口，巷角一個光腳發抖的小乞兒便直勾勾盯著你手裡的紅果吞口水。`;
     },
     options: [
       {
@@ -123,8 +125,10 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
       maxAge: 10,
       once: true,
     },
-    description:
-      '暴雨傾盆，一隻渾身濕透的瘸腿小黃狗縮在你家屋簷下嗚嗚發抖。家中長輩皺眉嘆氣，說自家吃飯都緊巴，絕不准再多養一張嘴。',
+    description: (s) =>
+      s.silver >= 800
+        ? '暴雨傾盆，一隻滿身泥濘的瘸腿小黃狗縮在你家屋簷下嗚嗚發抖。家中長輩嫌野狗太髒太晦氣，嚴令絕不准牠踏進院門半步。'
+        : '暴雨傾盆，一隻渾身濕透的瘸腿小黃狗縮在你家屋簷下嗚嗚發抖。家中長輩皺眉嘆氣，說自家吃飯都緊巴，絕不准再多養一張嘴。',
     options: [
       {
         id: 'hide_feed_puppy',
@@ -172,6 +176,7 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     conditions: {
       minAge: 5,
       maxAge: 10,
+      maxSilver: 700,
       requiresParentBg: [
         'beggar',
         'peasant',
@@ -243,6 +248,7 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     conditions: {
       minAge: 5,
       maxAge: 10,
+      minSilver: 500,
       requiresParentBg: [
         'merchant',
         'official',
@@ -380,6 +386,7 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     conditions: {
       minAge: 4,
       maxAge: 10,
+      maxSilver: 600,
       once: true,
     },
     description:
@@ -679,6 +686,7 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     conditions: {
       minAge: 4,
       maxAge: 10,
+      maxSilver: 600,
       once: true,
     },
     description:
@@ -848,8 +856,10 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
       maxAge: 12,
       once: true,
     },
-    description:
-      '鎮上富家少爺寫不出私塾先生佈置的長篇策論，私下塞來二十兩銀子求你連夜替他代筆——這筆錢能幫家裡還清舊債，但一旦被先生查出兩人皆會受責。',
+    description: (s) =>
+      s.silver >= 800
+        ? '鎮上富家少爺寫不出私塾先生佈置的長篇策論，私下塞來二十兩銀子求你連夜替他代筆——這筆私房錢夠買不少好玩的物件，但一旦被先生查出兩人皆會受責。'
+        : '鎮上富家少爺寫不出私塾先生佈置的長篇策論，私下塞來二十兩銀子求你連夜替他代筆——這筆錢能幫家裡還清舊債，但一旦被先生查出兩人皆會受責。',
     options: [
       {
         id: 'refuse_and_study',

@@ -110,6 +110,18 @@ export const ACHIEVEMENT_CATALOG: AchievementCatalogEntry[] = [
   { id: 'ending_underdog_simple_blessing', title: '傻福通天', group: '市井醫商', clue: '悟性或機緣偏低並累積凡胎印記，以笨辦法鑿開靈泉' },
   { id: 'ending_underdog_defy_fate', title: '手掰天命', group: '市井醫商', clue: '命途坎坷卻毫無退縮，憑雙手硬生生逆轉絕境' },
   { id: 'ending_conman_escape', title: '江湖騙聖', group: '市井醫商', clue: '群雄誤拜為盟主之際，收齊賀禮連夜溜之大吉' },
+
+  // ===== 江湖禁忌大人物傳承（5 位 × 各 2 項 ＝ 10 項） =====
+  { id: 'ending_legend_su_reaper', title: '半錢閻王', group: '正邪權謀', clue: '與天降金針・蘇半錢共踏血針復仇之道，承繼半錢奪命傳說' },
+  { id: 'ending_legend_su_healer', title: '百針活人', group: '市井醫商', clue: '隨天降金針・蘇半錢疫城鎖魂救世，悟透醫殺同源之理' },
+  { id: 'ending_legend_jingsha_asura', title: '七影修羅', group: '武道破界', clue: '硬破七手神尼・靜殺七道快掌或承接其拆骨殺威' },
+  { id: 'ending_legend_jingsha_mercy', title: '慈手渡厄', group: '市井醫商', clue: '助七手神尼・靜殺護住荒山殘寮或平息其心魔殺意' },
+  { id: 'ending_legend_chen_sword', title: '九步劍尊', group: '武道破界', clue: '於九步血陣或開棺見劍之刻，承繼背棺書生・陳九步劍道衣缽' },
+  { id: 'ending_legend_chen_keeper', title: '孤魂守墓', group: '正邪權謀', clue: '伴背棺書生・陳九步雨夜護義莊、雪邊關廿年冤案' },
+  { id: 'ending_legend_hu_glutton', title: '萬毒饕神', group: '奇人異稟', clue: '隨封喉魔・胡不飽食毒煉脈，承繼玄竹雙箸威震武林' },
+  { id: 'ending_legend_hu_hero', title: '大鍋魔俠', group: '市井醫商', clue: '助封喉魔・胡不飽荒年熬粥救民或解開其地牢蝕胃宿疾' },
+  { id: 'ending_legend_zuo_shears', title: '玄剪奪命', group: '正邪權謀', clue: '看破紙換命・左半臉血紙詭局，盡得玄鐵剪刀奪氣絕學' },
+  { id: 'ending_legend_zuo_curse', title: '移脈承咒', group: '奇人異稟', clue: '替紙換命・左半臉分擔屍蠟死咒或洗雪州府乾屍奇冤' },
 ];
 
 export const ACHIEVEMENT_GROUPS: AchievementGroup[] = [

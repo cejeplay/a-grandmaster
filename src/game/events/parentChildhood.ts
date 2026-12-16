@@ -86,13 +86,22 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     backgrounds: ['beggar', 'peasant', 'vendor', 'wanderer'],
     weight: 10,
     once: true,
-    resolve: (s, p) => ({
-      text: `暴雪封路斷糧三日，${p.role}${p.name}把最後半塊乾糧讓給你。你在飢寒交迫中死裡逃生，雖凍壞了底子，心智卻陡然早熟，更隱約覺得大難不死必有後福。`,
-      health: -randInt(9, 14),
-      silver: -Math.min(s.silver, randInt(4, 15)),
-      comprehension: randInt(9, 13),
-      fortune: randInt(9, 13),
-    }),
+    resolve: (s, p) =>
+      s.silver >= 700
+        ? {
+            text: `暴雪封路三日，你隨${p.role}${p.name}把府中多餘熱粥與乾糧分給街頭受凍流民，見盡人間疾苦，心智陡然早熟。`,
+            silver: -Math.min(s.silver, randInt(25, 60)),
+            comprehension: randInt(9, 13),
+            fortune: randInt(9, 13),
+            morality: 6,
+          }
+        : {
+            text: `暴雪封路斷糧三日，${p.role}${p.name}把最後半塊乾糧讓給你。你在飢寒交迫中死裡逃生，雖凍壞了底子，心智卻陡然早熟，更隱約覺得大難不死必有後福。`,
+            health: -randInt(9, 14),
+            silver: -Math.min(s.silver, randInt(4, 15)),
+            comprehension: randInt(9, 13),
+            fortune: randInt(9, 13),
+          },
   },
   {
     // 大加機緣、減悟性：貪玩看熱鬧卻撞彩

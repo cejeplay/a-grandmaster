@@ -323,11 +323,11 @@ export const SILVER_TIER_MAIN_EVENTS: MainEventDef[] = [
   {
     id: 'silver_t3_underground_vault_auction',
     title: '千金密會・絕世奇珍',
-    weight: 20,
+    weight: 10,
     conditions: {
       minAge: 24,
       maxAge: 64,
-      minSilver: 1600,
+      minSilver: 2200,
       once: true,
     },
     description:

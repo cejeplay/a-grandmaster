@@ -148,7 +148,7 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
         id: 'chen_a3_duel_and_break',
         label: '九步內與他疾攻十招，再聯手斬旗破陣',
         hint: '負傷搏殺，得寶尺與九步劍意',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '高台九步間尺劍激盪十招，隨後二人齊下斬斷敵軍帥旗殺出重圍！臨別他贈「九步鐵棺尺」，你亦悟透「九步劍意」。',
           health: -16,
           skills: { sword: 18, qinggong: 14, neigong: 10 },
@@ -158,6 +158,12 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           addItems: ['九步鐵棺尺'],
           addTags: ['九步劍意'],
           addTracks: { martial: 4 },
+          setEnding: {
+            id: 'ending_legend_chen_sword',
+            title: '九步劍尊',
+            epitaph: `${s.character.name}與背棺書生・陳九步於邊城高台九步較鋒、聯手斬旗破敵，於 ${s.age} 歲承接「九步鐵棺尺」並悟透九步劍意，自此腳下九步皆成絕域，威震武林。`,
+            category: 'legend',
+          },
         }),
       },
       {
@@ -203,7 +209,7 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           st.skills.sword >= 55 ||
           st.skills.qinggong >= 55 ||
           st.tags.includes('天生劍心'),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你踏出同源九步，尺劍交鳴一擊震翻敵騎數十！陳九步仰天大笑，將「九步鐵棺尺」與畢生劍道精義盡數相託！',
           health: -8,
           comprehension: 8,
@@ -214,6 +220,12 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           addItems: ['九步鐵棺尺'],
           addTags: ['九步劍意'],
           addTracks: { martial: 5 },
+          setEnding: {
+            id: 'ending_legend_chen_sword',
+            title: '九步劍尊',
+            epitaph: `${s.character.name}以絕世劍心合鳴九步殺陣、雙鋒震潰鐵騎，於 ${s.age} 歲盡承陳九步畢生劍道與「九步鐵棺尺」，九步之內天下無雙。`,
+            category: 'legend',
+          },
         }),
       },
     ],
@@ -377,9 +389,9 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
         id: 'chen_b3_clear_name_ruler',
         label: '出資立萬民碑雪其惡名，承接九步鐵棺尺',
         hint: '略費銀兩，大增聲望並得寶尺',
-        resolve: (st) => ({
+        resolve: (s) => ({
           text: '你請石匠將偽君子盜墓鐵證刻入萬民碑，流言一夕盡散！陳九步長舒濁氣，將「九步鐵棺尺」與劍訣鄭重相贈。',
-          silver: -Math.min(st.silver, 150),
+          silver: -Math.min(s.silver, 150),
           fame: 28,
           morality: 26,
           skills: { sword: 14, qinggong: 12 },
@@ -387,6 +399,12 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           addItems: ['九步鐵棺尺'],
           addTags: ['九步劍意'],
           addTracks: { karma: 4 },
+          setEnding: {
+            id: 'ending_legend_chen_keeper',
+            title: '孤魂守墓',
+            epitaph: `${s.character.name}於邊城碑林立萬民碑洗雪陳九步惡名、告慰百座邊軍英靈，於 ${s.age} 歲承接「九步鐵棺尺」，以俠骨守望九州忠魂。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -394,7 +412,7 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
         label: '婉拒重寶，將邊軍染血銘牌逐一送返遺孤',
         hint: '仁義天運大漲，養身得仁心',
         isDefault: true,
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你花一年走遍州府送回烈士銅牌，每交出一枚心境便更澄明，江湖處處傳頌你的高義，真氣亦自成圓融！',
           morality: 30,
           fame: 24,
@@ -404,6 +422,12 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           unlockMartial: true,
           addTags: ['赤子仁心'],
           addTracks: { karma: 5 },
+          setEnding: {
+            id: 'ending_legend_chen_keeper',
+            title: '孤魂守墓',
+            epitaph: `${s.character.name}婉拒神兵重寶，於 ${s.age} 歲走遍州府將邊軍染血銘牌逐一送返遺孤，與陳九步同守孤魂大義，高風亮節傳頌千秋。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -415,7 +439,7 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           st.morality >= 50 ||
           st.tags.includes('赤子仁心') ||
           st.tags.includes('俠義肝膽'),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '陳九步見你赤誠如一，慨然舉碗祭碑結義，以內力替你震散陳年暗傷，更將「九步鐵棺尺」與「九步劍意」傾囊相授！',
           health: 15,
           morality: 28,
@@ -426,6 +450,12 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           addTags: ['九步劍意'],
           removeTags: ['暗傷纏身'],
           addTracks: { martial: 4, karma: 4 },
+          setEnding: {
+            id: 'ending_legend_chen_keeper',
+            title: '孤魂守墓',
+            epitaph: `${s.character.name}赤誠如一，於 ${s.age} 歲在邊城百墳前與陳九步歃血祭碑結義，承其鐵尺與劍意以護英靈不朽，江湖無不敬仰。`,
+            category: 'virtue',
+          },
         }),
       },
     ],
@@ -505,7 +535,7 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
       once: true,
     },
     description:
-      '你循暗圖查出廿年陳氏遭栽贓滅門舊案，驚動元兇餘黨！雨夜暗巷四名毒刺暴起滅口，京城亦有人聯名污你通叛。',
+      '你循殘圖查出「背棺書生・陳九步」陳氏廿年前遭栽贓滅門的血卷！雨夜暗巷四名毒刺暴起滅口，京城亦污你通叛。',
     options: [
       {
         id: 'chen_c2_bleed_for_scroll',
@@ -570,7 +600,7 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
         id: 'chen_c3_claim_ruler_and_intent',
         label: '細研九重機簧，受贈九步鐵棺尺並悟劍意',
         hint: '劍奇輕悟齊飛，得寶尺與劍意',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '陳九步解下鎮匣「九步鐵棺尺」相贈，並親授劍匣變陣步圖！兵刃齊鳴之間，你頓悟「九步劍意」，豁然開朗！',
           comprehension: 14,
           fame: 22,
@@ -580,13 +610,19 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           addItems: ['九步鐵棺尺'],
           addTags: ['九步劍意'],
           addTracks: { martial: 3, craft: 3 },
+          setEnding: {
+            id: 'ending_legend_chen_sword',
+            title: '九步劍尊',
+            epitaph: `${s.character.name}於雁門烽火台下參透黑棺十八古兵劍匣玄機，於 ${s.age} 歲受贈「九步鐵棺尺」並悟成九步劍意，名列當世劍道傳奇。`,
+            category: 'legend',
+          },
         }),
       },
       {
         id: 'chen_c3_expose_truth',
         label: '公諸絕筆逼元兇伏法，承九步鐵棺尺為信',
         hint: '名義暴漲，得賞銀與鐵棺尺',
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你將絕筆與舊案張貼通衢，舉國譁然下元兇抄家問斬！陳九步焚香告慰英靈後贈你「九步鐵棺尺」，掛劍歸隱。',
           fame: 32,
           morality: 28,
@@ -596,6 +632,12 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           addItems: ['九步鐵棺尺'],
           addTags: ['俠義肝膽'],
           addTracks: { karma: 4, intrigue: 2 },
+          setEnding: {
+            id: 'ending_legend_chen_keeper',
+            title: '孤魂守墓',
+            epitaph: `${s.character.name}於 ${s.age} 歲將雁門黑棺絕筆與陳氏滅門舊案公諸天下，逼元兇抄家伏法並承「九步鐵棺尺」告慰冤魂，仁義長存青史。`,
+            category: 'virtue',
+          },
         }),
       },
       {
@@ -622,7 +664,7 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           st.comprehension >= 75 ||
           st.skills.qimen >= 50 ||
           st.tags.includes('千機巧手'),
-        resolve: () => ({
+        resolve: (s) => ({
           text: '你以數枚銷釘修復廿年損毀的第九重主簧，十八古兵龍吟齊鳴！陳九步拜謝療去你暗傷，盡授「九步鐵棺尺」與「九步劍意」！',
           comprehension: 18,
           fortune: 10,
@@ -635,6 +677,12 @@ export const LEGEND_CHEN_EVENTS: MainEventDef[] = [
           addTags: ['九步劍意'],
           removeTags: ['暗傷纏身'],
           addTracks: { craft: 4, martial: 4 },
+          setEnding: {
+            id: 'ending_legend_chen_sword',
+            title: '九步劍尊',
+            epitaph: `${s.character.name}親手修復廿年損毀的劍匣主簧、令十八古兵龍吟齊鳴，於 ${s.age} 歲盡得陳九步「九步鐵棺尺」與九步劍意真傳，威名遠播九州。`,
+            category: 'legend',
+          },
         }),
       },
     ],

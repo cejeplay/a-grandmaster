@@ -8,10 +8,11 @@ export const ITEM_MAIN_EVENTS: MainEventDef[] = [
   {
     id: 'item_ancient_tomb_relic',
     title: '深山廢塚奇寶',
-    weight: 14,
+    weight: 6,
     conditions: {
       minAge: 18,
       maxAge: 52,
+      minFortune: 38,
       once: true,
     },
     description:
