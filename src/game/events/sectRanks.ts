@@ -44,6 +44,16 @@ function getRankIndex(sect: string, rank: string | null): number {
   return idx === -1 ? 0 : idx;
 }
 
+// 門派鎮派信物對照表（晉升至第二階以上時賜予）
+const SECT_SIGNATURE_ITEMS: Record<string, string> = {
+  天山劍派: '天山寒霜鞘',
+  竹杖幫: '九節青竹杖',
+  般若寺: '鎮寺沉香尺',
+  清淨庵: '鎮寺沉香尺',
+  玄陰教: '玄陰白骨令',
+  青雲武館: '青雲鐵臂環',
+};
+
 // 正派門派集合（用於心性相悖衝突）
 const ORTHODOX_SECTS = ['天山劍派', '竹杖幫', '般若寺', '清淨庵', '青雲武館'];
 
@@ -86,13 +96,20 @@ export const SECT_RANK_MAIN_EVENTS: MainEventDef[] = [
           resolve: (st) => {
             const score = getTotalMartial(st.skills) + st.fame * 0.4 + randInt(0, 35);
             if (score >= targetScore) {
+              const sectItem = idx >= 1 && st.sect ? SECT_SIGNATURE_ITEMS[st.sect] : undefined;
+              const grantSectItem =
+                sectItem && !(st.items ?? []).includes(sectItem) ? [sectItem] : [];
               return {
-                text: `你在門派大比中力克眾同門，獲全派共推，正式晉升為「${st.sect}・${nextRank}」！`,
+                text:
+                  grantSectItem.length > 0
+                    ? `你在門派大比中力克眾同門，晉升為「${st.sect}・${nextRank}」，長老堂更鄭重賜下鎮派信物「${grantSectItem[0]}」！`
+                    : `你在門派大比中力克眾同門，獲全派共推，正式晉升為「${st.sect}・${nextRank}」！`,
                 health: -6,
                 silver: 120 + idx * 120,
                 fame: 12 + idx * 5,
                 skills: { neigong: 5, sword: st.sect === '天山劍派' ? 6 : 0, palm: st.sect !== '天山劍派' ? 6 : 0 },
                 setSectRank: nextRank,
+                addItems: grantSectItem,
                 addTags:
                   isTopRank && st.sect === '竹杖幫'
                     ? ['竹杖幫幫主']
@@ -139,22 +156,31 @@ export const SECT_RANK_MAIN_EVENTS: MainEventDef[] = [
           hint: '借精巧機簧以奇致勝，十拿九穩直登高職',
           isSecret: true,
           available: (st) => st.items.includes('千機暗器'),
-          resolve: (st) => ({
-            text: `決賽之際你衣袖輕拂，袖中千機微簧悄然震偏對方兵刃半寸！台下眾長老皆讚你勁力詭奇莫測，當場宣佈晉升你為「${st.sect}・${nextRank}」！`,
-            morality: -8,
-            silver: 120 + idx * 120,
-            fame: 10 + idx * 5,
-            skills: { qimen: 6, neigong: 4 },
-            setSectRank: nextRank,
-            addTags:
-              isTopRank && st.sect === '竹杖幫'
-                ? ['竹杖幫幫主']
-                : isTopRank && st.sect === '般若寺'
-                  ? ['般若寺高僧']
-                  : isTopRank && st.sect === '清淨庵'
-                    ? ['清淨庵禪師']
-                    : [],
-          }),
+          resolve: (st) => {
+            const sectItem = idx >= 1 && st.sect ? SECT_SIGNATURE_ITEMS[st.sect] : undefined;
+            const grantSectItem =
+              sectItem && !(st.items ?? []).includes(sectItem) ? [sectItem] : [];
+            return {
+              text:
+                grantSectItem.length > 0
+                  ? `決賽之際你衣袖輕拂，袖中千機微簧悄然震偏對方兵刃半寸！台下眾長老皆讚你勁力詭奇莫測，晉升你為「${st.sect}・${nextRank}」並賜下「${grantSectItem[0]}」！`
+                  : `決賽之際你衣袖輕拂，袖中千機微簧悄然震偏對方兵刃半寸！台下眾長老皆讚你勁力詭奇莫測，當場宣佈晉升你為「${st.sect}・${nextRank}」！`,
+              morality: -8,
+              silver: 120 + idx * 120,
+              fame: 10 + idx * 5,
+              skills: { qimen: 6, neigong: 4 },
+              setSectRank: nextRank,
+              addItems: grantSectItem,
+              addTags:
+                isTopRank && st.sect === '竹杖幫'
+                  ? ['竹杖幫幫主']
+                  : isTopRank && st.sect === '般若寺'
+                    ? ['般若寺高僧']
+                    : isTopRank && st.sect === '清淨庵'
+                      ? ['清淨庵禪師']
+                      : [],
+            };
+          },
         },
       ];
     },

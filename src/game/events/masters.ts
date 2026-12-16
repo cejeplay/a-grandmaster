@@ -226,12 +226,12 @@ export const MASTER_MAIN_EVENTS: MainEventDef[] = [
         resolve: () => {
           const master = createMaster('poison_hermit');
           return {
-            text: `街坊半信半疑散去後，怪老人陰惻惻一笑：「總算遇上個不瞎的。」原來他竟是令正邪聞名的${master.backgroundLabel}「${master.name}」，當場收你為徒傳授醫毒奇門！`,
+            text: `街坊半信半疑散去後，怪老人陰惻惻一笑：「總算遇上個不瞎的。」原來他竟是令正邪聞名的${master.backgroundLabel}「${master.name}」，當場收你為徒並擲來一隻「雙面藥囊」！`,
             skills: { qimen: 11, neigong: 5 },
             unlockMartial: true,
             comprehension: 4,
             setMaster: master,
-            addItems: ['青囊醫典'],
+            addItems: ['雙面藥囊'],
           };
         },
       },
@@ -605,49 +605,65 @@ export const MASTER_MINOR_EVENTS: MinorEventDef[] = [
   },
 ];
 
-// 師父年邁辭世遺澤事件
+// 師父年邁辭世遺澤事件（附贈各路師承壓箱遺物）
 export function resolveMasterDeathEvent(state: GameState, m: MasterInfo): EventEffect {
   const strongBonus = getTotalMartial(state.skills) >= 120 ? 4 : 0;
+  const grantIfMissing = (item: string) =>
+    state.items.includes(item) ? undefined : [item];
 
   switch (m.backgroundId) {
     case 'sword_maniac':
       return {
-        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）於松林靜坐羽化，臨終將畢生所悟的絕世劍譜與佩劍留給了你。`,
+        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）於松林靜坐羽化，臨終將畢生所悟的絕世劍譜與「天山寒霜鞘」留給了你。`,
         skills: { sword: 14 + strongBonus, neigong: 6 },
         fame: 10,
+        addItems: grantIfMissing('天山寒霜鞘'),
       };
     case 'zen_abbot':
       return {
-        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）圓寂前替你摩頂灌氣，化去體內濁氣，留下慈悲佛門心傳。`,
+        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）圓寂前替你摩頂灌氣，化去體內濁氣，留下慈悲佛門心傳與「鎮寺沉香尺」。`,
         health: 16,
         skills: { neigong: 14 + strongBonus, palm: 6 },
         morality: 14,
         removeTags: ['暗傷纏身'],
+        addItems: grantIfMissing('鎮寺沉香尺'),
       };
     case 'poison_hermit':
       return {
-        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）辭世前將畢生藥典與千機暗器譜交託給你。`,
+        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）辭世前將畢生藥典與貼身「雙面藥囊」交託給你。`,
         skills: { qimen: 16 + strongBonus, neigong: 6 },
         addTags: ['通曉醫理'],
+        addItems: grantIfMissing('雙面藥囊'),
       };
     case 'demon_lord':
       return {
-        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）在仇敵圍攻下力戰而亡，臨死前狂笑著將魔門鎮教密令與畢生真氣渡入你體內！`,
+        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）在仇敵圍攻下力戰而亡，臨死前狂笑著將「玄陰白骨令」與畢生真氣渡入你體內！`,
         skills: { neigong: 14, qinggong: 10 },
         fame: 12,
         morality: -8,
+        addItems: grantIfMissing('玄陰白骨令'),
       };
     case 'beggar_elder':
       return {
-        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）笑飲最後一碗烈酒後安然長逝，臨終將壓箱棒法心要傳給你，幫中兄弟無不動容。`,
+        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）笑飲最後一碗烈酒後安然長逝，臨終將壓箱棒法心要與「九節青竹杖」傳給你，幫中兄弟無不動容。`,
         skills: { palm: 12, qinggong: 8 },
         fame: 12,
+        addItems: grantIfMissing('九節青竹杖'),
+      };
+    case 'martial_coach':
+      return {
+        text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）安詳辭世，將打磨半生的「青雲鐵臂環」與畢生拳譜手札託付於你。`,
+        skills: { palm: 13 + strongBonus, neigong: 7 },
+        silver: 140,
+        fame: 8,
+        addItems: grantIfMissing('青雲鐵臂環'),
       };
     case 'wandering_drunk':
       return {
         text: `師父${m.name}（${m.age}歲・${m.backgroundLabel}）靠著老槐樹含笑醉逝，酒葫蘆底下藏著半卷從未示人的奇門身法！`,
         skills: { qinggong: 12, palm: 10 },
         fortune: 8,
+        addItems: grantIfMissing('白玉酒壺'),
       };
     default:
       return {
@@ -655,6 +671,7 @@ export function resolveMasterDeathEvent(state: GameState, m: MasterInfo): EventE
         skills: { neigong: 10, sword: 8, palm: 8 },
         silver: 180,
         fame: 8,
+        addItems: grantIfMissing('青雲鐵臂環'),
       };
   }
 }
