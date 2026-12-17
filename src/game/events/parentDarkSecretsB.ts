@@ -231,7 +231,8 @@ export const PARENT_DARK_SECRETS_B: MainEventDef[] = [
     description: (s) => {
       const p = getParentByBg(s, ['wanderer']);
       const who = p ? `${p.role}${p.info.name}` : '家中長輩';
-      return `寒冬斷糧，${who}竟將當年捨命相救的舊友行蹤賣給仇家，只換來五十兩碎銀與兩壺燒刀子，捧著酒壺滿手發顫。`;
+      const cause = s.silver >= 300 ? '深冬風雪' : '寒冬斷糧';
+      return `${cause}，${who}竟將當年捨命相救的舊友行蹤賣給仇家，只換來五十兩碎銀與兩壺燒刀子，捧著酒壺滿手發顫。`;
     },
     options: [
       {

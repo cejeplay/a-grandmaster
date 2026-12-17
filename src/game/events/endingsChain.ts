@@ -508,6 +508,7 @@ export const ENDING_CHAIN_EVENTS: MainEventDef[] = [
       {
         id: 'open_academy',
         label: '下山開館講學，將文武心得傳予後世子弟',
+        hint: '開館授徒，文武之道傳承千秋',
         isDefault: true,
         resolve: (s) => ({
           text: '你在江南湖畔開辦講堂，門下弟子遍布九州，晚年桃李滿天下，世人尊稱你為一代大儒宗師。',
@@ -522,6 +523,7 @@ export const ENDING_CHAIN_EVENTS: MainEventDef[] = [
       {
         id: 'vanish_clouds',
         label: '把書稿留贈有緣人，獨自負杖走入雲霧深山',
+        hint: '功成身退，飄然歸隱雲霧深山',
         resolve: (s) => ({
           text: '某日清晨山下人再訪草廬，只見案頭放著一部墨香猶存的傳世手稿，而你已不知所蹤。',
           setEnding: {
@@ -1067,6 +1069,7 @@ export const ENDING_CHAIN_EVENTS: MainEventDef[] = [
       {
         id: 'blood_breakout',
         label: '親率死士正面殺出，震懾圍山聯軍',
+        hint: '血戰立威，重創之餘兇名更盛',
         resolve: () => ({
           text: '你單槍匹馬衝入正道陣中連傷數名長老，殺得圍山聯軍陣腳大亂！',
           health: -14,
@@ -1132,6 +1135,7 @@ export const ENDING_CHAIN_EVENTS: MainEventDef[] = [
       {
         id: 'crush_orthodox',
         label: '狂笑迎戰六大掌門，以武力壓服天下！',
+        hint: '孤身力壓六派，奠定無上魔威',
         isDefault: true,
         resolve: (s) => {
           const power = getTotalMartial(s.skills) + randInt(0, 55);
@@ -1161,6 +1165,7 @@ export const ENDING_CHAIN_EVENTS: MainEventDef[] = [
       {
         id: 'drop_blade',
         label: '望著滿山鋒鏑忽有所悟，散盡教眾獨步天涯',
+        hint: '放下屠刀，棄兵孤影遠離塵囂',
         resolve: (s) => ({
           text: '你望著漫山劍陣忽然收手大笑，當眾折斷血盟大旗，從此隱姓埋名浪跡塞外，再不涉中原紛爭。',
           morality: 30,
@@ -1594,6 +1599,7 @@ export const ENDING_CHAIN_EVENTS: MainEventDef[] = [
       {
         id: 'pursue_truth',
         label: '收好證據暗中佈局，誓要當眾揭穿其偽善面具',
+        hint: '暗中蒐證追查，為血案討回公道',
         resolve: () => ({
           text: '你將沾血的舊信貼身藏好，開始耐心地追查那位道貌岸然的武林泰斗！',
           fame: 6,
@@ -1692,6 +1698,7 @@ export const ENDING_CHAIN_EVENTS: MainEventDef[] = [
       {
         id: 'kill_nemesis',
         label: '全力出手，了結多年血債',
+        hint: '快意恩仇，以血還血了結舊恨',
         isDefault: true,
         resolve: (s) => {
           const score = getTotalMartial(s.skills) + randInt(0, 55);
@@ -1721,6 +1728,7 @@ export const ENDING_CHAIN_EVENTS: MainEventDef[] = [
       {
         id: 'spare_nemesis',
         label: '挑飛其兵刃卻收手不殺，留其身敗名裂',
+        hint: '以德報怨，令仇敵遺臭餘生',
         resolve: (s) => ({
           text: '你點中仇敵死穴卻未取其性命，只當眾揭穿其畢生醜行。見對方身敗名裂，你仰天一笑轉身雲遊四海。',
           morality: 25,

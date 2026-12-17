@@ -177,14 +177,36 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
 
   // ===== 1. 流民乞丐 / 流落孤女 (beggar) =====
   {
-    // 純悟性：察言觀色
+    // 純悟性／惜福（按家底與性格動態切換，富貴人家絕不帶去城門討飯！）
     id: 'ch_beggar_alley',
     backgrounds: ['beggar'],
+    minAge: 5,
     weight: 13,
-    resolve: (_s, p) => ({
-      text: `你跟隨${p.role}${p.name}在城門討飯，單憑來客鞋底泥色與眼神就能猜中誰肯施捨，悟透市井人心。`,
-      comprehension: randInt(10, 16),
-    }),
+    resolve: (s, p) => {
+      const isSimple = s.tags.includes('憨直愚鈍');
+      if (s.silver >= 200) {
+        return {
+          text: `${p.role}${p.name}帶你到城門外給流民施粥，輕聲說起昔年流落街頭的苦楚，叮囑你身在溫飽也不忘惜福。`,
+          silver: -15,
+          morality: 6,
+          comprehension: isSimple ? randInt(2, 4) : randInt(6, 10),
+          fortune: isSimple ? randInt(7, 11) : randInt(3, 6),
+        };
+      }
+      if (isSimple) {
+        return {
+          text: `你跟著${p.role}${p.name}在城門角落討生活，雖聽不懂大人彎彎繞繞，憨厚笑臉卻總讓路人多塞給你半個熱饅頭。`,
+          health: 3,
+          morality: 5,
+          fortune: randInt(9, 14),
+        };
+      }
+      return {
+        text: `你跟著${p.role}${p.name}在城門討生活，漸漸學會察言觀色辨認善心客，比同齡孩童早早懂事。`,
+        comprehension: randInt(9, 14),
+        silver: randInt(8, 18),
+      };
+    },
   },
   {
     // 純機緣：怪老頭賞雞
@@ -227,15 +249,24 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     }),
   },
   {
-    // 破財扣血，無任何虛假加成
+    // 旱災（家貧典當農具；家富則出糧濟鄰）
     id: 'ch_peasant_drought',
     backgrounds: ['peasant'],
+    minAge: 4,
     weight: 9,
-    resolve: (s, p) => ({
-      text: `天降大旱田地龜裂，${p.role}${p.name}典當農具才勉強換回幾斗粗糠，家底幾乎見空。`,
-      health: -randInt(6, 10),
-      silver: -Math.min(s.silver, randInt(10, 30)),
-    }),
+    resolve: (s, p) =>
+      s.silver >= 250
+        ? {
+            text: `天降大旱田地龜裂，${p.role}${p.name}心繫鄉鄰，撥出些許家底買糧接濟佃戶，你跟著分米記帳深知稼穡艱難。`,
+            silver: -35,
+            morality: 8,
+            comprehension: randInt(4, 8),
+          }
+        : {
+            text: `天降大旱田地龜裂，${p.role}${p.name}典當農具才勉強換回幾斗粗糠，家底幾乎見空。`,
+            health: -randInt(6, 10),
+            silver: -Math.min(s.silver, randInt(10, 30)),
+          },
   },
   {
     // 傻福事件：大加機緣、減悟性
@@ -447,13 +478,20 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純悟性：推理破案
     id: 'ch_constable_patrol',
     backgrounds: ['constable'],
-    minAge: 4,
+    minAge: 6,
     weight: 13,
-    resolve: (_s, p) => ({
-      text: `你愛聽${p.role}${p.name}講述江湖懸案，竟單憑幾句供詞就點破真兇破綻，心思縝密非常。`,
-      comprehension: randInt(11, 17),
-      morality: 5,
-    }),
+    resolve: (s, p) =>
+      s.tags.includes('憨直愚鈍')
+        ? {
+            text: `你愛聽${p.role}${p.name}講述抓賊故事，雖記不清案情曲折，卻牢牢記住做人不可欺善怕惡。`,
+            morality: 8,
+            fortune: randInt(6, 10),
+          }
+        : {
+            text: `你愛聽${p.role}${p.name}講述江湖懸案，竟單憑幾句供詞就點破真兇破綻，心思縝密非常。`,
+            comprehension: randInt(11, 17),
+            morality: 5,
+          },
   },
   {
     // 純武功：衙門擒拿
@@ -473,14 +511,21 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 大加悟性、減機緣：官場權謀
     id: 'ch_official_politics',
     backgrounds: ['official'],
-    minAge: 4,
+    minAge: 6,
     weight: 13,
-    resolve: (_s, p) => ({
-      text: `你在屏風後聽透${p.role}${p.name}與同僚的勾心鬥角，早早洞悉權謀人心，卻也變得多疑算計，少了幾分隨心造化。`,
-      comprehension: randInt(15, 21),
-      fortune: -randInt(6, 9),
-      fame: 4,
-    }),
+    resolve: (s, p) =>
+      s.tags.includes('憨直愚鈍')
+        ? {
+            text: `你在屏風後聽${p.role}${p.name}與同僚你來我往說了半日官話，聽得雲裡霧裡打起瞌睡，反倒躲過許多煩心事。`,
+            health: 4,
+            fortune: randInt(7, 12),
+          }
+        : {
+            text: `你在屏風後聽透${p.role}${p.name}與同僚的勾心鬥角，早早洞悉權謀人心，卻也變得多疑算計，少了幾分隨心造化。`,
+            comprehension: randInt(15, 21),
+            fortune: -randInt(6, 9),
+            fame: 4,
+          },
   },
   {
     // 雙加但破財受挫：朝堂貶官
@@ -611,7 +656,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純武功：木人樁
     id: 'ch_instructor_wooden_dummy',
     backgrounds: ['instructor'],
-    minAge: 4,
+    minAge: 6,
     weight: 14,
     resolve: (_s, p) => ({
       text: `武館喊殺震天，你日夜對著木人樁模仿${p.role}${p.name}發勁拆招，拳掌功底紮實遠超同齡。`,
@@ -637,7 +682,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純劍法＋悟性：醉演竹劍
     id: 'ch_wanderer_broken_sword',
     backgrounds: ['wanderer'],
-    minAge: 4,
+    minAge: 6,
     weight: 13,
     resolve: (_s, p) => ({
       text: `${p.role}${p.name}醉酒後折竹演劍，你凝神細觀那股蕭索劍意，對劍理大有所悟。`,
@@ -678,7 +723,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純武功＋健康：宗族洗髓
     id: 'ch_noble_lineage',
     backgrounds: ['noble_sect'],
-    minAge: 3,
+    minAge: 5,
     weight: 13,
     resolve: (_s, p) => ({
       text: `世家規矩森嚴，${p.role}${p.name}請宗族長老以靈藥替你洗髓築基，直接打下名門內功與劍術底子。`,
@@ -806,14 +851,21 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 大加悟性、減機緣：冷酷魔道教條
     id: 'ch_cultist_doctrine',
     backgrounds: ['cultist'],
-    minAge: 4,
+    minAge: 6,
     weight: 13,
-    resolve: (_s, p) => ({
-      text: `${p.role}${p.name}教你摒棄天命仁慈、凡事以冷酷算計奪取先機，你心思銳利如刀，卻也與天地祥和漸行漸遠。`,
-      comprehension: randInt(15, 21),
-      fortune: -randInt(6, 9),
-      morality: -12,
-    }),
+    resolve: (s, p) =>
+      s.tags.includes('憨直愚鈍')
+        ? {
+            text: `${p.role}${p.name}板著臉教你魔門弱肉強食的規矩，你聽完呆呆點頭卻轉身給野貓分了肉乾，氣得親人哭笑不得。`,
+            morality: 4,
+            fortune: randInt(7, 12),
+          }
+        : {
+            text: `${p.role}${p.name}教你摒棄天命仁慈、凡事以冷酷算計奪取先機，你心思銳利如刀，卻也與天地祥和漸行漸遠。`,
+            comprehension: randInt(15, 21),
+            fortune: -randInt(6, 9),
+            morality: -12,
+          },
   },
   {
     // 純武功（傷身減善）：魔門入門

@@ -591,6 +591,7 @@ export const SKILL_MILESTONE_MAIN_EVENTS: MainEventDef[] = [
       {
         id: 'end_neigong_200',
         label: '張臂納盡天地靈氣，踏出凡俗生老枷鎖',
+        hint: '破界證道，踏入前無古人的氣海極境',
         isDefault: true,
         resolve: (s) => ({
           text: '你踏出凡胎極限，成為武林史上從未有過記載的「長生武神」！',
@@ -605,6 +606,7 @@ export const SKILL_MILESTONE_MAIN_EVENTS: MainEventDef[] = [
       {
         id: 'stay_mortal_neigong',
         label: '收斂神光留於人間，繼續看遍紅塵歲月',
+        hint: '斂氣歸凡，大補氣血與盛名續走人間',
         resolve: () => ({
           text: '你把翻湧如海的先天真元盡數斂回丹田，笑著繼續留在人間走完這段歲月。',
           health: 40,
@@ -640,6 +642,7 @@ export const SKILL_MILESTONE_MAIN_EVENTS: MainEventDef[] = [
       {
         id: 'end_palm_200',
         label: '立於崩裂石峰之前，正式開創千年拳道祖庭',
+        hint: '開山立祖，名留武林拳道史冊',
         isDefault: true,
         resolve: (s) => ({
           text: '你一拳開山立祖，從此天下拳掌源流盡出你門下，後世共尊為「碎山拳祖」！',
@@ -654,6 +657,7 @@ export const SKILL_MILESTONE_MAIN_EVENTS: MainEventDef[] = [
       {
         id: 'stay_mortal_palm',
         label: '收拳一笑，繼續在紅塵尋覓對手',
+        hint: '不戀祖庭虛名，補益氣血與威名續行江湖',
         resolve: () => ({
           text: '你拍去指關節石粉，決定趁著餘生再多走幾處天下名山。',
           health: 20,
@@ -689,6 +693,7 @@ export const SKILL_MILESTONE_MAIN_EVENTS: MainEventDef[] = [
       {
         id: 'end_sword_200',
         label: '負手任由十里百劍朝拜，令劍意貫穿九霄',
+        hint: '登臨劍道絕巔，萬兵臣服留名千古',
         isDefault: true,
         resolve: (s) => ({
           text: '十里百兵齊鳴朝拜之景載入武林史冊，天下劍道共仰「萬劍朝宗」！',
@@ -703,6 +708,7 @@ export const SKILL_MILESTONE_MAIN_EVENTS: MainEventDef[] = [
       {
         id: 'stay_mortal_sword',
         label: '壓下劍鳴，繼續留於人間逍遙遊歷',
+        hint: '收劍入鞘，補血增名續賞紅塵美酒',
         resolve: () => ({
           text: '你輕揮衣袖平息十里劍鳴，笑稱人間美酒尚未飲盡，飄然下山。',
           health: 20,
@@ -738,6 +744,7 @@ export const SKILL_MILESTONE_MAIN_EVENTS: MainEventDef[] = [
       {
         id: 'end_qinggong_200',
         label: '乘風踏雲直上九天雲海，俯瞰九州山河',
+        hint: '御風而行，化作武林傳頌千載的奇譚',
         isDefault: true,
         resolve: (s) => ({
           text: '你在萬眾仰望中足踏清風掠過東海雲海，從此化作武林奇譚「踏雲飛仙」！',
@@ -752,6 +759,7 @@ export const SKILL_MILESTONE_MAIN_EVENTS: MainEventDef[] = [
       {
         id: 'stay_mortal_qinggong',
         label: '飄然落回岸邊，先逛完人間再說',
+        hint: '逍遙落凡，增進氣血與福緣再遊四海',
         resolve: () => ({
           text: '你輕飄飄落回漁村碼頭買了碗魚湯喝，把萬眾驚呼全當耳邊風。',
           health: 20,
@@ -787,6 +795,7 @@ export const SKILL_MILESTONE_MAIN_EVENTS: MainEventDef[] = [
       {
         id: 'end_qimen_200',
         label: '以九州山川為棋盤，佈下守護百年的天地奇陣',
+        hint: '以山河入局，留下百年奇門傳說',
         isDefault: true,
         resolve: (s) => ({
           text: '你佈下一座守護九州百年的奇門大陣後悄然拂袖，後世尊為「造化鬼神」！',
@@ -801,6 +810,7 @@ export const SKILL_MILESTONE_MAIN_EVENTS: MainEventDef[] = [
       {
         id: 'stay_mortal_qimen',
         label: '收起奇陣，繼續留於人間遊戲紅塵',
+        hint: '留幾分未知之趣，增悟性與銀兩續遊人間',
         resolve: () => ({
           text: '你笑著踢散腳邊石陣，覺得算得太準反倒沒意思，留些未知慢慢玩。',
           comprehension: 10,

@@ -342,6 +342,7 @@ export const SKILL_MAIN_EVENTS: MainEventDef[] = [
       minAge: 30,
       minMartial: 330, // 整體武功總值（0–500）條件！
       minFame: 55,
+      minMorality: 10, // 兇殘大魔頭不會被正派共推為「德高望重」的盟主
       forbidsTags: ['武林盟主'],
       once: true,
     },

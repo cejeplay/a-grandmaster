@@ -625,12 +625,12 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     title: '遊方奇人',
     weight: 20,
     conditions: {
-      minAge: 4,
-      maxAge: 10,
+      minAge: 7,
+      maxAge: 12,
       once: true,
     },
-    description:
-      '一名衣衫襤褸的遊方道人經過村口，笑瞇瞇摸了摸你的頭頂，說要送你一樣見面禮：一卷晦澀古怪的殘缺棋譜，或一顆苦澀乾癟的不知名野果。',
+    description: (s) =>
+      `一名衣衫襤褸的遊方道人經過${s.silver >= 300 ? '街口' : '村口'}，笑瞇瞇摸了摸你的頭頂，說要送你一樣見面禮：一卷晦澀古怪的殘缺棋譜，或一顆苦澀乾癟的不知名野果。`,
     options: [
       {
         id: 'take_manual',
@@ -656,6 +656,7 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
       {
         id: 'decline_gift',
         label: '婉謝陌路奇物，只請道人講一段外頭江湖見聞',
+        hint: '不貪奇物，心境淡然兼長見識',
         isDefault: true,
         resolve: () => ({
           text: '道人哈哈大笑，坐在石墩上陪你聊了半日九州山河，令你心境開闊淡然。',
@@ -766,6 +767,7 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
       {
         id: 'vow_free',
         label: '不求大富大貴，只願一家平安、自在看遍山河',
+        hint: '淡泊知足，滋養氣血與清淨本心',
         isDefault: true,
         resolve: () => ({
           text: '你輕輕磕了三個頭，只求此生少些刀兵紛爭，守住內心一方清淨。',
