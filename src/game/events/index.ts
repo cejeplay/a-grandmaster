@@ -20,6 +20,10 @@ import {
   JIANGHU_LIFE_MINOR_EVENTS,
 } from './jianghuLife';
 import { MARTIAL_MAIN_EVENTS } from './martial';
+import {
+  MARTIAL_MID_MAIN_EVENTS,
+  MARTIAL_MID_MINOR_EVENTS,
+} from './martialMidEvents';
 import { MASTER_MAIN_EVENTS, MASTER_MINOR_EVENTS } from './masters';
 import { GENERAL_MINOR_EVENTS } from './minorPool';
 import { PARENT_ARC_COMMON } from './parentArcCommon';
@@ -35,6 +39,10 @@ import { PARENT_GROWTH_CHOICE_EVENTS } from './parentGrowthChoices';
 import { PARENT_PAIR_EVENTS } from './parentPairEvents';
 import { POVERTY_MAIN_EVENTS, POVERTY_MINOR_EVENTS } from './poverty';
 import { SECT_RANK_MAIN_EVENTS, SECT_RANK_MINOR_EVENTS } from './sectRanks';
+import {
+  SECT_RECRUIT_EVENTS,
+  SECT_STORY_MAIN_EVENTS,
+} from './sectStories';
 import { SILVER_TIER_MAIN_EVENTS, SILVER_TIER_MINOR_EVENTS } from './silverEvents';
 import {
   SKILL_MILESTONE_MAIN_EVENTS,
@@ -76,8 +84,11 @@ export const MAIN_EVENTS: MainEventDef[] = [
   ...SILVER_TIER_MAIN_EVENTS,
   ...ITEM_MAIN_EVENTS,
   ...MARTIAL_MAIN_EVENTS,
+  ...MARTIAL_MID_MAIN_EVENTS,
   ...MASTER_MAIN_EVENTS,
   ...SECT_RANK_MAIN_EVENTS,
+  ...SECT_RECRUIT_EVENTS,
+  ...SECT_STORY_MAIN_EVENTS,
   ...GENDER_MAIN_EVENTS,
   ...SKILL_MAIN_EVENTS,
   ...SKILL_MILESTONE_MAIN_EVENTS,
@@ -97,6 +108,7 @@ export const MINOR_EVENTS: MinorEventDef[] = [
   ...BIRTH_TRAIT_MINOR_EVENTS,
   ...MASTER_MINOR_EVENTS,
   ...SECT_RANK_MINOR_EVENTS,
+  ...MARTIAL_MID_MINOR_EVENTS,
   ...POVERTY_MINOR_EVENTS,
   ...CHARITY_MINOR_EVENTS,
   ...SILVER_TIER_MINOR_EVENTS,
