@@ -137,6 +137,7 @@ export interface ChoiceOptionDef {
   hint?: string;
   isDefault?: boolean;
   isSecret?: boolean; // 隱藏選項：僅當玩家滿足額外條件（available）時浮現，並帶微光標示
+  triggerBadge?: string; // 標示觸發來源，如「悟性」「劍法」「師門」「印記」「寶物」
   available?: (state: GameState) => boolean;
   resolve: (state: GameState) => EventEffect;
 }

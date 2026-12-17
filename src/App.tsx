@@ -26,7 +26,22 @@ import {
 } from './game/engine';
 import { LEGENDARY_HIGHLIGHT_NAMES } from './game/events/legendaryShared';
 import { getMarkTooltip, getSectPerkSummary } from './game/passiveTraits';
-import type { GameSpeed, GameState, LifeFocus, MartialSkillId } from './game/types';
+import type { ChoiceOptionDef, GameSpeed, GameState, LifeFocus, MartialSkillId } from './game/types';
+
+function getTriggerBadgeTone(opt: ChoiceOptionDef): 'stat' | 'identity' | 'item' {
+  if (opt.triggerBadge === '寶物' || (!opt.triggerBadge && opt.isSecret)) {
+    return 'item';
+  }
+  if (
+    opt.triggerBadge === '師門' ||
+    opt.triggerBadge === '師父' ||
+    opt.triggerBadge === '印記' ||
+    opt.triggerBadge === '出身'
+  ) {
+    return 'identity';
+  }
+  return 'stat';
+}
 
 const BASE_YEAR_MS = 10000; // 1x 速度：每 10 秒過一歲
 const CHOICE_TIMEOUT_MS = 10000; // 每個抉擇事件倒數 10 秒，逾時自動作出預設抉擇
@@ -956,7 +971,7 @@ export default function App() {
                 <button
                   key={opt.id}
                   className={`choice-btn ${opt.isDefault ? 'default-opt' : ''} ${
-                    opt.isSecret ? 'secret-opt' : ''
+                    opt.isSecret ? 'secret-opt' : opt.triggerBadge ? 'triggered-opt' : ''
                   }`}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -964,7 +979,13 @@ export default function App() {
                   }}
                 >
                   <span className="choice-opt-label">
-                    {opt.isSecret && <span className="secret-badge">奇緣</span>}
+                    {opt.triggerBadge ? (
+                      <span className={`opt-trigger-badge tone-${getTriggerBadgeTone(opt)}`}>
+                        {opt.triggerBadge}
+                      </span>
+                    ) : (
+                      opt.isSecret && <span className="secret-badge">奇緣</span>
+                    )}
                     {opt.label}
                   </span>
                   {opt.hint && <span className="choice-opt-hint">{opt.hint}</span>}

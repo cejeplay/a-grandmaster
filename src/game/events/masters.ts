@@ -135,6 +135,7 @@ export const MASTER_MAIN_EVENTS: MainEventDef[] = [
         label: '大步擠進人堆張開雙臂替老丐擋棒，憑渾身奇異體味清場',
         hint: '不花一文銀兩，以獨門異味瞬間逼退眾人',
         isSecret: true,
+        triggerBadge: '印記',
         available: (s) => s.tags.includes('奇異臭狐'),
         resolve: () => {
           const bg: MasterBackgroundId = Math.random() < 0.5 ? 'beggar_elder' : 'wandering_drunk';
@@ -143,6 +144,65 @@ export const MASTER_MAIN_EVENTS: MainEventDef[] = [
             text: `你雙臂一展，渾身奇異狐臭瞬間燻得滿樓夥計涕淚橫流、丟下木棒四散奔逃！唯獨久慣酒氣的老丐拍腿大笑，稱你這身異味堪比護體神功——原來他竟是隱世多年的${master.backgroundLabel}「${master.name}」，當場免去酒錢硬收你為徒並贈白玉酒壺！`,
             skills: { palm: 11, qinggong: 9 },
             fortune: 5,
+            unlockMartial: true,
+            setMaster: master,
+            addItems: ['白玉酒壺'],
+          };
+        },
+      },
+      {
+        id: 'spot_beggar_footwork',
+        label: '看破老丐抱頭鼠竄間的詭異步法，隨手遞出茶盞試探其腕底虛實',
+        hint: '高悟性識破市井藏拙身法，以半式過招結下高人師徒緣',
+        triggerBadge: '悟性',
+        available: (s) => s.comprehension >= 45,
+        resolve: () => {
+          const bg: MasterBackgroundId = Math.random() < 0.5 ? 'beggar_elder' : 'wandering_drunk';
+          const master = createMaster(bg);
+          return {
+            text: `你一眼瞧出老丐閃避木棒時腳踏七星、重心似倒實穩，順勢擲去一隻空茶盞試探；老丐反手兩指夾住杯沿竟滴茶不灑，詫異打量你半晌後撫掌大笑！原來他竟是隱世多年的${master.backgroundLabel}「${master.name}」，當即收你為徒並贈白玉酒壺！`,
+            skills: { qinggong: 10, palm: 8 },
+            comprehension: 4,
+            unlockMartial: true,
+            setMaster: master,
+            addItems: ['白玉酒壺'],
+          };
+        },
+      },
+      {
+        id: 'treat_whole_tavern',
+        label: '擲下六十兩銀子包下鎮店陳釀與滿席酒菜，替老丐設宴消災',
+        hint: '財力雄厚豪氣解圍，既保酒樓和氣又搏高人青眼',
+        triggerBadge: '銀兩',
+        available: (s) => s.silver >= 200,
+        resolve: (s) => {
+          const bg: MasterBackgroundId = Math.random() < 0.5 ? 'beggar_elder' : 'wandering_drunk';
+          const master = createMaster(bg);
+          return {
+            text: `你一錠紋銀拍上櫃台包下滿桌好酒好菜，掌櫃立時堆笑退下，老丐卻盯著你眼神一凝，舉壇豪飲後指尖彈出三股勁風震熄滿堂燭火！原來他竟是隱世多年的${master.backgroundLabel}「${master.name}」，讚你氣度不凡，當場收你為徒並贈白玉酒壺！`,
+            silver: -Math.min(s.silver, 60),
+            fame: 8,
+            fortune: 4,
+            skills: { palm: 9, qinggong: 8 },
+            unlockMartial: true,
+            setMaster: master,
+            addItems: ['白玉酒壺'],
+          };
+        },
+      },
+      {
+        id: 'secret_bamboo_staff_salute',
+        label: '取出「九節青竹杖」輕叩青磚三響，行一個群丐秘傳的盤龍敬禮',
+        hint: '憑竹杖幫執法信物震懾全場，直喚隱世長老現身相認',
+        isSecret: true,
+        triggerBadge: '寶物',
+        available: (s) => (s.items ?? []).includes('九節青竹杖'),
+        resolve: () => {
+          const master = createMaster('beggar_elder');
+          return {
+            text: `青竹杖三聲清響震得滿樓木棒落地，老丐臉上嬉笑頓斂，單手平穩接住你的敬禮！原來他正是隱跡紅塵的${master.backgroundLabel}「${master.name}」，見信物如見舊友傳人，欣然收你為徒並贈下白玉酒壺、傾授上乘掌法！`,
+            skills: { palm: 13, qinggong: 9 },
+            fame: 10,
             unlockMartial: true,
             setMaster: master,
             addItems: ['白玉酒壺'],
@@ -204,6 +264,61 @@ export const MASTER_MAIN_EVENTS: MainEventDef[] = [
           unlockMartial: true,
         }),
       },
+      {
+        id: 'sword_gesture_greeting',
+        label: '拾起一截枯竹凌空畫出三寸劍弧，以劍理會意替老漢逼退三名惡漢',
+        hint: '劍法底蘊入微，不用真兵亦能震懾宵小並引劍癡青睞',
+        triggerBadge: '劍法',
+        available: (s) => s.skills.sword >= 15,
+        resolve: () => {
+          const master = createMaster('sword_maniac');
+          return {
+            text: `你指間枯竹凌空輕劃，竟激起一縷細銳破風劍鳴，三名惡漢腕脈生涼嚇得連滾帶爬逃出破廟！削竹老漢眼中精芒暴漲，原來他正是名震昔年的${master.backgroundLabel}「${master.name}」，惜才之下當場點頭收你為徒！`,
+            skills: { sword: 13, neigong: 7 },
+            comprehension: 4,
+            fame: 5,
+            unlockMartial: true,
+            setMaster: master,
+          };
+        },
+      },
+      {
+        id: 'chivalrous_warmth_lecture',
+        label: '俯身替老漢拾起茶碗並披上自己蓑衣，凜然正氣喝止惡漢欺凌孤老',
+        hint: '心性仁厚磊落，不戰而折惡徒氣焰，亦暖動隱世孤心',
+        triggerBadge: '心性',
+        available: (s) => s.morality >= 15,
+        resolve: () => {
+          const master = createMaster('sword_maniac');
+          return {
+            text: `你一身正氣擋在老漢身前，幾句義正辭嚴說得三名惡漢自覺理虧悻悻收刀退到角落；沉默老漢望著肩上乾爽蓑衣良久，輕嘆一聲將削好的竹劍遞與你——原來他竟是${master.backgroundLabel}「${master.name}」，破例收你為入室弟子！`,
+            morality: 8,
+            fame: 6,
+            skills: { sword: 10, neigong: 7 },
+            unlockMartial: true,
+            setMaster: master,
+          };
+        },
+      },
+      {
+        id: 'secret_broken_sword_recognition',
+        label: '解下布囊露出半截「無主斷劍」，問老漢可識得此劍上寒森劍痕',
+        hint: '以無主斷劍森寒劍氣試探老漢來歷，揭開一段塵封劍史',
+        isSecret: true,
+        triggerBadge: '寶物',
+        available: (s) => (s.items ?? []).includes('無主斷劍'),
+        resolve: () => {
+          const master = createMaster('sword_maniac');
+          return {
+            text: `「無主斷劍」才露半寸寒鋒，老漢手腕猛地一頓，只用半截竹枝輕點便震斷三名惡漢佩刀將其喝退！他凝視斷劍良久低語故人舊事，原來他正是${master.backgroundLabel}「${master.name}」，決意收你為徒傳授無憾劍道！`,
+            skills: { sword: 14, neigong: 8 },
+            comprehension: 5,
+            fortune: 4,
+            unlockMartial: true,
+            setMaster: master,
+          };
+        },
+      },
     ],
   },
   {
@@ -262,6 +377,7 @@ export const MASTER_MAIN_EVENTS: MainEventDef[] = [
         label: '面不改色徒手拈起五彩蜈蚣放回藥簍，笑問老翁還缺幾味藥引',
         hint: '百毒不侵之軀無懼毒物，直探老翁真正來歷',
         isSecret: true,
+        triggerBadge: '印記',
         available: (s) => s.tags.includes('百毒不侵'),
         resolve: () => {
           const master = createMaster('poison_hermit');
@@ -273,6 +389,63 @@ export const MASTER_MAIN_EVENTS: MainEventDef[] = [
             setMaster: master,
             addItems: ['青囊醫典'],
             addTags: ['通曉醫理'],
+          };
+        },
+      },
+      {
+        id: 'qimen_centipede_seal',
+        label: '看破藥簍夾層的驅蟲暗粉，以奇門分筋手法輕捏蜈蚣七寸送回老翁袖中',
+        hint: '奇門功底深厚，不露聲色化解鬧劇並贏得毒醫青眼',
+        triggerBadge: '奇門',
+        available: (s) => s.skills.qimen >= 15,
+        resolve: () => {
+          const master = createMaster('poison_hermit');
+          return {
+            text: `你指尖準確扣住五彩蜈蚣背脊氣門，順手一抖便消去袖口暗藏的引蟲藥粉，眾街坊見蟲收場才漸散去。怪藥翁陰沉眼底掠過驚喜——原來他竟是${master.backgroundLabel}「${master.name}」，當場收你為徒並擲來「雙面藥囊」！`,
+            skills: { qimen: 14, neigong: 6 },
+            comprehension: 4,
+            unlockMartial: true,
+            setMaster: master,
+            addItems: ['雙面藥囊'],
+          };
+        },
+      },
+      {
+        id: 'comprehend_herb_prescription',
+        label: '辨出散落藥草皆是相生相剋的解毒奇方，當場點破老翁實是在替頑童引寒祛熱',
+        hint: '過人悟性一眼識破藥理玄機，令怪藥翁驚為知音',
+        triggerBadge: '悟性',
+        available: (s) => s.comprehension >= 45,
+        resolve: () => {
+          const master = createMaster('poison_hermit');
+          return {
+            text: `你拾起地上紫花地丁與冰蟾草朗聲點破老翁用毒攻毒、替頑童逼出暑毒的用意，街坊頓時愧謝散去！怪藥翁捋鬚怪笑，原來他正是${master.backgroundLabel}「${master.name}」，讚你天資通透，收你為徒並贈「雙面藥囊」！`,
+            skills: { qimen: 12, neigong: 6 },
+            comprehension: 6,
+            fame: 4,
+            unlockMartial: true,
+            setMaster: master,
+            addItems: ['雙面藥囊'],
+          };
+        },
+      },
+      {
+        id: 'secret_gu_jar_resonates',
+        label: '自懷中微啟「噬魂蠱盅」一線陶蓋，令滿地五彩蜈蚣頓時伏首蜷縮不動',
+        hint: '以苗疆秘蠱氣息壓服毒蟲，直探怪藥翁門派根腳',
+        isSecret: true,
+        triggerBadge: '寶物',
+        available: (s) => (s.items ?? []).includes('噬魂蠱盅'),
+        resolve: () => {
+          const master = createMaster('poison_hermit');
+          return {
+            text: `陶蓋甫啟一線，滿巷蜈蚣竟齊齊伏地戰慄！怪藥翁瞳孔驟縮，彈指震退眾人後將你拉入深巷細問淵源——原來他竟是${master.backgroundLabel}「${master.name}」，見你身懷南疆奇蠱，欣然收你為徒並贈「雙面藥囊」相配！`,
+            skills: { qimen: 15, neigong: 7 },
+            morality: -4,
+            fortune: 5,
+            unlockMartial: true,
+            setMaster: master,
+            addItems: ['雙面藥囊'],
           };
         },
       },
@@ -446,6 +619,49 @@ export const MASTER_MAIN_EVENTS: MainEventDef[] = [
             skills: { qinggong: 5, qimen: 4 },
             fortune: 4,
             morality: 4,
+          }),
+        },
+        {
+          id: 'comprehend_master_flaw',
+          label: '當場拆解師父方才隨手演練的一式起手勢，反推其中三處變招玄奧',
+          hint: '高悟性反哺所學，引得師父破例點撥壓箱絕學',
+          triggerBadge: '悟性',
+          available: (st) => Boolean(st.master?.alive) && st.comprehension >= 55,
+          resolve: (st) => ({
+            text: `你一語道破起手式背後的虛實轉換，師父${st.master!.name}先是一怔隨即朗聲大笑，破例將一套壓箱底心訣傾囊點撥與你！`,
+            comprehension: 5,
+            skills: {
+              ...sparSkills,
+              neigong: (sparSkills.neigong ?? 5) + 3,
+            },
+            fame: 5,
+          }),
+        },
+        {
+          id: 'bridge_sect_and_master',
+          label: `請益師父如何將「${s.sect ?? '本門'}」心法與師門絕技融會貫通，消弭內息滯礙`,
+          hint: '兼修門派與師父兩脈武學，熔鑄各家所長',
+          triggerBadge: '師門',
+          available: (st) => Boolean(st.master?.alive) && Boolean(st.sect),
+          resolve: (st) => ({
+            text: `師父${st.master!.name}聽你細述「${st.sect}」運氣脈絡，撫鬚良久後替你理順兩派真氣轉換關節，令你招式圓融無礙。`,
+            skills: { neigong: 8, palm: 4, qinggong: 4 },
+            comprehension: 4,
+            fame: 4,
+          }),
+        },
+        {
+          id: 'secret_jade_inquiry',
+          label: '趁靜室無人，捧出懷中「無名古玉」請師父鑒辨玉紋來歷',
+          hint: '以神秘古玉試探高人見識，觸動前朝秘辛與機緣',
+          isSecret: true,
+          triggerBadge: '寶物',
+          available: (st) => Boolean(st.master?.alive) && (st.items ?? []).includes('無名古玉'),
+          resolve: (st) => ({
+            text: `師父${st.master!.name}接過「無名古玉」對光細看，神色微震，低聲道出一段與前朝密藏相關的江湖舊聞，並順勢傳你一套古樸護身氣勁。`,
+            skills: { neigong: 9, qimen: 6 },
+            comprehension: 5,
+            fortune: 8,
           }),
         },
       ];

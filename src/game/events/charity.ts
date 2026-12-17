@@ -8,11 +8,12 @@ export const CHARITY_MAIN_EVENTS: MainEventDef[] = [
   {
     id: 'charity_great_famine',
     title: '大災開倉',
-    weight: 14,
+    weight: 6,
+    focusTags: ['cultivate'],
     conditions: {
       minAge: 18,
-      minSilver: 1200,
-      minMorality: -15, // 兇殘大魔頭唔會莫名其妙觸發慈悲賑災
+      minSilver: 1800,
+      minMorality: 10, // 兇殘或冷漠之輩唔會無端端起念頭賑災
       once: true,
     },
     description:
@@ -62,6 +63,7 @@ export const CHARITY_MAIN_EVENTS: MainEventDef[] = [
         label: '以出家僧人身份敲響寺鐘化緣，號召十方信眾與商號共開義倉賑災',
         hint: '身具佛門戒德方可感召眾善',
         isSecret: true,
+        triggerBadge: '印記',
         available: (s) => s.tags.includes('出家僧人'),
         resolve: (s) => ({
           text: '你身披袈裟沿街托缽化緣，城中富商感念你清修德望紛紛開倉跟進，你僅出兩百兩香火底銀便籌得千石義糧，慈名傳遍九州！',
@@ -79,7 +81,8 @@ export const CHARITY_MAIN_EVENTS: MainEventDef[] = [
   {
     id: 'charity_monastery_call',
     title: '古剎鐘聲・佛門接引',
-    weight: (s) => 18 + (s.tags.includes('佛緣深厚') ? 16 : 0),
+    weight: (s) => 10 + (s.tags.includes('佛緣深厚') ? 10 : 0),
+    focusTags: ['cultivate', 'martial'],
     conditions: {
       minAge: 16,
       minMorality: 45,
