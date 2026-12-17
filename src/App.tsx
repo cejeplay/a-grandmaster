@@ -68,6 +68,47 @@ export default function App() {
 
   const yearProgressRef = useRef(0);
   const choiceProgressRef = useRef(0);
+  const rightColRef = useRef<HTMLElement | null>(null);
+  const [inLifeSection, setInLifeSection] = useState(false);
+  const [isMobileStacked, setIsMobileStacked] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 840 : false
+  );
+  const [showDesktopTop, setShowDesktopTop] = useState(false);
+
+  // 追蹤捲動位置：手機版於右下角快速切換「人物狀態」與「控制／人生」
+  useEffect(() => {
+    if (!game) return;
+    const updateScrollState = () => {
+      const stacked = window.innerWidth <= 840;
+      setIsMobileStacked(stacked);
+      setShowDesktopTop(window.scrollY > 360);
+      if (stacked && rightColRef.current) {
+        const rect = rightColRef.current.getBoundingClientRect();
+        setInLifeSection(rect.top <= 96);
+      } else {
+        setInLifeSection(false);
+      }
+    };
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('resize', updateScrollState);
+    };
+  }, [game !== null]);
+
+  const handleQuickJump = () => {
+    if (isMobileStacked && !inLifeSection && rightColRef.current) {
+      const targetY = Math.max(
+        0,
+        window.scrollY + rightColRef.current.getBoundingClientRect().top - 8
+      );
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const isYearRunning = Boolean(
     game &&
@@ -499,70 +540,76 @@ export default function App() {
 
           <div className="divider" />
 
-          {/* 動態屬性列表（極簡文字行，無方框佔位） */}
+          {/* 動態屬性列表（核心三維同行濃縮，無縮字遮擋） */}
           <div className="attr-list">
-            <div className="attr-row">
-              <span className="attr-key">健康</span>
-              <span
-                className="attr-val"
-                style={{ color: `hsl(${healthHue}, 72%, 58%)` }}
-              >
-                {game.health}
-              </span>
+            <div className="core-stats-grid">
+              <div className="core-stat-cell">
+                <span className="attr-key">健康</span>
+                <span
+                  className="attr-val"
+                  style={{ color: `hsl(${healthHue}, 72%, 58%)` }}
+                >
+                  {game.health}
+                </span>
+              </div>
+
+              {game.comprehension > 0 && (
+                <div className="core-stat-cell">
+                  <span className="attr-key">悟性</span>
+                  <span
+                    className={`attr-val ${game.comprehension > 100 ? 'stat-break100' : ''}`}
+                    style={
+                      game.comprehension > 100
+                        ? undefined
+                        : { color: `hsl(${compHue}, 72%, 58%)` }
+                    }
+                  >
+                    {game.comprehension}
+                  </span>
+                </div>
+              )}
+
+              {game.fortune > 0 && (
+                <div className="core-stat-cell">
+                  <span className="attr-key">機緣</span>
+                  <span
+                    className={`attr-val ${game.fortune > 100 ? 'stat-break100' : ''}`}
+                    style={
+                      game.fortune > 100
+                        ? undefined
+                        : { color: `hsl(${fortHue}, 72%, 58%)` }
+                    }
+                  >
+                    {game.fortune}
+                  </span>
+                </div>
+              )}
             </div>
 
-            {game.comprehension > 0 && (
-              <div className="attr-row">
-                <span className="attr-key">悟性</span>
-                <span
-                  className={`attr-val ${game.comprehension > 100 ? 'stat-break100' : ''}`}
-                  style={
-                    game.comprehension > 100
-                      ? undefined
-                      : { color: `hsl(${compHue}, 72%, 58%)` }
-                  }
-                >
-                  {game.comprehension}
-                </span>
-              </div>
-            )}
+            {(moralityInfo || fameTitle) && (
+              <div className="social-stats-grid">
+                {moralityInfo && (
+                  <div className="attr-row social-stat-cell">
+                    <span className="attr-key">心性</span>
+                    <span
+                      className={`attr-val ${
+                        moralityInfo.tone === 'good' ? 'good' : 'evil'
+                      }`}
+                    >
+                      {moralityInfo.label} ·{' '}
+                      {game.morality > 0 ? `+${game.morality}` : game.morality}
+                    </span>
+                  </div>
+                )}
 
-            {game.fortune > 0 && (
-              <div className="attr-row">
-                <span className="attr-key">機緣</span>
-                <span
-                  className={`attr-val ${game.fortune > 100 ? 'stat-break100' : ''}`}
-                  style={
-                    game.fortune > 100
-                      ? undefined
-                      : { color: `hsl(${fortHue}, 72%, 58%)` }
-                  }
-                >
-                  {game.fortune}
-                </span>
-              </div>
-            )}
-
-            {moralityInfo && (
-              <div className="attr-row">
-                <span className="attr-key">心性</span>
-                <span
-                  className={`attr-val ${
-                    moralityInfo.tone === 'good' ? 'good' : 'evil'
-                  }`}
-                >
-                  {moralityInfo.label} ·{' '}
-                  {game.morality > 0 ? `+${game.morality}` : game.morality}
-                </span>
-              </div>
-            )}
-
-            {fameTitle && (
-              <div className="attr-row">
-                <span className="attr-key">名望</span>
-                <span className={`attr-val ${game.fame < 0 ? 'evil' : ''}`}>
-                  {fameTitle} · {game.fame}
-                </span>
+                {fameTitle && (
+                  <div className="attr-row social-stat-cell">
+                    <span className="attr-key">名望</span>
+                    <span className={`attr-val ${game.fame < 0 ? 'evil' : ''}`}>
+                      {fameTitle} · {game.fame}
+                    </span>
+                  </div>
+                )}
               </div>
             )}
 
@@ -685,7 +732,7 @@ export default function App() {
       </aside>
 
       {/* 右側 2/3：時間倒數條 + 生活重心 + 抉擇卡 + 人生記錄 */}
-      <section className="right-col">
+      <section className="right-col" ref={rightColRef}>
         <header className="panel-card timer-card">
           <div className="timer-top">
             <div className="age-display">
@@ -990,6 +1037,32 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* 右下角固定快速跳轉掣：手機一鍵在「人物狀態」與「控制／人生」之間上下切換 */}
+      {(isMobileStacked || showDesktopTop) && (
+        <button
+          type="button"
+          className={`quick-jump-btn ${
+            isMobileStacked && !inLifeSection && game.pendingChoice ? 'has-choice' : ''
+          }`}
+          onClick={handleQuickJump}
+          aria-label={
+            isMobileStacked
+              ? inLifeSection
+                ? '跳返最頂查看人物狀態'
+                : '跳落人生經歷與抉擇'
+              : '返回頁面頂部'
+          }
+        >
+          {isMobileStacked
+            ? inLifeSection
+              ? '↑ 狀態'
+              : game.pendingChoice
+                ? '↓ 抉擇'
+                : '↓ 人生'
+            : '↑ 頂部'}
+        </button>
+      )}
     </div>
   );
 }

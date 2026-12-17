@@ -28,6 +28,7 @@ import {
   PARENT_DARK_SECRETS_B,
 } from './parentDarkSecretsB';
 import { PARENT_GROWTH_CHOICE_EVENTS } from './parentGrowthChoices';
+import { PARENT_PAIR_EVENTS } from './parentPairEvents';
 import { POVERTY_MAIN_EVENTS, POVERTY_MINOR_EVENTS } from './poverty';
 import { SECT_RANK_MAIN_EVENTS, SECT_RANK_MINOR_EVENTS } from './sectRanks';
 import { SILVER_TIER_MAIN_EVENTS, SILVER_TIER_MINOR_EVENTS } from './silverEvents';
@@ -58,6 +59,7 @@ export const MAIN_EVENTS: MainEventDef[] = [
   ...CALLBACK_AND_ARC_MAIN_EVENTS,
   ...CHILDHOOD_MORALITY_EVENTS,
   ...PARENT_GROWTH_CHOICE_EVENTS,
+  ...PARENT_PAIR_EVENTS,
   ...PARENT_DARK_SECRETS_A,
   ...PARENT_DARK_SECRETS_B,
   ...POVERTY_MAIN_EVENTS,

@@ -383,8 +383,33 @@ body {
   color: var(--gold);
 }
 
-/* 緊湊無框屬性行 */
+/* 緊湊無框屬性行 + 核心三維（健康／悟性／機緣）同行並列 */
 .attr-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.core-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.core-stat-cell {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.social-stats-grid {
   display: flex;
   flex-direction: column;
 }
@@ -1331,4 +1356,175 @@ body {
 .delta-neutral {
   background: rgba(210, 180, 124, 0.14);
   color: var(--gold);
+}
+
+/* 右下角固定快速跳轉按鈕（手機一鍵上下切換狀態／人生，桌機捲落時返回頂部） */
+.quick-jump-btn {
+  position: fixed;
+  right: 14px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  appearance: none;
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(210, 180, 124, 0.55);
+  background: rgba(24, 26, 30, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--gold);
+  font-family: 'Noto Serif TC', serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.quick-jump-btn:active {
+  transform: scale(0.95);
+}
+
+.quick-jump-btn.has-choice {
+  border-color: rgba(235, 122, 103, 0.85);
+  background: rgba(196, 71, 47, 0.92);
+  color: #fff8f0;
+  box-shadow: 0 6px 22px rgba(196, 71, 47, 0.45);
+}
+
+/* 手機直屏濃縮排版：縮減多餘留白與橫向併排，唔縮字體、唔遮字 */
+@media (max-width: 840px) {
+  .game-shell {
+    padding: 10px 10px 84px;
+    gap: 10px;
+  }
+
+  .panel-card,
+  .left-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+
+  .left-card {
+    gap: 8px;
+  }
+
+  .parents-list.compact {
+    gap: 2px;
+  }
+
+  .parent-line {
+    padding: 2px 0;
+    gap: 6px;
+  }
+
+  .parent-line.master-line {
+    margin-top: 1px;
+    padding-top: 4px;
+  }
+
+  .social-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 6px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .social-stat-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 5px 9px;
+    border-bottom: none;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .martial-box {
+    margin: 5px 0 2px;
+    padding: 6px 8px 5px;
+    gap: 4px;
+  }
+
+  .martial-box-head {
+    padding-bottom: 4px;
+  }
+
+  .items-block,
+  .endings-block {
+    padding-top: 6px;
+    gap: 4px;
+  }
+
+  .marks-block {
+    padding-top: 4px;
+  }
+
+  .marks-wrap {
+    gap: 5px;
+  }
+
+  .right-col {
+    gap: 10px;
+  }
+
+  .timer-card {
+    gap: 8px;
+  }
+
+  .timer-top {
+    gap: 8px;
+  }
+
+  .timer-controls {
+    gap: 6px;
+  }
+
+  .ctrl-btn {
+    padding: 6px 9px;
+  }
+
+  .focus-bar {
+    gap: 6px;
+  }
+
+  .focus-buttons {
+    gap: 5px;
+  }
+
+  .focus-btn {
+    padding: 5px 9px;
+  }
+
+  .choice-card {
+    gap: 8px;
+  }
+
+  .choice-options {
+    gap: 6px;
+  }
+
+  .choice-btn {
+    padding: 9px 12px;
+  }
+
+  .log-card {
+    gap: 8px;
+  }
+
+  .log-list {
+    gap: 7px;
+  }
+
+  .log-item {
+    padding: 9px 10px;
+  }
+
+  .log-main-part,
+  .log-minor-part {
+    grid-template-columns: 44px 1fr;
+    gap: 8px;
+  }
 }

@@ -1,15 +1,5 @@
 import { randInt } from '../eventRunner';
-import type { GameState, MinorEventDef } from '../types';
-
-export type LegendaryNpcKey = 'su' | 'jingsha' | 'chen' | 'hu' | 'zuo';
-
-export const LEGENDARY_NPC_KEYS: LegendaryNpcKey[] = [
-  'su',
-  'jingsha',
-  'chen',
-  'hu',
-  'zuo',
-];
+import type { MinorEventDef } from '../types';
 
 // 5 位江湖禁忌大人物固定稱號與真名（跨世不變，全文本自動高亮）
 export const LEGENDARY_HIGHLIGHT_NAMES: string[] = [
@@ -29,18 +19,6 @@ export const LEGENDARY_HIGHLIGHT_NAMES: string[] = [
   '紙換命',
   '左半臉',
 ];
-
-// 每世最多結識 2 位傳奇大人物，且同一位大人物單世只進入 1 條線，保留跨世拼圖樂趣！
-export function canMeetNewLegend(
-  state: GameState,
-  key: LegendaryNpcKey
-): boolean {
-  if (state.flags.includes(`legend_met_${key}`)) return false;
-  const metCount = LEGENDARY_NPC_KEYS.filter((k) =>
-    state.flags.includes(`legend_met_${k}`)
-  ).length;
-  return metCount < 2;
-}
 
 // 5 件傳奇大人物專屬極稀有寶物的反應插曲
 export const LEGENDARY_ITEM_MINOR_EVENTS: MinorEventDef[] = [
