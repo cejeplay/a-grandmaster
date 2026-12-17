@@ -163,6 +163,16 @@ const TAG_TONE_MAP: Record<string, TagTone> = {
   覆面赤斑: 'congenital',
   巨碩之軀: 'congenital',
   憨直愚鈍: 'congenital',
+  天生大胃: 'congenital',
+  天生白髮: 'congenital',
+  痛覺遲鈍: 'congenital',
+  不眠夜貓: 'congenital',
+  靈敏嗅覺: 'congenital',
+  逆手怪才: 'congenital',
+  百獸親和: 'congenital',
+  天生笑面: 'congenital',
+  藥草親體: 'medicine',
+  招財小手: 'wealth',
 
   // 奇葩怪癖／絕學歪用（梅紫羅蘭）
   爐火茶仙: 'quirk',

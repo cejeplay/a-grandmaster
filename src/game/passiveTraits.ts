@@ -100,6 +100,21 @@ export const PASSIVE_MARK_SPECS: Record<string, PassiveMarkSpec> = {
           : s.skills,
     }),
   },
+  天生大胃: {
+    tag: '天生大胃',
+    summary: '胃口奇大：每年 健康 +1、銀兩 -8（吃飽喝足氣血格外旺盛）',
+    applyYearly: (s) => ({
+      health: s.age < 50 ? clamp(s.health + 1, 0, 100) : s.health,
+      silver: s.age >= 12 ? Math.max(0, s.silver - 8) : s.silver,
+    }),
+  },
+  招財小手: {
+    tag: '招財小手',
+    summary: '天生偏財：每年 銀兩 +18（行路總拾碎銀，卻不愛死讀經書）',
+    applyYearly: (s) => ({
+      silver: s.age >= 10 ? s.silver + 18 : s.silver,
+    }),
+  },
 };
 
 const EXTRA_MARK_TOOLTIPS: Record<string, string> = {
@@ -118,6 +133,14 @@ const EXTRA_MARK_TOOLTIPS: Record<string, string> = {
   九步劍意: '見識背棺書生・陳九步九步殺伐之秘，重劍與身法融而為一',
   毒饕奇脈: '得封喉魔・胡不飽奇食練氣法門，百毒難侵且筋骨奇橫',
   剪紙移脈: '得紙換命・左半臉移脈玄機，能借奇門氣數撥轉凶吉',
+  天生白髮: '自幼滿頭銀絲，常被江湖高人視作不凡異稟，卻易遭俗人側目',
+  痛覺遲鈍: '極能扛傷不懼刀斧，臨敵氣勢迫人，卻偶爾忽略暗傷',
+  不眠夜貓: '白晝倦怠、子夜耳目極靈，夜行暗道常逢奇遇與身法靈感',
+  靈敏嗅覺: '百步可辨奇毒、蒙汗藥與藏銀銅氣，唯入穢巷易頭暈',
+  逆手怪才: '天生左手執兵出招反常，比武屢破正統套路',
+  百獸親和: '飛鳥走獸皆願親近，行山常獲靈獸引路避險或尋得山珍',
+  天生笑面: '無論怒極或遇險皆似笑非笑，商場討喜、江湖令敵心寒',
+  藥草親體: '體質偏弱卻與百草相契，草藥丹丸效用遠勝常人',
 };
 
 export function getMarkTooltip(tag: string): string | undefined {

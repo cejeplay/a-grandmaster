@@ -9,7 +9,7 @@ export interface BirthTraitDef {
   buildEffect: (c: StartingCharacter) => EventEffect;
 }
 
-// 11 種先天印記（缺陷換著數 / 先天異稟 / 降生異象）
+// 21 種先天印記（缺陷換著數 / 體質反差 / 感官異稟 / 降生異象）
 export const BIRTH_TRAITS: BirthTraitDef[] = [
   {
     id: 'birth_blind',
@@ -131,6 +131,125 @@ export const BIRTH_TRAITS: BirthTraitDef[] = [
       addTags: ['天煞孤星'],
     }),
   },
+  {
+    id: 'birth_big_appetite',
+    tag: '天生大胃',
+    weight: 5,
+    buildEffect: (c) => ({
+      text: `你落地奶量便是尋常嬰兒的三倍（${c.gender}），吃得滿臉紅潤、筋骨結實如小牛，唯獨家裡米缸從此見底極快。`,
+      health: 12,
+      skills: { palm: 6 },
+      unlockMartial: true,
+      addTags: ['天生大胃'],
+    }),
+  },
+  {
+    id: 'birth_white_hair',
+    tag: '天生白髮',
+    weight: 4,
+    buildEffect: (c) => ({
+      text: `你降生時竟滿頭銀絲如雪（${c.gender}），街坊竊語以為老怪轉世，過路道人卻嘆你根骨清奇、必非凡品。`,
+      fame: 12,
+      comprehension: 12,
+      skills: { neigong: 6 },
+      unlockMartial: true,
+      addTags: ['天生白髮'],
+    }),
+  },
+  {
+    id: 'birth_no_pain',
+    tag: '痛覺遲鈍',
+    weight: 5,
+    buildEffect: (c) => ({
+      text: `你落地挨了拍打竟不哭不鬧（${c.gender}），日後磕碰見血也渾然不覺，一身硬骨令旁人望而生畏。`,
+      health: 10,
+      skills: { palm: 8 },
+      unlockMartial: true,
+      addTags: ['痛覺遲鈍'],
+    }),
+  },
+  {
+    id: 'birth_night_owl',
+    tag: '不眠夜貓',
+    weight: 5,
+    buildEffect: (c) => ({
+      text: `你自出世起便白晝酣睡、三更雙眼炯炯（${c.gender}），暗夜耳目奇靈，彷彿天生屬於無月之夜。`,
+      fortune: 10,
+      skills: { qinggong: 8 },
+      unlockMartial: true,
+      addTags: ['不眠夜貓'],
+    }),
+  },
+  {
+    id: 'birth_keen_nose',
+    tag: '靈敏嗅覺',
+    weight: 5,
+    buildEffect: (c) => ({
+      text: `你襁褓時便對草木藥香與銅錢氣味格外敏感（${c.gender}），隔巷能嗅出迷藥血腥，是天生的靈敏嗅覺。`,
+      fortune: 12,
+      skills: { qimen: 6 },
+      unlockMartial: true,
+      addTags: ['靈敏嗅覺'],
+    }),
+  },
+  {
+    id: 'birth_left_handed',
+    tag: '逆手怪才',
+    weight: 5,
+    buildEffect: (c) => ({
+      text: `你自幼只肯用左手抓物執筷（${c.gender}），父母怎麼扳都改不過來，出手角度反倒詭譎難測。`,
+      skills: { sword: 8, qimen: 6 },
+      unlockMartial: true,
+      addTags: ['逆手怪才'],
+    }),
+  },
+  {
+    id: 'birth_beast_friend',
+    tag: '百獸親和',
+    weight: 4,
+    buildEffect: (c) => ({
+      text: `你降生那日屋簷棲滿喜鵲與山雀（${c.gender}），野狗毒蛇見你皆溫順繞行，天生帶幾分山林靈緣。`,
+      fortune: 16,
+      morality: 10,
+      addTags: ['百獸親和'],
+    }),
+  },
+  {
+    id: 'birth_smiling_face',
+    tag: '天生笑面',
+    weight: 5,
+    buildEffect: (c) => ({
+      text: `你連啼哭時嘴角都微微上揚（${c.gender}），神情似笑非笑；尋常人覺你討喜，心懷鬼胎者卻常被你笑得發毛。`,
+      fame: 8,
+      fortune: 8,
+      addTags: ['天生笑面'],
+    }),
+  },
+  {
+    id: 'birth_herb_affinity',
+    tag: '藥草親體',
+    weight: 4,
+    buildEffect: (c) => ({
+      text: `你落地身子偏弱（${c.gender}），卻一聞苦藥湯便眉開眼笑，凡間百草在你體內藥效竟遠勝常人。`,
+      health: -8,
+      comprehension: 8,
+      skills: { qimen: 8 },
+      unlockMartial: true,
+      addTags: ['藥草親體'],
+    }),
+  },
+  {
+    id: 'birth_lucky_coin',
+    tag: '招財小手',
+    weight: 5,
+    buildEffect: (c) => ({
+      text: `你剛睜眼便死死攥住接生婆掉下的銅板不放（${c.gender}），雖不愛死讀經書，卻天生極具市井財緣。`,
+      silver: 80,
+      fortune: 10,
+      comprehension: -6,
+      addTags: ['招財小手'],
+    }),
+  },
 ];
 
 // 無特殊先天印記時，按父母背景產生多樣化 0 歲出生場景（告別千篇一律「呱呱墜地」）
@@ -169,13 +288,13 @@ function buildOrdinaryBirthText(c: StartingCharacter): string {
   return generic[randInt(0, generic.length - 1)];
 }
 
-// 約 48% 機率獲得先天印記，約 52% 機率為多樣化普通降生
+// 約 30% 機率獲得先天印記，約 70% 機率為多樣化普通降生
 export function rollBirthEvent(character: StartingCharacter): {
   id: string;
   isSpecial: boolean;
   effect: EventEffect;
 } {
-  if (Math.random() < 0.48) {
+  if (Math.random() < 0.3) {
     const totalW = BIRTH_TRAITS.reduce((sum, t) => sum + t.weight, 0);
     let cursor = Math.random() * totalW;
     let picked = BIRTH_TRAITS[0];
@@ -405,6 +524,181 @@ export const BIRTH_TRAIT_MINOR_EVENTS: MinorEventDef[] = [
       skills: { qinggong: randInt(4, 8) },
       unlockMartial: true,
       fortune: 5,
+    }),
+  },
+  {
+    id: 'minor_birth_big_appetite_feast',
+    title: '豪食長勁',
+    triggerLabel: '先天印記：天生大胃',
+    weight: 16,
+    conditions: {
+      minAge: 10,
+      requiresTags: ['天生大胃'],
+      cooldown: 5,
+    },
+    resolve: (s) => ({
+      text: '你在酒樓一口氣連吞六大碗牛肉麵與兩斤醬肘，嚇傻滿堂食客，雖多花些飯錢卻覺氣血澎湃、拳勁暗長！',
+      silver: -Math.min(s.silver, 18),
+      health: 7,
+      skills: { palm: 3, neigong: 2 },
+      unlockMartial: true,
+    }),
+  },
+  {
+    id: 'minor_birth_white_hair_sage',
+    title: '鶴髮引賢',
+    triggerLabel: '先天印記：天生白髮',
+    weight: 16,
+    conditions: {
+      minAge: 12,
+      requiresTags: ['天生白髮'],
+      cooldown: 5,
+    },
+    resolve: () => ({
+      text: '隱世老道見你年紀輕輕便滿頭雪絲，以為你早已修成駐顏奇功，肅然起敬與你暢論半日內息心法。',
+      comprehension: 5,
+      fame: 5,
+      skills: { neigong: 4 },
+      unlockMartial: true,
+    }),
+  },
+  {
+    id: 'minor_birth_no_pain_grit',
+    title: '鐵骨不覺痛',
+    triggerLabel: '先天印記：痛覺遲鈍',
+    weight: 16,
+    conditions: {
+      minAge: 12,
+      requiresTags: ['痛覺遲鈍'],
+      cooldown: 5,
+    },
+    resolve: () => ({
+      text: '山道遇惡漢持棍偷襲，你挨了一記悶棍竟眉頭未皺反手將對方按翻！旁人喝采之餘，回客棧才發現肩頭早淤青一片。',
+      health: -4,
+      fame: 5,
+      skills: { palm: 5 },
+      unlockMartial: true,
+    }),
+  },
+  {
+    id: 'minor_birth_night_owl_prowl',
+    title: '子夜驚鴻',
+    triggerLabel: '先天印記：不眠夜貓',
+    weight: 16,
+    conditions: {
+      minAge: 12,
+      requiresTags: ['不眠夜貓'],
+      cooldown: 5,
+    },
+    resolve: () => ({
+      text: '你半夜睡不著獨自踏月飛簷散心，竟撞破黑衣飛賊藏贓，白撿一袋碎銀還悟出幾分借影輕功！',
+      health: -2,
+      silver: randInt(40, 85),
+      fortune: 4,
+      skills: { qinggong: 5 },
+      unlockMartial: true,
+    }),
+  },
+  {
+    id: 'minor_birth_keen_nose_sniff',
+    title: '聞香識毒',
+    triggerLabel: '先天印記：靈敏嗅覺',
+    weight: 16,
+    conditions: {
+      minAge: 10,
+      requiresTags: ['靈敏嗅覺'],
+      cooldown: 5,
+    },
+    resolve: () => ({
+      text: '你才進路邊客棧便嗅出茶壺裡混有微量蒙汗藥，不動聲色報官端了黑店，順手領回一筆懸賞銀！',
+      silver: randInt(55, 95),
+      morality: 4,
+      skills: { qimen: 4 },
+      unlockMartial: true,
+    }),
+  },
+  {
+    id: 'minor_birth_left_handed_surprise',
+    title: '反手奇招',
+    triggerLabel: '先天印記：逆手怪才',
+    weight: 16,
+    conditions: {
+      minAge: 12,
+      requiresTags: ['逆手怪才'],
+      cooldown: 5,
+    },
+    resolve: () => ({
+      text: '擂台切磋時你忽以左手刁鑽刺出反手劍路，對手完全按右手套路拆招當場落敗，滿場讚你招法奇絕！',
+      fame: 5,
+      skills: { sword: 5, qimen: 3 },
+      unlockMartial: true,
+    }),
+  },
+  {
+    id: 'minor_birth_beast_friend_guide',
+    title: '靈獸引藥',
+    triggerLabel: '先天印記：百獸親和',
+    weight: 16,
+    conditions: {
+      minAge: 8,
+      requiresTags: ['百獸親和'],
+      cooldown: 5,
+    },
+    resolve: () => ({
+      text: '兩隻山猴拉著你衣角領你繞過毒沼，還在石縫裡刨出幾株品相極佳的野生靈芝塞進你懷裡。',
+      health: 8,
+      fortune: 5,
+      silver: randInt(30, 65),
+    }),
+  },
+  {
+    id: 'minor_birth_smiling_bluff',
+    title: '笑面震敵',
+    triggerLabel: '先天印記：天生笑面',
+    weight: 16,
+    conditions: {
+      minAge: 12,
+      requiresTags: ['天生笑面'],
+      cooldown: 5,
+    },
+    resolve: () => ({
+      text: '幾個地痞攔路勒索，見你一語不發卻始終笑得深不可測，誤以為撞上笑面殺神，丟下錢袋轉身狂奔！',
+      silver: randInt(45, 85),
+      fame: 5,
+    }),
+  },
+  {
+    id: 'minor_birth_herb_affinity_brew',
+    title: '百草倍效',
+    triggerLabel: '先天印記：藥草親體',
+    weight: 16,
+    conditions: {
+      minAge: 8,
+      requiresTags: ['藥草親體'],
+      cooldown: 5,
+    },
+    resolve: () => ({
+      text: '你隨手採了幾味尋常山草煎服，藥力在你體內竟化作溫潤暖流疏通奇經，氣血與醫毒領悟雙雙增長。',
+      health: 9,
+      comprehension: 3,
+      skills: { qimen: 4 },
+      unlockMartial: true,
+    }),
+  },
+  {
+    id: 'minor_birth_lucky_coin_find',
+    title: '步步拾財',
+    triggerLabel: '先天印記：招財小手',
+    weight: 16,
+    conditions: {
+      minAge: 8,
+      requiresTags: ['招財小手'],
+      cooldown: 5,
+    },
+    resolve: () => ({
+      text: '你逛舊貨攤隨手花三文錢買了個缺口茶碗，洗掉污垢才發現碗底竟然鑲著一塊值錢古銀錠！',
+      silver: randInt(65, 120),
+      fortune: 4,
     }),
   },
 ];

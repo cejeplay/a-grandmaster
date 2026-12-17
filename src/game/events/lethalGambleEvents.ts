@@ -371,6 +371,21 @@ export const LETHAL_GAMBLE_EVENTS: MainEventDef[] = [
           silver: 180,
         }),
       },
+      {
+        id: 'secret_beast_friend_lotus',
+        label: '輕吹口哨安撫冰潭巨蟒，讓牠親自推蓮上岸',
+        hint: '百獸親和免戰奪蓮，穩得千年雪蓮與內息',
+        isSecret: true,
+        available: (s) => s.tags.includes('百獸親和'),
+        resolve: (s) => ({
+          text: '寒毒巨蟒聽見你的清嘯竟收起毒牙，溫順地用頭頂起那株千年雪蓮送到潭畔，還蹭了蹭你的掌心！',
+          health: 24,
+          fortune: 10,
+          skills: { neigong: 18 },
+          unlockMartial: true,
+          addItems: s.items.includes('千年雪蓮') ? undefined : ['千年雪蓮'],
+        }),
+      },
     ],
   },
 
@@ -643,6 +658,21 @@ export const LETHAL_GAMBLE_EVENTS: MainEventDef[] = [
           comprehension: 4,
         }),
       },
+      {
+        id: 'secret_no_pain_cage',
+        label: '憑痛覺遲鈍硬吃重拳面不改色，嚇崩三煞心態',
+        hint: '鐵骨不知痛穩贏生死籠，奪千兩彩銀',
+        isSecret: true,
+        available: (s) => s.tags.includes('痛覺遲鈍') || s.tags.includes('天生笑面'),
+        resolve: () => ({
+          text: '你挨了兩記重拳卻連眉都未皺、反倒笑著一步步逼近！三名死煞當場嚇破膽投降，你輕鬆抱走千兩彩金！',
+          health: -12,
+          silver: randInt(900, 1300),
+          fame: 16,
+          skills: { palm: 14 },
+          unlockMartial: true,
+        }),
+      },
     ],
   },
 
@@ -672,6 +702,8 @@ export const LETHAL_GAMBLE_EVENTS: MainEventDef[] = [
               s.health * 0.0015 +
               s.fortune * 0.0018 +
               (s.tags.includes('通曉醫理') ? 0.12 : 0) +
+              (s.tags.includes('藥草親體') ? 0.14 : 0) +
+              (s.tags.includes('靈敏嗅覺') ? 0.08 : 0) +
               (s.items.includes('青囊醫典') ? 0.1 : 0)
           );
           if (Math.random() < surviveChance) {
