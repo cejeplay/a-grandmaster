@@ -22,6 +22,10 @@ import {
 import { MARTIAL_MAIN_EVENTS } from './martial';
 import { MASTER_MAIN_EVENTS, MASTER_MINOR_EVENTS } from './masters';
 import { GENERAL_MINOR_EVENTS } from './minorPool';
+import { PARENT_ARC_COMMON } from './parentArcCommon';
+import { PARENT_ARC_COURT_SCHOLAR } from './parentArcCourtScholar';
+import { PARENT_ARC_JIANGHU_DARK } from './parentArcJianghuDark';
+import { PARENT_ARC_MARTIAL } from './parentArcMartial';
 import { PARENT_DARK_SECRETS_A } from './parentDarkSecretsA';
 import {
   DARK_AND_SECT_ITEM_MINOR_EVENTS,
@@ -61,6 +65,10 @@ export const MAIN_EVENTS: MainEventDef[] = [
   ...CHILDHOOD_MORALITY_EVENTS,
   ...PARENT_GROWTH_CHOICE_EVENTS,
   ...PARENT_PAIR_EVENTS,
+  ...PARENT_ARC_COMMON,
+  ...PARENT_ARC_COURT_SCHOLAR,
+  ...PARENT_ARC_MARTIAL,
+  ...PARENT_ARC_JIANGHU_DARK,
   ...PARENT_DARK_SECRETS_A,
   ...PARENT_DARK_SECRETS_B,
   ...POVERTY_MAIN_EVENTS,
