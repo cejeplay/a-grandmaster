@@ -50,12 +50,42 @@ export function getParentByBg(state: GameState, ids: string[]) {
   return null;
 }
 
+// 以結構化事件 ID 判斷是否屬於「直接解鎖成就／終局」事件（不含多幕前置 act1/act2）
+export function isAchievementEventId(id: string): boolean {
+  if (id.endsWith('_act1') || id.endsWith('_act2')) return false;
+  if (id.startsWith('end_') || id.startsWith('build_') || id.startsWith('comedy_end_')) {
+    return true;
+  }
+  if (id.startsWith('ms_') && (id.endsWith('_100') || id.endsWith('_200'))) {
+    return true;
+  }
+  return false;
+}
+
 export function matchesConditions(
   state: GameState,
   eventId: string,
   c: EventConditions
 ): boolean {
   if (c.once && state.triggeredEvents.includes(eventId)) return false;
+
+  // 天命難雙：每達成 1 項成就後，7 年內不連環觸發其他成就事件
+  if (isAchievementEventId(eventId) && (state.unlockedEndings ?? []).length > 0) {
+    const lastAchAge = Math.max(
+      ...state.unlockedEndings.map((e) => e.unlockedAge ?? 0)
+    );
+    if (state.age - lastAchAge < 7) return false;
+  }
+
+  // 身居武林盟主高位時，不再觸發無名隱世／社恐遁走類事件
+  if (
+    state.tags.includes('武林盟主') &&
+    (eventId === 'comedy_end_awkward_master' ||
+      eventId === 'low_fame_invisible_man' ||
+      eventId.startsWith('end_low_fame'))
+  ) {
+    return false;
+  }
 
   if (c.maxTriggersPerLife !== undefined) {
     const times = state.eventTriggerCount[eventId] ?? 0;
@@ -250,11 +280,19 @@ export function getEventFocusCategories(
 }
 
 export function getFocusAdjustedWeight(ev: MainEventDef, state: GameState): number {
-  const base = Math.max(
+  let base = Math.max(
     0,
     typeof ev.weight === 'function' ? ev.weight(state) : ev.weight
   );
-  if (base <= 0 || state.focus === 'free') return base;
+  if (base <= 0) return 0;
+
+  // 天命難雙：本世每多解鎖 1 項成就，其餘成就事件權重逐次降至 1/3
+  const unlockedCount = (state.unlockedEndings ?? []).length;
+  if (unlockedCount > 0 && isAchievementEventId(ev.id)) {
+    base = base / Math.pow(3, unlockedCount);
+  }
+
+  if (state.focus === 'free') return base;
   const cats = getEventFocusCategories(ev);
   if (cats.includes(state.focus)) {
     return base * 2.8;
@@ -313,10 +351,27 @@ export function applyEventEffect(
     });
   }
 
-  // 先天印記對悟性成長的實質影響（憨直愚鈍：悟性增幅減半）
+  // 先天印記與高段阻尼對悟性／機緣成長的實質影響（破百需真正專注或奇遇）
   let compDelta = effect.comprehension;
-  if (compDelta !== undefined && compDelta > 0 && state.tags.includes('憨直愚鈍')) {
-    compDelta = Math.max(1, Math.round(compDelta * 0.5));
+  if (compDelta !== undefined && compDelta > 0) {
+    if (state.tags.includes('憨直愚鈍')) {
+      compDelta = Math.max(1, Math.round(compDelta * 0.5));
+    }
+    if (state.age > 10 && !eventId.startsWith('ultra_')) {
+      const cRate =
+        state.comprehension >= 100
+          ? 0.22
+          : state.comprehension >= 85
+            ? 0.35
+            : state.comprehension >= 65
+              ? 0.55
+              : 1;
+      if (cRate < 1) {
+        const scaled = compDelta * cRate;
+        const whole = Math.floor(scaled);
+        compDelta = whole + (Math.random() < scaled - whole ? 1 : 0);
+      }
+    }
   }
   const nextComprehension =
     compDelta !== undefined
@@ -331,9 +386,25 @@ export function applyEventEffect(
     });
   }
 
+  let fortDelta = effect.fortune;
+  if (fortDelta !== undefined && fortDelta > 0 && state.age > 10 && !eventId.startsWith('ultra_')) {
+    const fRate =
+      state.fortune >= 100
+        ? 0.22
+        : state.fortune >= 85
+          ? 0.35
+          : state.fortune >= 65
+            ? 0.55
+            : 1;
+    if (fRate < 1) {
+      const scaled = fortDelta * fRate;
+      const whole = Math.floor(scaled);
+      fortDelta = whole + (Math.random() < scaled - whole ? 1 : 0);
+    }
+  }
   const nextFortune =
-    effect.fortune !== undefined
-      ? clamp(state.fortune + effect.fortune, 0, 200)
+    fortDelta !== undefined
+      ? clamp(state.fortune + fortDelta, 0, 200)
       : state.fortune;
   const actualFortDiff = nextFortune - state.fortune;
   if (actualFortDiff !== 0) {
@@ -344,8 +415,17 @@ export function applyEventEffect(
     });
   }
 
-  // 5 門細分武功增減（自動計入 0–500 武功總值，並套用先天印記增益／限制）
+  // 5 門細分武功增減（專精導向：非主修／最高兩門之副修大幅衰減，避免人人五門全破百）
   const nextSkills = { ...state.skills };
+  const totalMartialBefore = getTotalMartial(state.skills);
+  const maxSkillBefore = Math.max(...MARTIAL_SKILL_LIST.map((m) => state.skills[m.id]));
+  const sortedSkillIds = [...MARTIAL_SKILL_LIST]
+    .map((m) => m.id)
+    .sort((a, b) => state.skills[b] - state.skills[a]);
+  const coreSkills = new Set<MartialSkillId>(sortedSkillIds.slice(0, 2));
+  if (state.primarySkill) coreSkills.add(state.primarySkill);
+  const applySpecDrag = totalMartialBefore >= 120 || maxSkillBefore >= 60;
+
   let gainedAnySkill = false;
   if (effect.skills) {
     for (const { id } of MARTIAL_SKILL_LIST) {
@@ -374,20 +454,24 @@ export function applyEventEffect(
           if (id === 'neigong' && state.tags.includes('天生瘖啞')) {
             diff = Math.round(diff * 1.25);
           }
-          // 武學進階瓶頸曲線（解除 100 封頂，可突破 100 甚至 200 破界！）
+          // 武學進階瓶頸曲線（收緊高段成長，破百需專精衝擊，副修雜學大幅放緩）
           const cur = nextSkills[id];
           const pursuing200 = state.flags.includes(`pursue_200_${id}`);
           let rate = 1;
-          if (cur >= 150) rate = pursuing200 ? 0.85 : 0.45;
-          else if (cur >= 100) rate = pursuing200 ? 0.9 : 0.5;
-          else if (cur >= 70) rate = 0.55;
-          else if (cur >= 40) rate = 0.78;
+          if (cur >= 150) rate = pursuing200 ? 0.55 : 0.12;
+          else if (cur >= 100) rate = pursuing200 ? 0.65 : 0.15;
+          else if (cur >= 70) rate = 0.35;
+          else if (cur >= 40) rate = 0.62;
+
+          if (applySpecDrag && !coreSkills.has(id) && !pursuing200) {
+            rate *= 0.35;
+          }
 
           const scaled = diff * rate;
           const whole = Math.floor(scaled);
           const frac = scaled - whole;
           const rolled = whole + (Math.random() < frac ? 1 : 0);
-          diff = cur < 70 || pursuing200 ? Math.max(1, rolled) : rolled;
+          diff = (cur < 60 && coreSkills.has(id)) || pursuing200 ? Math.max(1, rolled) : rolled;
         }
         const skillCap = id === 'qinggong' && state.tags.includes('天生跛足') ? 25 : 300;
         const updated = clamp(nextSkills[id] + diff, 0, skillCap);
@@ -524,7 +608,16 @@ export function applyEventEffect(
     赤子仁心: ['深沉城府', '睚眥必報'],
     深沉城府: ['赤子仁心'],
     好勇鬥狠: ['清心寡慾'],
-    門派棄徒: ['出家僧人', '般若寺弟子', '般若寺高僧', '清淨庵弟子', '清淨庵禪師'],
+    門派棄徒: ['出家僧人', '般若寺弟子', '般若寺高僧', '清淨庵弟子', '清淨庵禪師', '武林盟主'],
+    過目不忘: ['大智若愚', '憨直愚鈍'],
+    大智若愚: ['過目不忘'],
+    極度社恐: ['四海人脈'],
+    四海人脈: ['極度社恐', '孤僻執念'],
+    武林盟主: ['無名閒人', '極度社恐', '門派棄徒'],
+    無名閒人: ['武林盟主'],
+    天生倒反: ['財緣亨通'],
+    財緣亨通: ['天生倒反'],
+    俠義肝膽: ['天煞孤星'],
   };
 
   let nextTags = [...state.tags];
@@ -667,8 +760,15 @@ export function applyEventEffect(
     }
   }
 
-  const nextFlags = effect.addFlags
-    ? Array.from(new Set([...state.flags, ...effect.addFlags]))
+  // 每世最多只能開闢 1 門武學破界衝 200（避免五門齊破界成全能神明）
+  const alreadyPursuing200 = state.flags.some((f) => f.startsWith('pursue_200_'));
+  const filteredAddFlags = effect.addFlags
+    ? effect.addFlags.filter(
+        (f) => !(f.startsWith('pursue_200_') && alreadyPursuing200 && !state.flags.includes(f))
+      )
+    : undefined;
+  const nextFlags = filteredAddFlags
+    ? Array.from(new Set([...state.flags, ...filteredAddFlags]))
     : state.flags;
 
   const nextFlagAges = { ...state.flagAges };

@@ -1495,6 +1495,10 @@ body {
     gap: 4px;
   }
 
+  .endings-block {
+    padding-bottom: 52px;
+  }
+
   .marks-block {
     padding-top: 4px;
   }

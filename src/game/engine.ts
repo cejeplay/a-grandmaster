@@ -958,8 +958,8 @@ export function advanceOneYear(state: GameState, autoMode: boolean): GameState {
       weight: getFocusAdjustedWeight(ev, working),
     }));
     const totalW = weightedMain.reduce((sum, x) => sum + x.weight, 0);
-    const mainEventDenominator = working.tags.includes('晴空驚雷') ? 26 : 40;
-    const mainEventChance = totalW / (totalW + mainEventDenominator);
+    const maxMainChance = working.tags.includes('晴空驚雷') ? 0.7 : 0.62;
+    const mainEventChance = Math.min(maxMainChance, totalW / (totalW + 90));
 
     if (Math.random() < mainEventChance) {
       const pickedEntry = pickWeightedItem(weightedMain, working);
