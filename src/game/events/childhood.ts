@@ -4,6 +4,365 @@ import type { MainEventDef } from '../types';
 // 4–10 歲童年「情感與心性抉擇事件」（貼近孩童真實年齡與家庭處境，牽動情緒並塑造一生心性！）
 // 拒絕成人化浮誇劇情，也拒絕臉譜化好壞二分：每個選項皆帶真實心性觸動與印記！
 export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
+  // ===== 4–9 歲完全貼合真實幼童生活嘅心性抉擇（杜絕 4 歲上崖救鷹、議價賣狐等超齡荒謬！） =====
+  {
+    id: 'child_moral_stolen_sweet',
+    title: '灶邊桂花糕',
+    weight: 22,
+    conditions: {
+      minAge: 4,
+      maxAge: 8,
+      once: true,
+    },
+    description: (s) => {
+      const p = s.motherAlive
+        ? `母親${s.character.mother.name}`
+        : s.fatherAlive
+          ? `父親${s.character.father.name}`
+          : '家中長輩';
+      return `剛蒸好的桂花糕香得讓人流口水，你忍不住偷偷掰了一大塊塞進嘴裡。轉眼${p}端盤進屋，輕聲嘀咕：「咦，留給隔壁生病婆婆的那塊糕怎麼少了一角？」`;
+    },
+    options: [
+      {
+        id: 'admit_ate_cake',
+        label: '拍拍衣襟上的糕屑，低頭承認是自己嘴饞偷吃了',
+        hint: '會挨兩句輕責，但心裡坦蕩踏實',
+        resolve: () => ({
+          text: '親人輕點了點你鼻尖說下不為例，又笑著把剩下半塊分給你吃。你記住了：嘴饞不可恥，撒謊才難受。',
+          morality: 12,
+          health: 2,
+          addTags: ['赤子仁心'],
+        }),
+      },
+      {
+        id: 'blame_alley_cat',
+        label: '趕緊擦淨嘴角，指著窗台說是野貓溜進來叼走的',
+        hint: '順利脫身，卻早早嚐到說謊遮掩的甜頭',
+        isDefault: true,
+        resolve: () => ({
+          text: '親人果然信了，忙著去關窗趕貓。你攥著拳頭躲過一頓罵，心底卻偷偷記住了「圓謊真管用」。',
+          comprehension: 5,
+          morality: -8,
+          addTags: ['市井油滑'],
+        }),
+      },
+      {
+        id: 'give_own_share_to_neighbor',
+        label: '不聲張，轉頭把晚飯分給自己的甜餅悄悄拿去送給婆婆',
+        hint: '自己少吃一口，暗暗把愧疚補回來',
+        resolve: () => ({
+          text: '你餓著肚子把自己的甜餅遞給隔壁婆婆，婆婆笑著摸了摸你腦袋。沒人發現秘密，你心裡卻鬆了口氣。',
+          health: -2,
+          morality: 10,
+          comprehension: 4,
+          addTags: ['深沉城府'],
+        }),
+      },
+    ],
+  },
+  {
+    id: 'child_moral_fair_lost',
+    title: '燈會走散',
+    weight: 22,
+    conditions: {
+      minAge: 4,
+      maxAge: 8,
+      once: true,
+      custom: (s) => s.fatherAlive || s.motherAlive,
+    },
+    description: (s) => {
+      const p = s.fatherAlive
+        ? `父親${s.character.father.name}`
+        : `母親${s.character.mother.name}`;
+      return `元宵燈會人潮湧動，你一鬆手竟與${p}走散了！正慌得眼眶發熱，旁邊賣麥芽糖的陌生漢子笑瞇瞇湊過來，說要帶你去巷尾找親人。`;
+    },
+    options: (s) => [
+      {
+        id: 'stay_under_big_lantern',
+        label: '牢記家裡叮囑不跟陌生人走，死死站在大燈籠下原地等',
+        hint: '冷靜克制，平平安安等到親人找來',
+        isDefault: true,
+        resolve: () => ({
+          text: '你咬緊嘴唇沒哭也沒亂跑，半炷香後親人果然滿頭大汗衝回燈籠下抱緊你，直誇你小小年紀極有定力。',
+          comprehension: 6,
+          morality: 8,
+          addTags: ['清心寡慾'],
+        }),
+      },
+      {
+        id: 'pull_shopkeeper_sleeve',
+        label: '退後兩步避開陌生漢子，拉住旁邊大茶樓掌櫃衣角求助',
+        hint: '機靈懂得借力，早早顯露察人眼色',
+        resolve: () => ({
+          text: '那陌生漢子見你靠向茶樓掌櫃立刻扭頭溜走！掌櫃端來熱茶幫你尋回親人，事後全家驚出了一身冷汗。',
+          comprehension: 8,
+          fortune: 5,
+          morality: 6,
+          addTags: ['心靈手巧'],
+        }),
+      },
+      {
+        id: 'cry_loudly_gather_crowd',
+        label: s.tags.includes('天生瘖啞')
+          ? '抓起攤邊銅鑼拚命敲響引來路人圍觀，陌生漢子慌忙抽身'
+          : '嚇得原地大哭引來一圈路人圍觀，陌生漢子慌忙抽身',
+        hint: '虛驚一場，反倒練出幾分警覺與戒心',
+        resolve: () => ({
+          text: '滿街路人圍上來幫你尋人，很快找回親人。經歷這場虛驚後，你對陌生人的笑臉從此多了三分防備。',
+          fortune: 6,
+          morality: -4,
+          addTags: ['逆運硬骨'],
+        }),
+      },
+    ],
+  },
+  {
+    id: 'child_moral_toy_grab',
+    title: '搶走的木馬',
+    weight: 20,
+    conditions: {
+      minAge: 4,
+      maxAge: 8,
+      once: true,
+    },
+    description:
+      '親戚帶著比你小兩歲的堂弟來串門，對方一把搶過你最心愛的小木馬抱著不放，稍微一拉就張嘴大哭。大人在旁打圓場，笑著要你「大孩子讓一讓弟弟」。',
+    options: [
+      {
+        id: 'share_wooden_horse',
+        label: '忍著不捨把木馬遞過去，陪著小堂弟在院裡輪流玩',
+        hint: '委屈自己片刻，贏得溫潤寬厚的氣度',
+        isDefault: true,
+        resolve: () => ({
+          text: '小堂弟破涕為笑拉著你玩了一下午，臨走還悄悄把兜裡兩顆芝麻糖全塞給你，你覺得退一步也沒那麼糟。',
+          morality: 12,
+          fortune: 5,
+          addTags: ['赤子仁心'],
+        }),
+      },
+      {
+        id: 'yank_horse_back',
+        label: '一把搶回木馬抱在懷裡大喊「這是我的，誰也不給！」',
+        hint: '護緊自己心愛之物，性子倔強剛硬',
+        resolve: () => ({
+          text: '大人臉上掛不住唸叨了你幾句，但木馬終究穩穩留在你手裡。你從小就懂：自己不爭，沒人替你護著。',
+          morality: -8,
+          health: 3,
+          addTags: ['好勇鬥狠'],
+        }),
+      },
+      {
+        id: 'trade_old_top_for_horse',
+        label: '拿出一隻花花綠綠的舊陀螺逗他交換，哄著換回木馬',
+        hint: '不吵不鬧憑巧思取勝，早早懂得以物換物',
+        resolve: () => ({
+          text: '小堂弟果然被轉動的陀螺吸引丟下木馬，大人在旁看得直笑。你沒吃虧也沒鬧僵，小小年紀極懂變通。',
+          comprehension: 8,
+          morality: -2,
+          addTags: ['市井油滑'],
+        }),
+      },
+    ],
+  },
+  {
+    id: 'child_moral_new_year_coins',
+    title: '壓歲紅紙包',
+    weight: 22,
+    conditions: {
+      minAge: 5,
+      maxAge: 9,
+      once: true,
+    },
+    description: (s) =>
+      s.silver >= 500
+        ? '大年初一拜完年，長輩們塞給你一隻沉甸甸的壓歲紅紙包，裡頭是十幾枚鋥亮的小銀錁子。親人笑著問你打算怎麼處置這筆私房錢。'
+        : '大年初一拜完年，長輩們湊了一隻紅紙包塞進你手心，裡頭是幾十枚磨得發亮的銅錢。親人笑著問你打算怎麼花這筆壓歲錢。',
+    options: [
+      {
+        id: 'give_coins_to_parent',
+        label: '雙手把紅紙包交回親人保管，說留著貼補家裡買年菜',
+        hint: '懂事顧家，深得長輩疼愛與仁心',
+        isDefault: true,
+        resolve: () => ({
+          text: '親人笑得合不攏嘴，只抽了幾枚留給你買零食，其餘替你妥善存著。一家人圍著炭火吃餃子，格外溫馨。',
+          morality: 12,
+          health: 4,
+          addTags: ['赤子仁心'],
+        }),
+      },
+      {
+        id: 'hide_coins_in_shoe',
+        label: '嘴上答應存起來，轉身悄悄藏進床底小木盒攢起私房錢',
+        hint: '從小精打細算，早早嘗到攥錢的踏實感',
+        resolve: (s) => ({
+          text: '每晚睡前你都偷偷摸摸數一遍木盒裡的銀錢，聽著叮噹輕響只覺得心安，從此對銀錢格外上心。',
+          silver: s.silver >= 500 ? 40 : 12,
+          morality: -8,
+          comprehension: 4,
+          addTags: ['視財如命'],
+        }),
+      },
+      {
+        id: 'treat_lane_kids_candy',
+        label: '跑去街口買了一大包芝麻糖，分給巷子裡所有小夥伴一起吃',
+        hint: '出手大方人緣極好，早早結下街坊情分',
+        resolve: () => ({
+          text: '滿巷孩童圍著你喊大哥大姐，連平日愛捉弄人的大孩子都對你服服帖帖。你第一次明白散財聚人的痛快！',
+          morality: 8,
+          fame: 6,
+          fortune: 5,
+          addTags: ['四海人脈'],
+        }),
+      },
+    ],
+  },
+  {
+    id: 'child_moral_thunder_night',
+    title: '雷雨夜半',
+    weight: 20,
+    conditions: {
+      minAge: 4,
+      maxAge: 8,
+      once: true,
+    },
+    description:
+      '夏夜狂風驟起，震耳欲聾的驚雷劈得窗紙啪啪作響。屋裡黑漆漆一片，你抱著薄被從夢裡驚醒，心臟撲通直跳。',
+    options: [
+      {
+        id: 'run_to_parent_bed',
+        label: '光著腳丫跑去敲開親人房門，鑽進大人懷裡躲雨',
+        hint: '安穩踏實睡到天明，滋養身心與溫情',
+        isDefault: true,
+        resolve: () => ({
+          text: '親人迷迷糊糊把你摟進暖和被窩，輕拍著你後背直到雷聲遠去。那一夜你睡得比什麼時候都沉。',
+          health: 6,
+          morality: 8,
+          fortune: 4,
+          addTags: ['清心寡慾'],
+        }),
+      },
+      {
+        id: 'clench_teeth_alone',
+        label: '把頭埋進被窩死咬嘴唇忍住不哭，逼自己一個人扛過去',
+        hint: '練出超乎年齡的孤倔硬氣，卻漸漸不愛依賴人',
+        resolve: () => ({
+          text: '你在漆黑被窩裡硬生生數了一百道雷聲直到天亮，沒喊一聲爹娘。從那夜起，你的性子變得格外獨立倔強。',
+          morality: -4,
+          comprehension: 6,
+          addTags: ['孤僻執念'],
+        }),
+      },
+      {
+        id: 'watch_storm_by_window',
+        label: '壯著膽子趴到窗台邊，細聽雨點敲打瓦片與雷聲節奏',
+        hint: '不懼風雨天象，反倒激出幾分靈動悟性',
+        resolve: () => ({
+          text: '狂風暴雨竟沒再讓你害怕，反而覺得電光與雨聲暗藏某種奇妙韻律，靜靜聽到天邊泛白方才睡去。',
+          comprehension: 7,
+          fortune: 6,
+          morality: 4,
+          addTags: ['山野靈覺'],
+        }),
+      },
+    ],
+  },
+  {
+    id: 'child_moral_broken_pot',
+    title: '打翻的蘭花盆',
+    weight: 20,
+    conditions: {
+      minAge: 5,
+      maxAge: 9,
+      once: true,
+    },
+    description:
+      '你和鄰家玩伴追著蜻蜓跑進巷尾，一腳絆倒了脾氣最古怪的張老伯心愛的蘭花盆，青陶花盆裂成幾瓣，泥土撒了一地！玩伴嚇得拉你袖子喊快逃。',
+    options: [
+      {
+        id: 'stay_apologize_pot',
+        label: '拉住玩伴留在原地，等張老伯開門低頭認錯幫著掃地',
+        hint: '老實承擔闖禍代價，反倒贏得長輩刮目相看',
+        resolve: () => ({
+          text: '張老伯起初氣得吹鬍子瞪眼，見你紅著眼眶仍沒逃跑還認真掃碎陶，嘆口氣反倒抓了一把蜜餞塞給你們。',
+          morality: 14,
+          fame: 5,
+          addTags: ['俠義肝膽'],
+        }),
+      },
+      {
+        id: 'run_away_fast_pot',
+        label: '趁門還沒開撒腿狂奔回家，約好死也不提這件事',
+        hint: '腳底抹油躲過一劫，但也埋下逃避與機警習慣',
+        isDefault: true,
+        resolve: () => ({
+          text: '你們一口氣跑出兩條街躲過責罵，可之後一個月路過張老伯門口都心虛繞道，跑腿腳程倒練快了不少。',
+          morality: -8,
+          fortune: 4,
+          addTags: ['市井油滑'],
+        }),
+      },
+      {
+        id: 'replant_orchid_carefully',
+        label: '手忙腳亂拿破瓦片圍住泥土，小心把蘭花根重新培好才敲門',
+        hint: '笨拙卻用心補救，顯露雙手巧勁與誠意',
+        resolve: () => ({
+          text: '你滿手黑泥把蘭花苗護得完好無損，張老伯見你真心惜花沒捨得責罵，還笑著教你怎麼修枝培土。',
+          morality: 10,
+          comprehension: 6,
+          addTags: ['心靈手巧'],
+        }),
+      },
+    ],
+  },
+  {
+    id: 'child_moral_teased_kid',
+    title: '被笑的小結巴',
+    weight: 20,
+    conditions: {
+      minAge: 5,
+      maxAge: 9,
+      once: true,
+    },
+    description:
+      '巷口空地上，幾個大孩子把一個說話結巴的矮小男孩圍在中間學他口吃取笑，男孩急得漲紅了臉、眼淚在眼眶打轉卻說不出一句完整話。',
+    options: [
+      {
+        id: 'step_in_for_stutter_kid',
+        label: '挺起小胸膛擠進去擋在他身前，瞪著那幾個大孩子不許欺負人',
+        hint: '可能被推倒吃點虧，卻守住堂堂正氣',
+        resolve: () => ({
+          text: '你雖被大孩子推了個屁股蹲，卻死死擋著不肯讓開，直到路過大人把頑童喝散。那小男孩從此總默默跟在你身後。',
+          health: -3,
+          morality: 14,
+          fame: 5,
+          addTags: ['俠義肝膽'],
+        }),
+      },
+      {
+        id: 'pull_stutter_kid_away',
+        label: '不跟大孩子硬吵，趁他們嬉笑時悄悄拉起男孩袖子從側巷帶走',
+        hint: '冷靜審時度勢，不動手便救下同伴',
+        isDefault: true,
+        resolve: () => ({
+          text: '你拉著男孩鑽進窄巷甩開頑童，還遞給他一塊乾淨帕子擦臉。你明白護人不一定要硬碰硬，動腦子更管用。',
+          comprehension: 7,
+          morality: 10,
+          addTags: ['深沉城府'],
+        }),
+      },
+      {
+        id: 'laugh_along_nervously',
+        label: '怕下一個被欺負的就是自己，尷尬地跟著乾笑兩聲趕緊走開',
+        hint: '明哲保身免惹麻煩，心裡卻一陣發酸',
+        resolve: () => ({
+          text: '大孩子果然沒找你碴，可回頭望見男孩孤零零站在巷口，你心底像吞了顆酸果子，從此更懂世態涼薄。',
+          morality: -10,
+          comprehension: 4,
+          addTags: ['孤僻執念'],
+        }),
+      },
+    ],
+  },
   // ===== 4–10 歲真實走心童年日常（通用 3 條 ＋ 按父母出身分流 3 條） =====
   {
     id: 'child_moral_candied_haw',
@@ -384,9 +743,9 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     title: '寒冬白狐',
     weight: 20,
     conditions: {
-      minAge: 4,
-      maxAge: 10,
-      maxSilver: 600,
+      minAge: 9,
+      maxAge: 14,
+      maxSilver: 500,
       once: true,
     },
     description:
@@ -436,8 +795,9 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     title: '破衣小手',
     weight: 20,
     conditions: {
-      minAge: 4,
-      maxAge: 10,
+      minAge: 9,
+      maxAge: 14,
+      minSilver: 15,
       once: true,
     },
     description:
@@ -499,8 +859,8 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     title: '巷口欺凌',
     weight: 20,
     conditions: {
-      minAge: 4,
-      maxAge: 10,
+      minAge: 7,
+      maxAge: 12,
       once: true,
     },
     description:
@@ -561,8 +921,8 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     title: '童伴推責',
     weight: 20,
     conditions: {
-      minAge: 5,
-      maxAge: 10,
+      minAge: 7,
+      maxAge: 12,
       once: true,
     },
     description:
@@ -685,9 +1045,9 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     title: '半碗熱粥',
     weight: 20,
     conditions: {
-      minAge: 4,
-      maxAge: 10,
-      maxSilver: 600,
+      minAge: 7,
+      maxAge: 12,
+      maxSilver: 350,
       once: true,
     },
     description:
@@ -735,8 +1095,8 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     title: '山神廟許願',
     weight: 20,
     conditions: {
-      minAge: 5,
-      maxAge: 10,
+      minAge: 8,
+      maxAge: 13,
       once: true,
     },
     description:
@@ -793,10 +1153,10 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
   {
     id: 'child_moral_broken_eagle',
     title: '斷箭孤鷹',
-    weight: 20,
+    weight: 18,
     conditions: {
-      minAge: 4,
-      maxAge: 10,
+      minAge: 11,
+      maxAge: 16,
       once: true,
     },
     description:
@@ -854,8 +1214,10 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     title: '私塾代筆',
     weight: 18,
     conditions: {
-      minAge: 8,
-      maxAge: 12,
+      minAge: 10,
+      maxAge: 15,
+      maxSilver: 600,
+      forbidsTags: ['憨直愚鈍'],
       once: true,
     },
     description: (s) =>
@@ -918,8 +1280,8 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     title: '藥鋪錯方',
     weight: 18,
     conditions: {
-      minAge: 8,
-      maxAge: 12,
+      minAge: 10,
+      maxAge: 15,
       once: true,
     },
     description:
@@ -978,8 +1340,8 @@ export const CHILDHOOD_MORALITY_EVENTS: MainEventDef[] = [
     title: '木坊暗火',
     weight: 18,
     conditions: {
-      minAge: 9,
-      maxAge: 13,
+      minAge: 12,
+      maxAge: 16,
       once: true,
     },
     description:

@@ -290,6 +290,7 @@ export const CHARITY_MINOR_EVENTS: MinorEventDef[] = [
     triggerLabel: '心性仁善（≥ +40）',
     weight: 15,
     conditions: {
+      minAge: 14,
       minMorality: 40,
       cooldown: 4,
     },
@@ -327,6 +328,7 @@ export const CHARITY_MINOR_EVENTS: MinorEventDef[] = [
     triggerLabel: '心性惡名（≤ -45）',
     weight: 14,
     conditions: {
+      minAge: 16,
       maxMorality: -45,
       cooldown: 5,
     },

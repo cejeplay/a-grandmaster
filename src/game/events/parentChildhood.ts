@@ -79,28 +79,127 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
       comprehension: randInt(6, 11),
     }),
   },
+  {
+    id: 'ch_toddler_lullaby',
+    backgrounds: [
+      'beggar', 'peasant', 'vendor', 'artisan', 'innkeeper',
+      'scholar', 'physician', 'constable', 'official', 'general',
+      'merchant', 'escort', 'instructor', 'wanderer', 'noble_sect',
+      'hero', 'bandit', 'poisoner', 'cultist', 'hermit',
+    ],
+    minAge: 1,
+    maxAge: 4,
+    weight: 11,
+    once: true,
+    resolve: (_s, p) => ({
+      text: `夏夜蟬鳴陣陣，${p.role}${p.name}搖著蒲扇輕哼古老童謠哄你入睡，你聽著聽著竟咯咯笑著沉沉睡去。`,
+      health: 5,
+      fortune: randInt(5, 9),
+      morality: 3,
+    }),
+  },
+  {
+    id: 'ch_toddler_fever_care',
+    backgrounds: [
+      'beggar', 'peasant', 'vendor', 'artisan', 'innkeeper',
+      'scholar', 'physician', 'constable', 'official', 'general',
+      'merchant', 'escort', 'instructor', 'wanderer', 'noble_sect',
+      'hero', 'bandit', 'poisoner', 'cultist', 'hermit',
+    ],
+    minAge: 2,
+    maxAge: 5,
+    weight: 10,
+    once: true,
+    resolve: (_s, p) => ({
+      text: `換季時你發了兩日低燒，${p.role}${p.name}寸步不離拿濕帕子替你擦額降溫；退燒後你精神反倒更足了。`,
+      health: 4,
+      fortune: randInt(5, 8),
+      morality: 4,
+    }),
+  },
+  {
+    id: 'ch_toddler_rain_puddle',
+    backgrounds: [
+      'beggar', 'peasant', 'vendor', 'artisan', 'innkeeper',
+      'scholar', 'physician', 'constable', 'official', 'general',
+      'merchant', 'escort', 'instructor', 'wanderer', 'noble_sect',
+      'hero', 'bandit', 'poisoner', 'cultist', 'hermit',
+    ],
+    minAge: 2,
+    maxAge: 5,
+    weight: 10,
+    once: true,
+    resolve: (s, p) => ({
+      text: s.tags.includes('天生跛足')
+        ? `雨後廊下積了淺水，${p.role}${p.name}折了幾隻紙船放進水窪漂著，你拍手追著水紋看了好久。`
+        : `雨後庭院積滿泥水，你趁${p.role}${p.name}轉身光腳踩得泥花四濺，雖挨了兩句輕斥，身子卻皮實了不少。`,
+      health: 5,
+      comprehension: randInt(4, 8),
+    }),
+  },
+  {
+    id: 'ch_toddler_kite_wind',
+    backgrounds: [
+      'beggar', 'peasant', 'vendor', 'artisan', 'innkeeper',
+      'scholar', 'physician', 'constable', 'official', 'general',
+      'merchant', 'escort', 'instructor', 'wanderer', 'noble_sect',
+      'hero', 'bandit', 'poisoner', 'cultist', 'hermit',
+    ],
+    minAge: 3,
+    maxAge: 5,
+    weight: 10,
+    once: true,
+    resolve: (s, p) => ({
+      text: s.tags.includes('雙目失明')
+        ? `春風拂面，${p.role}${p.name}牽著你的手放紙鳶，讓你隔著繃緊的線軸細細感受風勢忽緊忽鬆。`
+        : `春日暖風裡，${p.role}${p.name}帶著你把紙鳶放上晴空，你拉著線軸笑得滿臉通紅，跑得滿頭大汗。`,
+      health: 4,
+      fortune: randInt(6, 10),
+    }),
+  },
+  {
+    id: 'ch_toddler_story_night',
+    backgrounds: [
+      'beggar', 'peasant', 'vendor', 'artisan', 'innkeeper',
+      'scholar', 'physician', 'constable', 'official', 'general',
+      'merchant', 'escort', 'instructor', 'wanderer', 'noble_sect',
+      'hero', 'bandit', 'poisoner', 'cultist', 'hermit',
+    ],
+    minAge: 3,
+    maxAge: 5,
+    weight: 11,
+    once: true,
+    resolve: (s, p) => ({
+      text: s.tags.includes('憨直愚鈍')
+        ? `燈下${p.role}${p.name}講起山精鬼怪與俠客故事，你眨巴著眼追問「那俠客晚上吃飽飯了沒」，逗得滿屋大笑。`
+        : `油燈下${p.role}${p.name}給你講起九州見聞與江湖掌故，你托著腮聽得入神，心頭埋下一顆好奇種子。`,
+      comprehension: s.tags.includes('憨直愚鈍') ? randInt(2, 4) : randInt(6, 10),
+      fortune: randInt(4, 8),
+    }),
+  },
   // ===== 共用事件 =====
   {
     // 雙加但扣健康：苦難磨礪
     id: 'ch_shared_winter_poverty',
     backgrounds: ['beggar', 'peasant', 'vendor', 'wanderer'],
+    minAge: 4,
     weight: 10,
     once: true,
     resolve: (s, p) =>
-      s.silver >= 700
+      s.silver >= 250
         ? {
-            text: `暴雪封路三日，你隨${p.role}${p.name}把府中多餘熱粥與乾糧分給街頭受凍流民，見盡人間疾苦，心智陡然早熟。`,
-            silver: -Math.min(s.silver, randInt(25, 60)),
-            comprehension: randInt(9, 13),
-            fortune: randInt(9, 13),
+            text: `暴雪封路三日，你隨${p.role}${p.name}把家中多餘熱粥與乾糧分給街頭受凍流民，見盡人間疾苦，心智漸漸懂事。`,
+            silver: -Math.min(s.silver, randInt(20, 45)),
+            comprehension: randInt(7, 11),
+            fortune: randInt(7, 11),
             morality: 6,
           }
         : {
-            text: `暴雪封路斷糧三日，${p.role}${p.name}把最後半塊乾糧讓給你。你在飢寒交迫中死裡逃生，雖凍壞了底子，心智卻陡然早熟，更隱約覺得大難不死必有後福。`,
-            health: -randInt(9, 14),
+            text: `暴雪封路斷糧三日，${p.role}${p.name}把最後半塊乾糧讓給你。你在飢寒交迫中熬了過來，雖凍弱了底子，卻更懂惜命。`,
+            health: -randInt(8, 12),
             silver: -Math.min(s.silver, randInt(4, 15)),
-            comprehension: randInt(9, 13),
-            fortune: randInt(9, 13),
+            comprehension: randInt(7, 11),
+            fortune: randInt(7, 11),
           },
   },
   {
@@ -130,13 +229,20 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 大加悟性、減機緣：埋首苦讀不問世事
     id: 'ch_shared_private_tutor',
     backgrounds: ['scholar', 'official', 'merchant', 'noble_sect', 'physician'],
-    minAge: 4,
+    minAge: 6,
     weight: 11,
-    resolve: (_s, p) => ({
-      text: `${p.role}${p.name}將你關在書房嚴督背誦四書五經，你整年足不出戶、錯失無數外頭熱鬧，腦子卻被磨得異常靈光。`,
-      comprehension: randInt(14, 20),
-      fortune: -randInt(5, 8),
-    }),
+    resolve: (s, p) =>
+      s.tags.includes('憨直愚鈍')
+        ? {
+            text: `${p.role}${p.name}將你關在書房督背四書五經，你捧書念到滿頭大汗卻只記住開頭三句，倒也磨出幾分踏實耐性。`,
+            morality: 5,
+            fortune: randInt(5, 9),
+          }
+        : {
+            text: `${p.role}${p.name}將你關在書房嚴督背誦四書五經，你整年足不出戶、錯失無數外頭熱鬧，腦子卻被磨得異常靈光。`,
+            comprehension: randInt(14, 20),
+            fortune: -randInt(5, 8),
+          },
   },
   {
     // 純武功根基（略耗體力）
@@ -272,7 +378,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 傻福事件：大加機緣、減悟性
     id: 'ch_peasant_ox_luck',
     backgrounds: ['peasant'],
-    minAge: 4,
+    minAge: 6,
     weight: 10,
     once: true,
     resolve: (_s, p) => ({
@@ -303,7 +409,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 大加悟性、減機緣：精打細算
     id: 'ch_vendor_abacus',
     backgrounds: ['vendor'],
-    minAge: 4,
+    minAge: 6,
     weight: 13,
     resolve: (_s, p) => ({
       text: `你日日蹲在攤檔替${p.role}${p.name}撥算盤、錙銖必較，頭腦變得極為精明，卻少了一份隨緣自在的赤子氣。`,
@@ -329,7 +435,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純悟性：靜心鑽研
     id: 'ch_artisan_craft',
     backgrounds: ['artisan'],
-    minAge: 4,
+    minAge: 6,
     weight: 13,
     resolve: (_s, p) => ({
       text: `你看著${p.role}${p.name}專注雕木飛針，學會沉心靜氣剖析結構，對世間器物脈絡一點就通。`,
@@ -372,7 +478,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純武功＋機緣：大堂劍客交鋒
     id: 'ch_innkeeper_brawl',
     backgrounds: ['innkeeper'],
-    minAge: 4,
+    minAge: 6,
     weight: 12,
     resolve: (_s, p) => ({
       text: `大堂兩名絕頂劍客一言不合拔劍過招，${p.role}${p.name}護你躲在櫃檯後，你卻透過木縫目睹了一生難遇的劍影輕功！`,
@@ -385,6 +491,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純銀兩：打賞
     id: 'ch_innkeeper_tip',
     backgrounds: ['innkeeper'],
+    minAge: 6,
     weight: 11,
     resolve: (_s, p) => ({
       text: `你機靈地幫${p.role}${p.name}招呼豪闊鏢頭添茶送酒，對方大喜之下甩手賞下一錠雪花銀。`,
@@ -397,12 +504,19 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純悟性爆發
     id: 'ch_scholar_classics',
     backgrounds: ['scholar'],
-    minAge: 3,
+    minAge: 6,
     weight: 14,
-    resolve: (_s, p) => ({
-      text: `${p.role}${p.name}教你拆解古文義理，你觸類旁通，常問出令老學究拍案叫絕的獨到見解。`,
-      comprehension: randInt(13, 19),
-    }),
+    resolve: (s, p) =>
+      s.tags.includes('憨直愚鈍')
+        ? {
+            text: `${p.role}${p.name}教你背誦古文，你磕磕絆絆背完卻把意思全記混，逗得先生搖頭苦笑，倒也多得幾分厚道。`,
+            morality: 5,
+            fortune: randInt(7, 11),
+          }
+        : {
+            text: `${p.role}${p.name}教你拆解古文義理，你觸類旁通，常問出令老學究拍案叫絕的獨到見解。`,
+            comprehension: randInt(13, 19),
+          },
   },
   {
     // 純機緣：舊書箱翻出秘記
@@ -421,14 +535,21 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 極端印記：過目不忘（純高悟性）
     id: 'ch_scholar_extreme_photographic',
     backgrounds: ['scholar', 'official'],
-    minAge: 5,
+    minAge: 6,
     weight: 3,
     once: true,
-    resolve: (_s, p) => ({
-      text: `${p.role}${p.name}驚覺你竟能將整本典籍一字不差倒背如流——你自幼覺醒罕見的「過目不忘」！`,
-      comprehension: randInt(16, 22),
-      addTags: ['過目不忘'],
-    }),
+    resolve: (s, p) =>
+      s.tags.includes('憨直愚鈍')
+        ? {
+            text: `${p.role}${p.name}教你背誦典籍，你雖記不住文言大意，卻總能一字不差背下街頭兒歌與菜譜，令長輩哭笑不得。`,
+            fortune: randInt(10, 15),
+            morality: 4,
+          }
+        : {
+            text: `${p.role}${p.name}驚覺你竟能將整本典籍一字不差倒背如流——你自幼覺醒罕見的「過目不忘」！`,
+            comprehension: randInt(16, 22),
+            addTags: ['過目不忘'],
+          },
   },
 
   // ===== 7. 遊方郎中 / 採藥醫女 (physician) =====
@@ -436,7 +557,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純悟性＋健康：背穴道藥方
     id: 'ch_physician_herbs',
     backgrounds: ['physician'],
-    minAge: 3,
+    minAge: 6,
     weight: 13,
     resolve: (_s, p) => ({
       text: `${p.role}${p.name}教你背誦百草藥性與周身三百六十五處大穴，醫道穴理爛熟於心。`,
@@ -531,7 +652,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 雙加但破財受挫：朝堂貶官
     id: 'ch_official_demotion',
     backgrounds: ['official'],
-    minAge: 3,
+    minAge: 6,
     weight: 6,
     resolve: (s, p) => ({
       text: `朝堂政爭波及，${p.role}${p.name}慘遭罰俸外放，府中門庭冷落，你大起大落之間看破不少世情。`,
@@ -545,7 +666,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純武功＋健康：校場操練
     id: 'ch_general_camp',
     backgrounds: ['general'],
-    minAge: 4,
+    minAge: 7,
     weight: 14,
     resolve: (_s, p) => ({
       text: `你在${p.role}${p.name}的邊關校場隨軍士練長拳硬功，日曬雨淋之下筋骨如鐵。`,
@@ -629,7 +750,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純悟性：辨兵器切口
     id: 'ch_escort_yard',
     backgrounds: ['escort'],
-    minAge: 3,
+    minAge: 6,
     weight: 13,
     resolve: (_s, p) => ({
       text: `鏢局院中刀槍林立，${p.role}${p.name}逐一拆解各派兵器招路與江湖暗語，你一點便透。`,
@@ -763,7 +884,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純心性＋悟性：俠義身教
     id: 'ch_hero_righteousness',
     backgrounds: ['hero'],
-    minAge: 4,
+    minAge: 6,
     weight: 11,
     resolve: (_s, p) => ({
       text: `${p.role}${p.name}行俠仗義歸來，將江湖是非與武道本心講給你聽，你深明大義、心智豁達。`,
@@ -778,7 +899,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 大加機緣、減悟性：山寨野性撒野
     id: 'ch_bandit_fortress',
     backgrounds: ['bandit'],
-    minAge: 4,
+    minAge: 6,
     weight: 13,
     resolve: (_s, p) => ({
       text: `你在山寨跟${p.role}${p.name}與眾草莽大口吃肉、滿山撒野，壓根不肯靜心讀半行書，卻練出驚人野性直覺與好運。`,
@@ -793,7 +914,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純銀兩＋扣心性：劫富分贓
     id: 'ch_bandit_loot',
     backgrounds: ['bandit'],
-    minAge: 3,
+    minAge: 6,
     weight: 10,
     resolve: (_s, p) => ({
       text: `${p.role}${p.name}劫下貪官車隊凱旋，分了一包雪花銀與奇巧暗器給你當玩具。`,
@@ -807,7 +928,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純悟性＋奇門：辨毒物
     id: 'ch_poisoner_bugs',
     backgrounds: ['poisoner'],
-    minAge: 3,
+    minAge: 6,
     weight: 13,
     resolve: (_s, p) => ({
       text: `${p.role}${p.name}教你剖析百種毒蟲毒草的相生相剋之理，你思維詭譎靈動，奇門天賦漸顯。`,
@@ -820,7 +941,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 雙加但扣健康：毒湯洗髓
     id: 'ch_poisoner_bath',
     backgrounds: ['poisoner'],
-    minAge: 4,
+    minAge: 6,
     weight: 11,
     resolve: (_s, p) => ({
       text: `${p.role}${p.name}以烈性毒草煎湯替你浸泡筋骨，你痛得滿頭冷汗差點昏厥，撐過去後竟隱約感應奇門玄機。`,
@@ -904,7 +1025,7 @@ export const PARENT_CHILDHOOD_EVENTS: ParentChildhoodEventDef[] = [
     // 純悟性爆發：對弈論道
     id: 'ch_hermit_nature',
     backgrounds: ['hermit'],
-    minAge: 3,
+    minAge: 6,
     weight: 14,
     resolve: (_s, p) => ({
       text: `你隨${p.role}${p.name}在雲霧深谷觀瀑聽松、手談對弈，靈台澄明，悟性遠超塵世凡童。`,

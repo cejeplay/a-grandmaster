@@ -258,11 +258,11 @@ function buildOrdinaryBirthText(c: StartingCharacter): string {
   const m = c.mother;
   const bgs = [f.backgroundId, m.backgroundId];
 
-  if (bgs.includes('beggar')) {
-    return `你生於漏風破廟的乾草堆上（${c.gender}），啼哭聲卻意外響亮。父${f.name}（${f.age}歲・${f.backgroundLabel}），母${m.name}（${m.age}歲・${m.backgroundLabel}）。`;
-  }
-  if (bgs.includes('merchant') || bgs.includes('noble_sect') || bgs.includes('official')) {
+  if (bgs.includes('merchant') || bgs.includes('noble_sect') || bgs.includes('official') || c.startingSilver >= 400) {
     return `你降生於雕花暖閣之中（${c.gender}），滿月宴席燈火通明。父${f.name}（${f.age}歲・${f.backgroundLabel}），母${m.name}（${m.age}歲・${m.backgroundLabel}）。`;
+  }
+  if (bgs.includes('beggar') && c.startingSilver < 200) {
+    return `你生於漏風破廟的乾草堆上（${c.gender}），啼哭聲卻意外響亮。父${f.name}（${f.age}歲・${f.backgroundLabel}），母${m.name}（${m.age}歲・${m.backgroundLabel}）。`;
   }
   if (bgs.includes('hermit')) {
     return `你生於雲霧繚繞的幽靜深谷（${c.gender}），窗外百鳥齊鳴。父${f.name}（${f.age}歲・${f.backgroundLabel}），母${m.name}（${m.age}歲・${m.backgroundLabel}）。`;

@@ -195,14 +195,19 @@ export const ULTRA_RARE_MAIN_EVENTS: MainEventDef[] = [
           id: 'shatter_for_longevity',
           label: `徹底散去八成${topSkill.label}修為，盡數反哺五臟換取逆天壽元與靈珍！`,
           hint: `${topSkill.label} 狂降 80，換取健康回滿、千年雪蓮與雙養生神印`,
-          resolve: () => ({
-            text: `你將登峰造極的${topSkill.label}功力化作漫天靈霧滋養五臟六腑！雖失了絕頂戰力，白髮卻轉青、氣血如日方升，散仙更欣慰贈你一株「千年雪蓮」！`,
-            skills: { [topSkill.id]: -80 },
-            health: 65,
-            fortune: 28,
-            addItems: ['千年雪蓮'],
-            addTags: ['百毒不侵', '先天真元'],
-          }),
+          resolve: (st) => {
+            const getsLotus = !st.items.includes('千年雪蓮');
+            return {
+              text: getsLotus
+                ? `你將登峰造極的${topSkill.label}功力化作漫天靈霧滋養五臟六腑！雖失了絕頂戰力，白髮卻轉青、氣血如日方升，散仙更欣慰贈你一株「千年雪蓮」！`
+                : `你將登峰造極的${topSkill.label}功力化作漫天靈霧滋養五臟六腑！雖失了絕頂戰力，白髮卻轉青、氣血如日方升，壽元頓增數載！`,
+              skills: { [topSkill.id]: -80 },
+              health: 65,
+              fortune: 28,
+              addItems: getsLotus ? ['千年雪蓮'] : undefined,
+              addTags: ['百毒不侵', '先天真元'],
+            };
+          },
         },
         {
           id: 'force_push_top_skill',
@@ -384,14 +389,22 @@ export const ULTRA_RARE_MAIN_EVENTS: MainEventDef[] = [
         id: 'pawn_fortune_for_relics',
         label: '爽快燒乾七成天運！換取兩件絕世奇寶與一身實打實的蓋世神功！',
         hint: '機緣暴跌 75，直接獲千年雪蓮、千機暗器、五門大漲與逆運硬骨',
-        resolve: () => ({
-          text: '棋叟拍掌大笑收走你周身紫氣！大夢醒來，你往後雖喝水都會塞牙，枕畔卻赫然放著「千年雪蓮」與「千機暗器」，丹田功力更暴漲數十年！',
-          fortune: -75,
-          skills: { neigong: 18, palm: 16, sword: 16, qinggong: 16, qimen: 18 },
-          unlockMartial: true,
-          addItems: ['千年雪蓮', '千機暗器'],
-          addTags: ['逆運硬骨', '天煞孤星'],
-        }),
+        resolve: (st) => {
+          const newItems = ['千年雪蓮', '千機暗器'].filter(
+            (i) => !st.items.includes(i)
+          );
+          return {
+            text:
+              newItems.length > 0
+                ? `棋叟拍掌大笑收走你周身紫氣！大夢醒來，你往後雖喝水都會塞牙，枕畔卻赫然放著「${newItems.join('」與「')}」，丹田功力更暴漲數十年！`
+                : '棋叟拍掌大笑收走你周身紫氣！大夢醒來，你往後雖喝水都會塞牙，丹田五門功力卻暴漲數十年！',
+            fortune: -75,
+            skills: { neigong: 18, palm: 16, sword: 16, qinggong: 16, qimen: 18 },
+            unlockMartial: true,
+            addItems: newItems.length > 0 ? newItems : undefined,
+            addTags: ['逆運硬骨', '天煞孤星'],
+          };
+        },
       },
       {
         id: 'pawn_fortune_for_mind_gold',

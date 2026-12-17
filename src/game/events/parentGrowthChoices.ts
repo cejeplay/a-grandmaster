@@ -11,6 +11,7 @@ export const PARENT_GROWTH_CHOICE_EVENTS: MainEventDef[] = [
     conditions: {
       minAge: 11,
       maxAge: 17,
+      maxSilver: 500,
       requiresParentBg: ['beggar', 'peasant', 'vendor', 'artisan', 'innkeeper'],
       once: true,
     },

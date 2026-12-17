@@ -11,6 +11,7 @@ export const PARENT_DARK_SECRETS_A: MainEventDef[] = [
     conditions: {
       minAge: 12,
       maxAge: 22,
+      maxSilver: 450,
       requiresParentBg: ['beggar'],
       once: true,
     },

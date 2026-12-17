@@ -13,6 +13,7 @@ export const ITEM_MAIN_EVENTS: MainEventDef[] = [
       minAge: 18,
       maxAge: 52,
       minFortune: 38,
+      forbidsItems: ['金絲軟甲'],
       once: true,
     },
     description:

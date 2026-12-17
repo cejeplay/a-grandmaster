@@ -707,13 +707,16 @@ export const LETHAL_GAMBLE_EVENTS: MainEventDef[] = [
               (s.items.includes('青囊醫典') ? 0.1 : 0)
           );
           if (Math.random() < surviveChance) {
+            const getsPouch = !s.items.includes('雙面藥囊');
             return {
-              text: '劇痛如萬蟻噬骨，你死守靈台熬過三時辰！出鼎時毒脈貫通，毒師大笑把雙面藥囊託付於你！',
+              text: getsPouch
+                ? '劇痛如萬蟻噬骨，你死守靈台熬過三時辰！出鼎時毒脈貫通，毒師大笑把雙面藥囊託付於你！'
+                : '劇痛如萬蟻噬骨，你死守靈台熬過三時辰！出鼎時毒脈貫通，毒師大笑將畢生用毒秘譜託付於你！',
               skills: { qimen: 18, neigong: 14 },
               unlockMartial: true,
               health: 15,
               addTags: ['百毒不侵'],
-              addItems: s.items.includes('雙面藥囊') ? undefined : ['雙面藥囊'],
+              addItems: getsPouch ? ['雙面藥囊'] : undefined,
               addTracks: { craft: 2, martial: 2 },
             };
           }

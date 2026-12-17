@@ -21,16 +21,25 @@ export function resolveParentDeathEvent(
     case 'beggar':
       return isBadTwist
         ? {
-            text: `${p.role}${p.name}（${p.age}歲）在寒夜裡撒手人寰，你變賣身邊僅餘之物草草安葬，悲痛傷身。`,
+            text:
+              state.silver >= 350
+                ? `${p.role}${p.name}（${p.age}歲）在寒夜裡安然辭世，你散銀替親人辦了場體面喪事，悲痛傷身。`
+                : `${p.role}${p.name}（${p.age}歲）在寒夜裡撒手人寰，你變賣身邊僅餘之物草草安葬，悲痛傷身。`,
             health: -10,
             silver: -Math.min(state.silver, 30),
           }
-        : {
-            text: `${p.role}${p.name}（${p.age}歲）臨終前交給你一塊磨得發亮的竹牌，原來半生乞討結下無數底層善緣，街坊乞兒紛紛暗中照拂你。`,
-            fortune: randInt(10, 16),
-            morality: 8,
-            addTags: state.tags.includes('乞兒') ? [] : ['乞兒'],
-          };
+        : state.silver >= 350
+          ? {
+              text: `${p.role}${p.name}（${p.age}歲）臨終前交給你一塊磨得發亮的舊竹牌，原來早年流落市井結下無數底層善緣，街坊紛紛暗中照拂你。`,
+              fortune: randInt(10, 16),
+              morality: 8,
+            }
+          : {
+              text: `${p.role}${p.name}（${p.age}歲）臨終前交給你一塊磨得發亮的竹牌，原來半生乞討結下無數底層善緣，街坊乞兒紛紛暗中照拂你。`,
+              fortune: randInt(10, 16),
+              morality: 8,
+              addTags: state.tags.includes('乞兒') ? [] : ['乞兒'],
+            };
 
     case 'peasant':
       return isBadTwist

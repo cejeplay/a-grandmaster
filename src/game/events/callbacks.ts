@@ -638,7 +638,8 @@ export const COMBO_MINOR_EVENTS: MinorEventDef[] = [
     triggerLabel: '印記共振：仁善聖賢組（≥2）',
     weight: 16,
     conditions: {
-      minAge: 14,
+      minAge: 20,
+      minMorality: 15,
       minTagsFrom: { pool: TAG_POOLS.VIRTUE, count: 2 },
       cooldown: 8,
       maxTriggersPerLife: 2,
