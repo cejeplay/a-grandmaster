@@ -23,6 +23,7 @@ import {
   PARENT_CHILDHOOD_EVENTS,
   type ChildhoodParentRef,
 } from './events/parentChildhood';
+import { pickDualParentAutoEvent } from './events/parentPairAuto';
 import {
   resolveParentDeathEvent,
   type PassingParentRef,
@@ -196,11 +197,17 @@ function getParentDeathChance(
   return 0.3 + loneStarPenalty;
 }
 
-// 1–10 歲：直接從「父母背景事件資料庫」抽取該歲主事件（只從在世父母中抽選）
+// 1–10 歲：優先以「雙親背景組合日常／極端罕見奇遇」取代通用平淡童年，再補單方父母事件（只從在世父母抽選）
 function pickParentChildhoodEvent(state: GameState): {
   id: string;
   effect: EventEffect;
+  isRare?: boolean;
 } {
+  const dualPairAuto = pickDualParentAutoEvent(state);
+  if (dualPairAuto) {
+    return dualPairAuto;
+  }
+
   const livingParents: ChildhoodParentRef[] = [];
   if (state.fatherAlive) {
     livingParents.push({
@@ -913,7 +920,7 @@ export function advanceOneYear(state: GameState, autoMode: boolean): GameState {
       kind: 'main',
       text: childhood.effect.text,
       deltas,
-      isMajor: hasTagAdded,
+      isMajor: hasTagAdded || Boolean(childhood.isRare),
     };
 
     const afterChildhood = finalizeDeathCheck(
@@ -986,7 +993,31 @@ export function advanceOneYear(state: GameState, autoMode: boolean): GameState {
     }
   }
 
-  // 沒觸發特殊主事件：執行當歲生活重心主事件
+  // 沒觸發特殊主事件：15 歲前優先以「雙親背景組合平淡日常／罕見奇遇」取代通用平淡年
+  if (nextAge <= 15) {
+    const dualTeenAuto = pickDualParentAutoEvent(working);
+    if (dualTeenAuto) {
+      const { nextState, deltas } = applyEventEffect(working, dualTeenAuto.id, dualTeenAuto.effect);
+      const mainLog: TimelineEntry = {
+        id: `main-${nextAge}-${dualTeenAuto.id}`,
+        age: nextAge,
+        kind: 'main',
+        text: dualTeenAuto.effect.text,
+        deltas,
+        isMajor: dualTeenAuto.isRare,
+      };
+      const afterMain = finalizeDeathCheck(
+        {
+          ...nextState,
+          logs: [mainLog, ...nextState.logs],
+        },
+        '幼年遭逢意外，不幸離世'
+      );
+      return rollMinorEvent(afterMain);
+    }
+  }
+
+  // 其餘未觸發特殊主事件之年份：執行當歲生活重心日常
   const fallbackEffect = generateFocusFallbackEffect(working, agingDecay);
   const { nextState, deltas } = applyEventEffect(working, `focus-${nextAge}`, fallbackEffect);
 
