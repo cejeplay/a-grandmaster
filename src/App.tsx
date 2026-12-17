@@ -52,6 +52,22 @@ function getStatHue(value: number): number {
   return v <= 50 ? 4 + (v / 50) * 38 : 42 + ((v - 50) / 50) * 98;
 }
 
+// 武功數值漸變色：1–50 白 → 淺黃；51–100 淺黃 → 橙；破 100 由 CSS 呈現螢光淺紅
+function getSkillColor(value: number): string | undefined {
+  if (value <= 0 || value > 100) return undefined;
+  if (value <= 50) {
+    const t = value / 50;
+    const s = Math.round(18 + t * 74);
+    const l = Math.round(95 - t * 20);
+    return `hsl(48, ${s}%, ${l}%)`;
+  }
+  const t = (value - 50) / 50;
+  const h = Math.round(48 - t * 24);
+  const s = Math.round(92 + t * 4);
+  const l = Math.round(75 - t * 17);
+  return `hsl(${h}, ${s}%, ${l}%)`;
+}
+
 const FOCUS_META: { id: LifeFocus; label: string }[] = [
   { id: 'free', label: '隨緣' },
   { id: 'martial', label: '問道習武' },
@@ -676,7 +692,16 @@ export default function App() {
                         }
                       >
                         <span className="skill-name">{skill.label}</span>
-                        <span className="skill-num">{val}</span>
+                        <span
+                          className="skill-num"
+                          style={
+                            val > 0 && val <= 100
+                              ? { color: getSkillColor(val) }
+                              : undefined
+                          }
+                        >
+                          {val}
+                        </span>
                       </button>
                     );
                   })}

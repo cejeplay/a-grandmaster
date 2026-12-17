@@ -795,18 +795,22 @@ body {
 }
 
 .skill-cell.skill-break100 .skill-num {
-  color: #f6cf73;
-  text-shadow: 0 0 6px rgba(246, 207, 115, 0.4);
+  color: #ff6b7a !important;
+  text-shadow:
+    0 0 7px rgba(255, 107, 122, 0.72),
+    0 0 14px rgba(255, 72, 96, 0.38);
 }
 
 .skill-cell.skill-break200 {
-  border-color: rgba(196, 148, 255, 0.55);
-  background: rgba(164, 114, 245, 0.14);
+  border-color: rgba(255, 107, 122, 0.55);
+  background: rgba(255, 92, 114, 0.14);
 }
 
 .skill-cell.skill-break200 .skill-num {
-  color: #dcb8ff;
-  text-shadow: 0 0 8px rgba(210, 160, 255, 0.6);
+  color: #ff7a88 !important;
+  text-shadow:
+    0 0 9px rgba(255, 110, 128, 0.85),
+    0 0 18px rgba(255, 72, 96, 0.48);
 }
 
 /* 多結局解鎖徽章與繼續遊玩操作列 */
