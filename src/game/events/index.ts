@@ -44,6 +44,7 @@ import { LEGEND_JINGSHA_EVENTS } from './legendJingsha';
 import { LEGEND_SU_EVENTS } from './legendSu';
 import { LEGEND_ZUO_EVENTS } from './legendZuo';
 import { LEGENDARY_ITEM_MINOR_EVENTS } from './legendaryShared';
+import { LETHAL_GAMBLE_EVENTS } from './lethalGambleEvents';
 import {
   ULTRA_RARE_MAIN_EVENTS,
   ULTRA_RARE_MINOR_EVENTS,
@@ -73,6 +74,7 @@ export const MAIN_EVENTS: MainEventDef[] = [
   ...SKILL_MAIN_EVENTS,
   ...SKILL_MILESTONE_MAIN_EVENTS,
   ...LOW_STAT_MAIN_EVENTS,
+  ...LETHAL_GAMBLE_EVENTS,
   ...ULTRA_RARE_MAIN_EVENTS,
   ...LEGEND_SU_EVENTS,
   ...LEGEND_JINGSHA_EVENTS,

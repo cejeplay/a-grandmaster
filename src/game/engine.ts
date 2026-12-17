@@ -126,7 +126,11 @@ export function createInitialGameState(character: StartingCharacter): GameState 
   };
 }
 
-function finalizeDeathCheck(state: GameState, fallbackReason: string): GameState {
+function finalizeDeathCheck(
+  state: GameState,
+  fallbackReason: string,
+  forceFallbackReason = false
+): GameState {
   if (state.isDead) return state;
 
   if (state.health <= 0) {
@@ -152,8 +156,9 @@ function finalizeDeathCheck(state: GameState, fallbackReason: string): GameState
       };
     }
 
-    const reason =
-      state.age >= 55
+    const reason = forceFallbackReason
+      ? fallbackReason
+      : state.age >= 55
         ? '年老體衰，壽終正寢'
         : state.silver <= 10 && !state.tags.includes('出家僧人')
           ? '飢寒交迫，客死街頭'
@@ -630,7 +635,8 @@ export function applyChoiceOption(state: GameState, optionId: string): GameState
       pendingChoice: null,
       logs: [mainLog, ...nextState.logs],
     },
-    '傷重不治，客死江湖'
+    '傷重不治，客死江湖',
+    true
   );
 
   return rollMinorEvent(afterMain);

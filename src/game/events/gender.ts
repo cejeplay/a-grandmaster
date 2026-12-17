@@ -7,14 +7,16 @@ export const GENDER_MAIN_EVENTS: MainEventDef[] = [
   {
     id: 'forbidden_wuxiang_manual',
     title: '無相殘卷',
-    weight: (s) => (s.focus === 'jianghu' ? 4 : 1.5),
+    focusTags: ['martial', 'jianghu'],
+    weight: (s) => (s.focus === 'jianghu' ? 5 : 3.5),
     conditions: {
-      minAge: 22,
-      maxAge: 42,
+      minAge: 18,
+      maxAge: 48,
       once: true,
       custom: (s) =>
-        s.fortune >= 68 ||
+        s.fortune >= 45 ||
         s.focus === 'jianghu' ||
+        s.focus === 'martial' ||
         s.tags.includes('孤僻執念') ||
         s.tags.includes('背負血仇') ||
         s.tags.includes('門派棄徒'),
@@ -94,12 +96,13 @@ export const GENDER_MAIN_EVENTS: MainEventDef[] = [
   {
     id: 'yinyang_elixir_shift',
     title: '太陰易形丹',
-    weight: 2,
+    focusTags: ['cultivate', 'jianghu'],
+    weight: 3.5,
     conditions: {
-      minAge: 24,
-      maxAge: 48,
-      minFortune: 72,
+      minAge: 20,
+      maxAge: 56,
       once: true,
+      custom: (s) => s.fortune >= 45 || s.health <= 62,
     },
     description:
       '你在秘谷遇見一名鶴髮醫仙，他贈你一顆「太陰易形丹」，言明服之可洗髓易骨、大幅續命，卻會徹底轉化陰陽之身。',
@@ -142,6 +145,136 @@ export const GENDER_MAIN_EVENTS: MainEventDef[] = [
             health: 16,
             silver: 100,
             fortune: 4,
+          }),
+        },
+      ];
+    },
+  },
+  {
+    id: 'cold_poison_yin_shift',
+    title: '寒毒逆脈・冰火易相',
+    focusTags: ['martial', 'cultivate'],
+    weight: 3.5,
+    conditions: {
+      minAge: 20,
+      maxAge: 52,
+      martialUnlocked: true,
+      once: true,
+      custom: (s) =>
+        s.health <= 75 ||
+        s.skills.neigong >= 25 ||
+        s.tags.includes('暗傷纏身'),
+    },
+    description:
+      '你練功走岔氣血，陳年寒毒反噬丹田。隱谷怪醫診脈後直言：要麼散盡原脈以陰陽逆轉法重鑄根骨，要麼硬扛劇痛鎮壓寒毒。',
+    options: (s) => {
+      const targetGender =
+        s.gender === '男' ? '女' : s.gender === '女' ? '男' : '無相';
+      return [
+        {
+          id: 'reverse_meridian_shift',
+          label: `依怪醫之法逆轉陰陽重鑄根骨（性別 → ${targetGender}）`,
+          hint: '徹底清毒續命、內功輕功暴進，但陰陽身相從此大變',
+          resolve: () => ({
+            text: `七日冰火淬骨過後，寒毒盡數化為精純真氣，你醒來時身形已徹底轉化為「${targetGender}」之相，經脈寬闊倍增！`,
+            health: 22,
+            skills: { neigong: 15, qinggong: 9 },
+            unlockMartial: true,
+            setGender: targetGender,
+            removeTags: ['暗傷纏身'],
+            addTags: ['無相之體'],
+          }),
+        },
+        {
+          id: 'suppress_cold_poison',
+          label: '咬牙以自身純粹真氣硬壓寒毒，守住原本凡相',
+          hint: '氣血大損，但鍛出極硬骨氣與內力底子',
+          isDefault: true,
+          resolve: () => ({
+            text: '你熬過三晝夜刺骨寒潮，雖咳出幾口淤血傷了元氣，終究靠硬骨頭把寒毒強行鎖回氣海。',
+            health: -14,
+            skills: { neigong: 8 },
+            unlockMartial: true,
+            morality: 6,
+            addTags: ['逆運硬骨'],
+          }),
+        },
+        {
+          id: 'hire_doctors_slow_cure',
+          label: '散銀二百六十兩延請名醫以溫藥針灸緩慢化毒',
+          hint: '花錢保穩，不改身相兼略通藥理',
+          resolve: (st) => ({
+            text: '三名老郎中日夜輪番施針煎藥，花去一大筆盤纏後總算替你穩住寒毒，你也順勢記下幾手行針法門。',
+            silver: -Math.min(st.silver, 260),
+            health: 10,
+            comprehension: 6,
+            addTags: ['通曉醫理'],
+          }),
+        },
+      ];
+    },
+  },
+  {
+    id: 'miao_soul_vessel_shift',
+    title: '苗疆借壽・陰陽換相',
+    focusTags: ['jianghu', 'cultivate'],
+    weight: 3,
+    conditions: {
+      minAge: 24,
+      maxAge: 58,
+      once: true,
+      custom: (s) =>
+        s.health <= 70 || s.skills.qimen >= 20 || s.fortune >= 45,
+    },
+    description:
+      '行腳苗疆深寨時，一名白髮巫老盯著你的氣脈低笑：他有失傳的「雙蛇借壽儀」，能借陰陽換相替你大增生機與奇門靈覺。',
+    options: (s) => {
+      const targetGender =
+        s.gender === '男' || s.gender === '女'
+          ? '陰陽同體'
+          : s.gender === '淨身'
+            ? '無相'
+            : '女';
+      return [
+        {
+          id: 'accept_twin_serpent',
+          label: `踏入祭壇行雙蛇借壽儀（性別 → ${targetGender}）`,
+          hint: '大幅續命並精進奇門內功，身化異相且略染邪名',
+          resolve: () => ({
+            text: `香霧散盡之際，你只覺渾身氣血如春潮重生，身形已悄然化為「${targetGender}」奇相，百毒難侵！`,
+            health: 28,
+            fortune: 8,
+            morality: -6,
+            skills: { qimen: 12, neigong: 10 },
+            unlockMartial: true,
+            setGender: targetGender,
+            addTags: ['百毒不侵'],
+          }),
+        },
+        {
+          id: 'buy_awakening_elixir',
+          label: '婉拒換相古儀，改出百兩銀子向巫老買一瓶醒神避毒露',
+          hint: '花小錢補氣血與奇門見識，不改己身',
+          isDefault: true,
+          resolve: (st) => ({
+            text: '巫老嘿嘿一笑收下百兩，遞來一隻青瓷小瓶；服下後精神大振，還添了幾分辨毒眼力。',
+            silver: -Math.min(st.silver, 100),
+            health: 12,
+            skills: { qimen: 5 },
+            unlockMartial: true,
+          }),
+        },
+        {
+          id: 'refuse_and_record_notes',
+          label: '斥責異術有違常理，只在旁暗記壇上針穴佈局便轉身離寨',
+          hint: '守住正道名聲，悟性與心性雙雙長進',
+          resolve: () => ({
+            text: '你不願涉足詭秘儀式，拱手告辭之際卻已將祭壇方位與氣脈轉折記於心間，回頭整理成冊大有所悟。',
+            comprehension: 8,
+            morality: 8,
+            fame: 6,
+            skills: { qimen: 5 },
+            unlockMartial: true,
           }),
         },
       ];
